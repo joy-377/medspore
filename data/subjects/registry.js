@@ -576,7 +576,7 @@ export const subjects = [
     "name": "Forensic Medicine",
     "slug": "forensic-medicine",
     "code": "FOR",
-    "sampleCount": 10,
+    "sampleCount": 1500,
     "topics": [
       "Medical Jurisprudence",
       "Thanatology",
@@ -655,7 +655,7 @@ export const subjects = [
     "name": "Community Medicine",
     "slug": "community-medicine",
     "code": "PSM",
-    "sampleCount": 10,
+    "sampleCount": 1549,
     "topics": [
       "Concepts of Health & Disease",
       "Epidemiology & Screening",
@@ -770,7 +770,7 @@ export const subjects = [
     "name": "ENT",
     "slug": "ent",
     "code": "ENT",
-    "sampleCount": 10,
+    "sampleCount": 656,
     "topics": [
       "Ear Anatomy & Audiology",
       "Middle Ear & Otitis",
