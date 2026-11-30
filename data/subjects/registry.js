@@ -1188,7 +1188,7 @@ export const subjects = [
     "name": "Pediatrics",
     "slug": "pediatrics",
     "code": "PED",
-    "sampleCount": 10,
+    "sampleCount": 486,
     "topics": [
       "Neonatology",
       "Growth & Development",
@@ -1266,7 +1266,7 @@ export const subjects = [
     "name": "Orthopedics",
     "slug": "orthopedics",
     "code": "ORT",
-    "sampleCount": 10,
+    "sampleCount": 1248,
     "topics": [
       "Traumatology & Fractures",
       "Bone Infections & Tumors",
@@ -1319,7 +1319,7 @@ export const subjects = [
     "name": "Psychiatry",
     "slug": "psychiatry",
     "code": "PSY",
-    "sampleCount": 10,
+    "sampleCount": 842,
     "topics": [
       "Schizophrenia & Psychotic Disorders",
       "Mood Disorders",
@@ -1522,7 +1522,7 @@ export const subjects = [
     "name": "Anesthesia",
     "slug": "anesthesia",
     "code": "ANE",
-    "sampleCount": 10,
+    "sampleCount": 864,
     "topics": [
       "General Anesthesia & Agents",
       "Resuscitation & ICU",
