@@ -952,7 +952,7 @@ export const subjects = [
     "name": "Medicine",
     "slug": "medicine",
     "code": "MED",
-    "sampleCount": 10,
+    "sampleCount": 3250,
     "topics": [
       "Cardiology",
       "Pulmonology",
@@ -1030,7 +1030,7 @@ export const subjects = [
     "name": "Surgery",
     "slug": "surgery",
     "code": "SUR",
-    "sampleCount": 10,
+    "sampleCount": 2650,
     "topics": [
       "General Surgery & Wounds",
       "Trauma & Burns",
@@ -1118,7 +1118,7 @@ export const subjects = [
     "name": "Obstetrics & Gynecology",
     "slug": "obstetrics-gynecology",
     "code": "OBG",
-    "sampleCount": 10,
+    "sampleCount": 2150,
     "topics": [
       "Normal Pregnancy & Labor",
       "Complications of Pregnancy",
