@@ -867,7 +867,7 @@ export const subjects = [
     "name": "Ophthalmology",
     "slug": "ophthalmology",
     "code": "OPH",
-    "sampleCount": 10,
+    "sampleCount": 1248,
     "topics": [
       "Optics & Refraction",
       "Conjunctiva, Cornea & Sclera",
@@ -1390,7 +1390,7 @@ export const subjects = [
     "name": "Dermatology",
     "slug": "dermatology",
     "code": "DER",
-    "sampleCount": 10,
+    "sampleCount": 986,
     "topics": [
       "Skin Infections",
       "Papulosquamous Disorders",
@@ -1457,7 +1457,7 @@ export const subjects = [
     "name": "Radiology",
     "slug": "radiology",
     "code": "RAD",
-    "sampleCount": 10,
+    "sampleCount": 824,
     "topics": [
       "General Physics & Principles",
       "Chest & CVS Imaging",
