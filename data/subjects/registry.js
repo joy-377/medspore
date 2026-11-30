@@ -4,7 +4,7 @@ export const subjects = [
     "name": "Anatomy",
     "slug": "anatomy",
     "code": "ANA",
-    "sampleCount": 10,
+    "sampleCount": 1846,
     "topics": [
       "General Anatomy",
       "Upper Limb",
@@ -90,7 +90,7 @@ export const subjects = [
     "name": "Physiology",
     "slug": "physiology",
     "code": "PHY",
-    "sampleCount": 10,
+    "sampleCount": 1524,
     "topics": [
       "General Physiology",
       "Hematology",
@@ -178,7 +178,7 @@ export const subjects = [
     "name": "Biochemistry",
     "slug": "biochemistry",
     "code": "BCH",
-    "sampleCount": 10,
+    "sampleCount": 1386,
     "topics": [
       "Cell & Organelles",
       "Enzymes",
@@ -1188,7 +1188,7 @@ export const subjects = [
     "name": "Pediatrics",
     "slug": "pediatrics",
     "code": "PED",
-    "sampleCount": 486,
+    "sampleCount": 1486,
     "topics": [
       "Neonatology",
       "Growth & Development",
