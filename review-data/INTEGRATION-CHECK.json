@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "total": 28073,
+  "image": 1619,
+  "text": 26454,
+  "counts": [
+    {
+      "subject": "Anatomy",
+      "total": 2009,
+      "image": 163,
+      "text": 1846
+    },
+    {
+      "subject": "Physiology",
+      "total": 1524,
+      "image": 0,
+      "text": 1524
+    },
+    {
+      "subject": "Biochemistry",
+      "total": 1386,
+      "image": 0,
+      "text": 1386
+    },
+    {
+      "subject": "Pathology",
+      "total": 1640,
+      "image": 140,
+      "text": 1500
+    },
+    {
+      "subject": "Pharmacology",
+      "total": 1431,
+      "image": 0,
+      "text": 1431
+    },
+    {
+      "subject": "Microbiology",
+      "total": 1486,
+      "image": 286,
+      "text": 1200
+    },
+    {
+      "subject": "Forensic Medicine",
+      "total": 1500,
+      "image": 0,
+      "text": 1500
+    },
+    {
+      "subject": "Community Medicine",
+      "total": 1549,
+      "image": 0,
+      "text": 1549
+    },
+    {
+      "subject": "ENT",
+      "total": 656,
+      "image": 0,
+      "text": 656
+    },
+    {
+      "subject": "Ophthalmology",
+      "total": 1631,
+      "image": 383,
+      "text": 1248
+    },
+    {
+      "subject": "Medicine",
+      "total": 3250,
+      "image": 0,
+      "text": 3250
+    },
+    {
+      "subject": "Surgery",
+      "total": 2650,
+      "image": 0,
+      "text": 2650
+    },
+    {
+      "subject": "Obstetrics & Gynecology",
+      "total": 2150,
+      "image": 0,
+      "text": 2150
+    },
+    {
+      "subject": "Pediatrics",
+      "total": 1499,
+      "image": 13,
+      "text": 1486
+    },
+    {
+      "subject": "Orthopedics",
+      "total": 1457,
+      "image": 209,
+      "text": 1248
+    },
+    {
+      "subject": "Psychiatry",
+      "total": 10,
+      "image": 0,
+      "text": 10
+    },
+    {
+      "subject": "Dermatology",
+      "total": 1157,
+      "image": 171,
+      "text": 986
+    },
+    {
+      "subject": "Radiology",
+      "total": 1078,
+      "image": 254,
+      "text": 824
+    },
+    {
+      "subject": "Anesthesia",
+      "total": 10,
+      "image": 0,
+      "text": 10
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,164 @@
+{
+  "subjects": [
+    {
+      "subject": "Anatomy",
+      "id": "anatomy",
+      "text": 1846,
+      "image": 163,
+      "new_image": 163,
+      "total": 2009
+    },
+    {
+      "subject": "Physiology",
+      "id": "physiology",
+      "text": 1524,
+      "image": 0,
+      "new_image": 0,
+      "total": 1524
+    },
+    {
+      "subject": "Biochemistry",
+      "id": "biochemistry",
+      "text": 1386,
+      "image": 0,
+      "new_image": 0,
+      "total": 1386
+    },
+    {
+      "subject": "Pathology",
+      "id": "pathology",
+      "text": 1500,
+      "image": 140,
+      "new_image": 100,
+      "total": 1640
+    },
+    {
+      "subject": "Pharmacology",
+      "id": "pharmacology",
+      "text": 1431,
+      "image": 0,
+      "new_image": 0,
+      "total": 1431
+    },
+    {
+      "subject": "Microbiology",
+      "id": "microbiology",
+      "text": 1200,
+      "image": 286,
+      "new_image": 286,
+      "total": 1486
+    },
+    {
+      "subject": "Forensic Medicine",
+      "id": "forensicMedicine",
+      "text": 1500,
+      "image": 0,
+      "new_image": 0,
+      "total": 1500
+    },
+    {
+      "subject": "Community Medicine",
+      "id": "psm",
+      "text": 1549,
+      "image": 0,
+      "new_image": 0,
+      "total": 1549
+    },
+    {
+      "subject": "ENT",
+      "id": "ent",
+      "text": 656,
+      "image": 0,
+      "new_image": 0,
+      "total": 656
+    },
+    {
+      "subject": "Ophthalmology",
+      "id": "ophthalmology",
+      "text": 1248,
+      "image": 383,
+      "new_image": 383,
+      "total": 1631
+    },
+    {
+      "subject": "Medicine",
+      "id": "medicine",
+      "text": 3250,
+      "image": 0,
+      "new_image": 0,
+      "total": 3250
+    },
+    {
+      "subject": "Surgery",
+      "id": "surgery",
+      "text": 2650,
+      "image": 0,
+      "new_image": 0,
+      "total": 2650
+    },
+    {
+      "subject": "Obstetrics & Gynecology",
+      "id": "obg",
+      "text": 2150,
+      "image": 0,
+      "new_image": 0,
+      "total": 2150
+    },
+    {
+      "subject": "Pediatrics",
+      "id": "pediatrics",
+      "text": 1486,
+      "image": 13,
+      "new_image": 13,
+      "total": 1499
+    },
+    {
+      "subject": "Orthopedics",
+      "id": "orthopedics",
+      "text": 1248,
+      "image": 209,
+      "new_image": 209,
+      "total": 1457
+    },
+    {
+      "subject": "Psychiatry",
+      "id": "psychiatry",
+      "text": 10,
+      "image": 0,
+      "new_image": 0,
+      "total": 10
+    },
+    {
+      "subject": "Dermatology",
+      "id": "dermatology",
+      "text": 986,
+      "image": 171,
+      "new_image": 171,
+      "total": 1157
+    },
+    {
+      "subject": "Radiology",
+      "id": "radiology",
+      "text": 824,
+      "image": 254,
+      "new_image": 254,
+      "total": 1078
+    },
+    {
+      "subject": "Anesthesia",
+      "id": "anesthesia",
+      "text": 10,
+      "image": 0,
+      "new_image": 0,
+      "total": 10
+    }
+  ],
+  "total": 28073,
+  "text": 26454,
+  "image": 1619,
+  "new_image": 1579,
+  "excluded": 502,
+  "approved_selection": 1619,
+  "missing_distractor_explanations": 100,
+  "publication_certification": false
+}

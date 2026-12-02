@@ -20,7 +20,7 @@ for(const s of subjects){
  check(has(`data/subjects/${s.id}.js`),`Missing subject file: ${s.id}`);
  if(!has(`data/subjects/${s.id}.js`))continue;
  const qs=(await import(`../data/subjects/${s.id}.js`)).default;
- check(Array.isArray(qs)&&qs.length===(s.id==='microbiology'?1200:10),`${s.id} expected ${s.id==='microbiology'?1200:10} MCQs, got ${qs?.length}`);
+ check(Array.isArray(qs)&&qs.length===s.sampleCount,`${s.id} expected ${s.sampleCount} MCQs, got ${qs?.length}`);
  check(new Set(s.topics).size===s.topics.length,`${s.id} duplicates topic names`);
  for(const [i,q] of qs.entries()){
   mcqs++;
@@ -103,7 +103,7 @@ const lines=[
 '## Checks',
 '',
 `- Result: **${failures.length?'FAIL':'PASS'}** (${failures.length} errors, ${warnings.length} non-blocking warnings)`,
-`- 19 subject banks = **${mcqs}** MCQs (1,200 Microbiology + 18 starter sets), unique IDs verified`,
+`- 19 subject banks = **${mcqs}** MCQs (counts checked against subject registry)`,
 `- ${articles.length} unique source articles with generated individual HTML pages`,
 `- ${metrics.flashcards||0} starter flashcards, ${metrics.notes||0} starter notes`,
 `- 2 separate, intentionally empty unverified PYQ collections`,

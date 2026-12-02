@@ -1,5 +1,5 @@
 /* MedSpore offline shell. Versioned network-first strategy prevents old MCQ modules from masking new questions. */
-const VERSION='medspore-v3-tablet-final-20261123';
+const VERSION='medspore-v4-image-1619-20261202';
 const SHELL=['/','/css/base.css','/css/light-theme.css','/css/dark-theme.css','/css/layout.css','/css/components.css','/css/quiz.css','/css/responsive.css','/css/premium.css','/js/main.js','/manifest.webmanifest','/assets/icons/icon-192.png','/assets/icons/icon-512.png','/offline.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('medspore-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

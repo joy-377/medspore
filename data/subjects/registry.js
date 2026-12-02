@@ -4,7 +4,7 @@ export const subjects = [
     "name": "Anatomy",
     "slug": "anatomy",
     "code": "ANA",
-    "sampleCount": 10,
+    "sampleCount": 2009,
     "topics": [
       "General Anatomy",
       "Upper Limb",
@@ -14,14 +14,27 @@ export const subjects = [
       "Head & Neck",
       "Neuroanatomy",
       "Embryology",
-      "Histology"
+      "Histology",
+      "General anatomy of long bones",
+      "General anatomy of bone",
+      "Connective tissue anatomy",
+      "Upper limb anatomy",
+      "Foot anatomy",
+      "Lower limb anatomy",
+      "Axial skeleton",
+      "Head and neck",
+      "Abdomen",
+      "Developmental anatomy",
+      "Pectoral girdle anatomy",
+      "Head and neck anatomy"
     ],
     "chapters": {
       "General Anatomy": [
         "Osteology & Blood Supply of Bone",
         "Arthrology & Joint Classification",
         "Epiphyses & Bone Development",
-        "Sesamoid Bones"
+        "Sesamoid Bones",
+        "Periarticular anatomy"
       ],
       "Upper Limb": [
         "Brachial Plexus Injuries",
@@ -29,7 +42,12 @@ export const subjects = [
         "Hand & Ulnar Nerve",
         "Shoulder & Rotator Cuff",
         "Wrist & Carpal Bones",
-        "Forearm & Median Nerve"
+        "Forearm & Median Nerve",
+        "Musculocutaneous nerve",
+        "Proximal radioulnar joint",
+        "Biceps long head tendon",
+        "Annular ligament",
+        "Superficial veins"
       ],
       "Lower Limb": [
         "Gluteal Region & Hip",
@@ -43,7 +61,8 @@ export const subjects = [
         "Diaphragm & Diaphragmatic Openings",
         "Heart & Coronary Circulation",
         "Lungs & Bronchopulmonary Segments",
-        "Posterior Mediastinum & Thoracic Duct"
+        "Posterior Mediastinum & Thoracic Duct",
+        "Aortic valve"
       ],
       "Abdomen & Pelvis": [
         "Hepatobiliary System & Calot's Triangle",
@@ -68,7 +87,9 @@ export const subjects = [
         "Brainstem & Vascular Syndromes",
         "Internal Capsule & Cerebral Blood Supply",
         "Visual Pathway & Optic Radiation",
-        "Basal Ganglia & Extrapyramidal System"
+        "Basal Ganglia & Extrapyramidal System",
+        "Cavernous sinus",
+        "Internal capsule"
       ],
       "Embryology": [
         "Pharyngeal Arches, Pouches & Clefts",
@@ -82,6 +103,65 @@ export const subjects = [
         "Cartilage & Connective Tissue",
         "Gastrointestinal Tract Histology",
         "Lymphoid System Histology"
+      ],
+      "General anatomy of long bones": [
+        "Regional anatomy of limb bones",
+        "Long-bone regions"
+      ],
+      "General anatomy of bone": [
+        "Surface anatomy of bones",
+        "Internal structure of bone",
+        "Structure of bone"
+      ],
+      "Connective tissue anatomy": [
+        "Skeletal connective tissues"
+      ],
+      "Upper limb anatomy": [
+        "Hand anatomy",
+        "Hand development",
+        "Wrist anatomy"
+      ],
+      "Foot anatomy": [
+        "Midfoot anatomy",
+        "Arches of the foot",
+        "Forefoot anatomy",
+        "Forefoot joint anatomy",
+        "Tarsal anatomy",
+        "Hindfoot anatomy",
+        "Great toe anatomy",
+        "Digital anatomy of the foot"
+      ],
+      "Lower limb anatomy": [
+        "Knee joint anatomy",
+        "Leg bones",
+        "Hip anatomy",
+        "Hip joint anatomy"
+      ],
+      "Axial skeleton": [
+        "Spinal anatomy"
+      ],
+      "Head and neck": [
+        "Ansa cervicalis"
+      ],
+      "Abdomen": [
+        "Jejunal blood supply",
+        "Ascending colon"
+      ],
+      "Developmental anatomy": [
+        "Limb development",
+        "Development of the eye"
+      ],
+      "Pectoral girdle anatomy": [
+        "Bones of the shoulder girdle"
+      ],
+      "Head and neck anatomy": [
+        "External anatomy of the eye",
+        "Internal anatomy of the eyeball",
+        "Eyelid anatomy",
+        "Eyelid and orbital anatomy",
+        "Anterior segment anatomy",
+        "Posterior segment anatomy",
+        "Orbital anatomy"
       ]
     }
   },
@@ -90,7 +170,7 @@ export const subjects = [
     "name": "Physiology",
     "slug": "physiology",
     "code": "PHY",
-    "sampleCount": 10,
+    "sampleCount": 1524,
     "topics": [
       "General Physiology",
       "Hematology",
@@ -178,7 +258,7 @@ export const subjects = [
     "name": "Biochemistry",
     "slug": "biochemistry",
     "code": "BCH",
-    "sampleCount": 10,
+    "sampleCount": 1386,
     "topics": [
       "Cell & Organelles",
       "Enzymes",
@@ -260,7 +340,7 @@ export const subjects = [
     "name": "Pathology",
     "slug": "pathology",
     "code": "PAT",
-    "sampleCount": 10,
+    "sampleCount": 1640,
     "topics": [
       "Cell Injury & Adaptation",
       "Inflammation & Repair",
@@ -272,20 +352,28 @@ export const subjects = [
       "Systemic: Gastrointestinal & Liver",
       "Systemic: Renal & Urinary",
       "Systemic: Reproductive & Breast",
-      "Systemic: Endocrine & CNS"
+      "Systemic: Endocrine & CNS",
+      "Systemic: Bone, Joint & Soft Tissue",
+      "Diagnostic Pathology",
+      "Systemic: Skin & Head and Neck"
     ],
     "chapters": {
       "Cell Injury & Adaptation": [
         "Reversible and Irreversible Cell Injury",
         "Apoptosis and Caspases",
         "Metaplasia and Dysplasia",
-        "Free Radical Injury and Oxidative Stress"
+        "Free Radical Injury and Oxidative Stress",
+        "Ischemic injury",
+        "Intracellular pigments",
+        "Intracellular accumulation",
+        "Cellular adaptation"
       ],
       "Inflammation & Repair": [
         "Acute Inflammation and Leukocyte Recruitment",
         "Leukocyte Adhesion and Diapedesis",
         "Granulomatous Inflammation",
-        "Wound Healing and Collagen Remodeling"
+        "Wound Healing and Collagen Remodeling",
+        "Acute inflammation"
       ],
       "Hemodynamics & Immunopathology": [
         "Thrombosis and Virchow Triad",
@@ -294,14 +382,17 @@ export const subjects = [
         "Type I Hypersensitivity",
         "Type II Hypersensitivity",
         "Type III Hypersensitivity",
-        "Type IV Hypersensitivity"
+        "Type IV Hypersensitivity",
+        "Thrombosis",
+        "Embolism"
       ],
       "Neoplasia": [
         "Hallmarks of Malignancy and Metastasis",
         "Tumor Suppressor Genes: TP53",
         "Oncogenes: RAS Signaling",
         "Carcinogenesis: Chemical Carcinogens",
-        "Tumor Grading and Staging"
+        "Tumor Grading and Staging",
+        "Germ cell tumors"
       ],
       "Hematopathology": [
         "Iron Deficiency Anemia",
@@ -310,33 +401,103 @@ export const subjects = [
         "Chronic Myeloid Leukemia",
         "Acute Promyelocytic Leukemia",
         "Hodgkin Lymphoma",
-        "Multiple Myeloma"
+        "Multiple Myeloma",
+        "Reactive lymph nodes"
       ],
       "Systemic: Cardiovascular": [
         "Atherosclerosis and Plaque Complications",
         "Myocardial Infarction and Coagulative Necrosis",
-        "Rheumatic Heart Disease"
+        "Rheumatic Heart Disease",
+        "Valvular infection",
+        "Pathologic mineralization",
+        "Atheroma",
+        "Mitral valve disease",
+        "Myocardial inflammation",
+        "Infarct evolution"
       ],
       "Systemic: Respiratory": [
         "Lung Carcinoma: Small Cell Carcinoma",
         "Emphysema and Alpha-1 Antitrypsin Deficiency",
-        "Idiopathic Pulmonary Fibrosis"
+        "Idiopathic Pulmonary Fibrosis",
+        "Emphysema",
+        "Aspiration injury",
+        "Acute infection",
+        "Alveolar deposits",
+        "Pulmonary venous hypertension",
+        "Lung cancer immunophenotyping",
+        "Neuroendocrine tumors"
       ],
       "Systemic: Gastrointestinal & Liver": [
         "Celiac Disease",
         "Ulcerative Colitis and Crohn Disease",
         "Hepatocellular Carcinoma",
-        "Alcohol-Associated Liver Disease"
+        "Alcohol-Associated Liver Disease",
+        "Gangrenous cholecystitis",
+        "Gallbladder diverticulum",
+        "Bile duct hamartoma",
+        "Steatohepatitis",
+        "Ischemic hepatitis",
+        "Chronic liver fibrosis",
+        "Gastric neuroendocrine hyperplasia",
+        "Treatment response",
+        "Inflammatory bowel disease",
+        "Appendiceal inflammation",
+        "Colorectal cancer spread",
+        "Esophageal inflammation",
+        "Gastric polyps",
+        "Chronic gastritis",
+        "Colorectal precursor lesions",
+        "Serrated polyps",
+        "Intestinal infections"
       ],
       "Systemic: Renal & Urinary": [
         "Minimal Change Disease",
         "Poststreptococcal Glomerulonephritis",
-        "Rapidly Progressive Glomerulonephritis"
+        "Rapidly Progressive Glomerulonephritis",
+        "Inverted urothelial papilloma",
+        "Metastatic tumor markers",
+        "Urothelial neoplasia",
+        "Pediatric renal tumors",
+        "Renal epithelial tumors",
+        "Vascular renal injury",
+        "Cystic lesions",
+        "Embryonal tumors"
       ],
       "Systemic: Reproductive & Breast": [
         "Breast Carcinoma: Hormone Receptors and HER2",
         "Cervical Intraepithelial Neoplasia and HPV",
-        "Endometrial Hyperplasia and Endometrioid Carcinoma"
+        "Endometrial Hyperplasia and Endometrioid Carcinoma",
+        "Squamous precursor lesions",
+        "Viral cytopathic changes",
+        "Benign cervical lesions",
+        "Functional ovarian cysts",
+        "Smooth muscle neoplasia",
+        "Ectopic endometrial tissue",
+        "Biphasic malignant tumors",
+        "Cervical intraepithelial neoplasia",
+        "Endometrial precursors",
+        "Sex cord-stromal tumors",
+        "Borderline ovarian tumors",
+        "High-grade endometrial carcinoma",
+        "Ectopic gestation",
+        "Endometrial polyps",
+        "Cell adhesion",
+        "Sclerosing lesions",
+        "Benign epithelial changes",
+        "Fibroepithelial tumors",
+        "Inflammatory lesions",
+        "In situ neoplasia",
+        "Columnar cell lesions",
+        "Papillary lesions",
+        "Stromal invasion",
+        "Medullary pattern",
+        "Mucinous carcinoma",
+        "Stromal proliferations",
+        "Lobular proliferations",
+        "Secretory carcinoma",
+        "Villous vascular adaptation",
+        "Acute membrane inflammation",
+        "Chronic decidual inflammation"
       ],
       "Systemic: Endocrine & CNS": [
         "Papillary Thyroid Carcinoma",
@@ -345,7 +506,35 @@ export const subjects = [
         "Meningioma",
         "Glioblastoma",
         "Alzheimer Disease",
-        "Parkinson Disease and Lewy Bodies"
+        "Parkinson Disease and Lewy Bodies",
+        "High-grade glioma",
+        "Graves disease",
+        "Parathyroid lesions",
+        "Adrenal medulla",
+        "Oncocytic change",
+        "Nodular thyroid disease"
+      ],
+      "Systemic: Bone, Joint & Soft Tissue": [
+        "Crystal arthropathy",
+        "CPP crystal deposition",
+        "Rheumatoid nodule",
+        "Bone tumors",
+        "Dermatofibrosarcoma protuberans",
+        "Fibrolipoma",
+        "Atypical lipomatous tumor",
+        "Ganglion cyst",
+        "Acute osteomyelitis",
+        "Osteonecrosis",
+        "Chordoma"
+      ],
+      "Diagnostic Pathology": [
+        "Malignant effusion"
+      ],
+      "Systemic: Skin & Head and Neck": [
+        "Pleomorphic adenoma",
+        "Oncocytic lesions",
+        "Reactive oral lesions",
+        "Sinonasal tumors"
       ]
     }
   },
@@ -442,141 +631,141 @@ export const subjects = [
     "name": "Microbiology",
     "slug": "microbiology",
     "code": "MIC",
-    "sampleCount": 1200,
+    "sampleCount": 1486,
     "topics": [
-    "General Microbiology",
-    "Immunology",
-    "Systemic Bacteriology",
-    "Virology",
-    "Mycology",
-    "Parasitology"
-],
+      "General Microbiology",
+      "Immunology",
+      "Systemic Bacteriology",
+      "Virology",
+      "Mycology",
+      "Parasitology"
+    ],
     "chapters": {
       "General Microbiology": [
-            "Bacterial Anatomy & Cell Envelope",
-            "Culture, Stains & Diagnostics",
-            "Antimicrobials & Resistance",
-            "Staining & Microscopy",
-            "Culture Media & Identification",
-            "Antimicrobial Resistance & Testing",
-            "Sterilization & Infection Control",
-            "Bacterial Genetics & Molecular Methods"
+        "Bacterial Anatomy & Cell Envelope",
+        "Culture, Stains & Diagnostics",
+        "Antimicrobials & Resistance",
+        "Staining & Microscopy",
+        "Culture Media & Identification",
+        "Antimicrobial Resistance & Testing",
+        "Sterilization & Infection Control",
+        "Bacterial Genetics & Molecular Methods"
       ],
       "Immunology": [
-            "Innate Immunity & Complement",
-            "Adaptive Immunity & Antibodies",
-            "Hypersensitivity, Transplant & Tests",
-            "Immunoglobulins & Humoral Immunity",
-            "Complement Biology",
-            "Hypersensitivity & Allergy",
-            "Transplantation & Immunoregulation",
-            "Antigen Presentation & T Cells",
-            "Primary Immunodeficiency",
-            "Diagnostic Serology"
+        "Innate Immunity & Complement",
+        "Adaptive Immunity & Antibodies",
+        "Hypersensitivity, Transplant & Tests",
+        "Immunoglobulins & Humoral Immunity",
+        "Complement Biology",
+        "Hypersensitivity & Allergy",
+        "Transplantation & Immunoregulation",
+        "Antigen Presentation & T Cells",
+        "Primary Immunodeficiency",
+        "Diagnostic Serology"
       ],
       "Systemic Bacteriology": [
-            "Gram-positive cocci",
-            "Gram-negative diplococci",
-            "Gram-positive rods",
-            "Spore-forming rods",
-            "Clostridial infections",
-            "Mycobacteria",
-            "Enteric bacteria",
-            "Vibrios",
-            "Nonfermenters",
-            "Respiratory bacteria",
-            "Zoonotic bacteria",
-            "Atypical respiratory bacteria",
-            "Gastrointestinal bacteria",
-            "Anaerobic bacteria",
-            "Filamentous bacteria",
-            "Spirochetes & intracellular bacteria",
-            "Atypical bacteria",
-            "Virulence Factors & Laboratory Differentiation",
-            "Gram-Positive Cocci",
-            "Gram-Positive Rods",
-            "Clostridia & Anaerobes",
-            "Branching & Atypical Bacteria",
-            "Gram-Negative Cocci",
-            "Fastidious Gram-Negative Bacteria",
-            "Enteric Gram-Negative Bacteria",
-            "Vibrio & Nonfermenters",
-            "Curved & Gastric Bacteria",
-            "Mycobacteria & Actinomycetes",
-            "Spirochetes & Intracellular Pathogens"
+        "Gram-positive cocci",
+        "Gram-negative diplococci",
+        "Gram-positive rods",
+        "Spore-forming rods",
+        "Clostridial infections",
+        "Mycobacteria",
+        "Enteric bacteria",
+        "Vibrios",
+        "Nonfermenters",
+        "Respiratory bacteria",
+        "Zoonotic bacteria",
+        "Atypical respiratory bacteria",
+        "Gastrointestinal bacteria",
+        "Anaerobic bacteria",
+        "Filamentous bacteria",
+        "Spirochetes & intracellular bacteria",
+        "Atypical bacteria",
+        "Virulence Factors & Laboratory Differentiation",
+        "Gram-Positive Cocci",
+        "Gram-Positive Rods",
+        "Clostridia & Anaerobes",
+        "Branching & Atypical Bacteria",
+        "Gram-Negative Cocci",
+        "Fastidious Gram-Negative Bacteria",
+        "Enteric Gram-Negative Bacteria",
+        "Vibrio & Nonfermenters",
+        "Curved & Gastric Bacteria",
+        "Mycobacteria & Actinomycetes",
+        "Spirochetes & Intracellular Pathogens"
       ],
       "Virology": [
-            "Herpesviruses",
-            "DNA viruses",
-            "Hepatitis viruses",
-            "Respiratory viruses",
-            "Exanthematous viruses",
-            "Enteroviruses",
-            "Gastroenteritis viruses",
-            "Neurotropic viruses",
-            "Arboviruses",
-            "Retroviruses",
-            "Viral hemorrhagic fevers",
-            "Zoonotic viral encephalitis",
-            "Genomes, Pathogenesis & Vaccines",
-            "Hepatitis Viruses",
-            "Retroviruses & HIV",
-            "Respiratory RNA Viruses",
-            "DNA & Oncogenic Viruses",
-            "Poxviruses & Emerging Infections",
-            "Enteroviruses & Gastroenteritis",
-            "Arboviruses & Zoonoses",
-            "Coronaviruses",
-            "Childhood Exanthematous Viruses"
+        "Herpesviruses",
+        "DNA viruses",
+        "Hepatitis viruses",
+        "Respiratory viruses",
+        "Exanthematous viruses",
+        "Enteroviruses",
+        "Gastroenteritis viruses",
+        "Neurotropic viruses",
+        "Arboviruses",
+        "Retroviruses",
+        "Viral hemorrhagic fevers",
+        "Zoonotic viral encephalitis",
+        "Genomes, Pathogenesis & Vaccines",
+        "Hepatitis Viruses",
+        "Retroviruses & HIV",
+        "Respiratory RNA Viruses",
+        "DNA & Oncogenic Viruses",
+        "Poxviruses & Emerging Infections",
+        "Enteroviruses & Gastroenteritis",
+        "Arboviruses & Zoonoses",
+        "Coronaviruses",
+        "Childhood Exanthematous Viruses"
       ],
       "Mycology": [
-            "Candida infections",
-            "Aspergillus infections",
-            "Encapsulated yeast",
-            "Dimorphic fungi",
-            "Opportunistic fungi",
-            "Superficial fungi",
-            "Dermatophytes",
-            "Subcutaneous mycoses",
-            "Hair-shaft mycoses",
-            "Morphology & Antifungal Mechanisms",
-            "Candida & Yeast Infections",
-            "Encapsulated & Opportunistic Yeasts",
-            "Opportunistic Fungal Infections",
-            "Aspergillus & Hyaline Molds",
-            "Mucorales & Other Molds",
-            "Systemic Dimorphic Fungi",
-            "Subcutaneous Mycoses",
-            "Dermatophytes & Superficial Fungi"
+        "Candida infections",
+        "Aspergillus infections",
+        "Encapsulated yeast",
+        "Dimorphic fungi",
+        "Opportunistic fungi",
+        "Superficial fungi",
+        "Dermatophytes",
+        "Subcutaneous mycoses",
+        "Hair-shaft mycoses",
+        "Morphology & Antifungal Mechanisms",
+        "Candida & Yeast Infections",
+        "Encapsulated & Opportunistic Yeasts",
+        "Opportunistic Fungal Infections",
+        "Aspergillus & Hyaline Molds",
+        "Mucorales & Other Molds",
+        "Systemic Dimorphic Fungi",
+        "Subcutaneous Mycoses",
+        "Dermatophytes & Superficial Fungi"
       ],
       "Parasitology": [
-            "Malaria & Babesia",
-            "Apicomplexan parasites",
-            "Amoebae",
-            "Flagellates",
-            "Hemoflagellates",
-            "Free-living amoebae",
-            "Intestinal nematodes",
-            "Tissue nematodes",
-            "Filarial nematodes",
-            "Trematodes",
-            "Cestodes",
-            "Life Cycles, Diagnosis & Morphology",
-            "Intestinal Protozoa",
-            "Tissue Protozoa",
-            "Free-Living Amoebae",
-            "Leishmania & Trypanosomes",
-            "Intestinal Nematodes",
-            "Tissue & Filarial Nematodes"
+        "Malaria & Babesia",
+        "Apicomplexan parasites",
+        "Amoebae",
+        "Flagellates",
+        "Hemoflagellates",
+        "Free-living amoebae",
+        "Intestinal nematodes",
+        "Tissue nematodes",
+        "Filarial nematodes",
+        "Trematodes",
+        "Cestodes",
+        "Life Cycles, Diagnosis & Morphology",
+        "Intestinal Protozoa",
+        "Tissue Protozoa",
+        "Free-Living Amoebae",
+        "Leishmania & Trypanosomes",
+        "Intestinal Nematodes",
+        "Tissue & Filarial Nematodes"
       ]
-}
+    }
   },
   {
     "id": "forensicMedicine",
     "name": "Forensic Medicine",
     "slug": "forensic-medicine",
     "code": "FOR",
-    "sampleCount": 10,
+    "sampleCount": 1500,
     "topics": [
       "Medical Jurisprudence",
       "Thanatology",
@@ -655,7 +844,7 @@ export const subjects = [
     "name": "Community Medicine",
     "slug": "community-medicine",
     "code": "PSM",
-    "sampleCount": 10,
+    "sampleCount": 1549,
     "topics": [
       "Concepts of Health & Disease",
       "Epidemiology & Screening",
@@ -770,7 +959,7 @@ export const subjects = [
     "name": "ENT",
     "slug": "ent",
     "code": "ENT",
-    "sampleCount": 10,
+    "sampleCount": 656,
     "topics": [
       "Ear Anatomy & Audiology",
       "Middle Ear & Otitis",
@@ -867,7 +1056,7 @@ export const subjects = [
     "name": "Ophthalmology",
     "slug": "ophthalmology",
     "code": "OPH",
-    "sampleCount": 10,
+    "sampleCount": 1631,
     "topics": [
       "Optics & Refraction",
       "Conjunctiva, Cornea & Sclera",
@@ -876,7 +1065,28 @@ export const subjects = [
       "Uvea",
       "Retina & Vitreous",
       "Neuro-Ophthalmology",
-      "Orbit & Lids"
+      "Orbit & Lids",
+      "Clinical examination",
+      "Anterior segment",
+      "Cornea",
+      "Conjunctiva",
+      "Lens",
+      "Uveitis",
+      "Trauma",
+      "Retina",
+      "Strabismus",
+      "Eyelid",
+      "Orbit",
+      "Lacrimal system",
+      "Ocular oncology",
+      "Sclera",
+      "Retina and vitreous",
+      "Iris and pupil",
+      "Ocular trauma",
+      "Neuro-ophthalmology and optic nerve",
+      "Ophthalmic examination and imaging",
+      "Visual physiology and fundus anatomy",
+      "Neuro-ophthalmology and glaucoma"
     ],
     "chapters": {
       "Optics & Refraction": [
@@ -912,7 +1122,11 @@ export const subjects = [
         "Pseudoexfoliation Glaucoma",
         "Neovascular Glaucoma",
         "Visual Fields in Glaucoma",
-        "Glaucoma Pharmacology"
+        "Glaucoma Pharmacology",
+        "Structural assessment",
+        "Anterior segment dysgenesis",
+        "Pigment dispersion",
+        "Primary congenital glaucoma"
       ],
       "Uvea": [
         "Anterior Uveitis",
@@ -937,13 +1151,165 @@ export const subjects = [
         "Pupillary Abnormalities",
         "Third Nerve Palsy",
         "Internuclear Ophthalmoplegia",
-        "Papilledema"
+        "Papilledema",
+        "Optic disc edema",
+        "Optic disc drusen"
       ],
       "Orbit & Lids": [
         "Chalazion and Hordeolum",
         "Eyelid Malignancies",
         "Thyroid Eye Disease",
         "Orbital Cellulitis"
+      ],
+      "Clinical examination": [
+        "Slit-lamp illumination"
+      ],
+      "Anterior segment": [
+        "Iris development"
+      ],
+      "Cornea": [
+        "Corneal deposits",
+        "Viral keratitis",
+        "Microbial keratitis",
+        "Ectasia",
+        "Viral keratoconjunctivitis",
+        "Corneal dystrophy",
+        "Endothelial dystrophy",
+        "Band keratopathy",
+        "Corneal calcification",
+        "Corneal neovascularization",
+        "Keratoconus",
+        "Vitamin A deficiency"
+      ],
+      "Conjunctiva": [
+        "Subconjunctival hemorrhage",
+        "Red eye",
+        "Pterygium",
+        "Pinguecula"
+      ],
+      "Lens": [
+        "Cataract",
+        "Traumatic cataract",
+        "Cataract surgery",
+        "Lens-induced glaucoma",
+        "Hypermature cataract",
+        "Cerulean cataract"
+      ],
+      "Uveitis": [
+        "Anterior chamber inflammation",
+        "Anterior uveitis",
+        "Vitreous inflammation",
+        "Viral anterior uveitis",
+        "Progressive outer retinal necrosis",
+        "Acute posterior multifocal placoid pigment epitheliopathy",
+        "Vitritis"
+      ],
+      "Trauma": [
+        "Hyphema"
+      ],
+      "Retina": [
+        "Normal fundus",
+        "Macular degeneration",
+        "Diabetic retinopathy",
+        "Retinal detachment",
+        "Chorioretinal scars",
+        "Peripheral degeneration",
+        "Inherited retinal dystrophy",
+        "Vitreoretinal interface",
+        "Retinal vascular occlusion",
+        "Macular hole",
+        "Metabolic retinal disease",
+        "Normal OCT",
+        "Age-related macular degeneration",
+        "Central retinal artery occlusion",
+        "Pachychoroid spectrum",
+        "Retinal pigment epithelial barrier",
+        "Retinal microvascular ischemia",
+        "OCT fluid compartments"
+      ],
+      "Strabismus": [
+        "Accommodative esotropia"
+      ],
+      "Eyelid": [
+        "Chalazion histopathology",
+        "Meibomian gland obstruction",
+        "External hordeolum"
+      ],
+      "Orbit": [
+        "Thyroid eye disease"
+      ],
+      "Lacrimal system": [
+        "Dacryocystitis imaging",
+        "Nasolacrimal obstruction"
+      ],
+      "Ocular oncology": [
+        "Leukocoria"
+      ],
+      "Sclera": [
+        "Episcleritis"
+      ],
+      "Retina and vitreous": [
+        "Atrophic retinal holes",
+        "Dark without pressure",
+        "Snail-track degeneration",
+        "Diabetic macular disease",
+        "Ora serrata",
+        "Lattice degeneration",
+        "Meridional folds",
+        "Peripheral microcystoid degeneration",
+        "Non-cystic vitreoretinal tuft",
+        "Operculated retinal hole",
+        "Oral bays and pearls",
+        "Pavingstone degeneration",
+        "White without pressure",
+        "Diabetic retinopathy",
+        "Age-related macular degeneration",
+        "Retinal drusen",
+        "Myopic fundus changes",
+        "Branch retinal vein occlusion",
+        "Tessellated fundus",
+        "Epiretinal membrane",
+        "Retinal laser scars",
+        "Central serous chorioretinopathy",
+        "Central retinal vein occlusion",
+        "Retinal vascular tortuosity",
+        "Asteroid hyalosis",
+        "Parafoveal telangiectasia",
+        "Retinal traction",
+        "Retinitis",
+        "Chorioretinitis",
+        "Retinitis pigmentosa",
+        "Hemorrhagic retinopathy",
+        "Vitreous hemorrhage",
+        "Branch retinal artery occlusion",
+        "Preretinal hemorrhage",
+        "Drusen and macular deposits"
+      ],
+      "Iris and pupil": [
+        "Lisch nodules",
+        "Anterior segment neovascularization",
+        "Iris melanoma"
+      ],
+      "Ocular trauma": [
+        "Open globe injury"
+      ],
+      "Neuro-ophthalmology and optic nerve": [
+        "Optic disc cupping",
+        "Optic disc pallor",
+        "Optic disc edema",
+        "Anterior ischemic optic neuropathy"
+      ],
+      "Ophthalmic examination and imaging": [
+        "Normal fundus anatomy",
+        "Media haze",
+        "Media haze and optical examination"
+      ],
+      "Visual physiology and fundus anatomy": [
+        "Normal fundus and visual physiology"
+      ],
+      "Neuro-ophthalmology and glaucoma": [
+        "Optic disc cupping and glaucoma",
+        "Optic disc pallor"
       ]
     }
   },
@@ -952,7 +1318,7 @@ export const subjects = [
     "name": "Medicine",
     "slug": "medicine",
     "code": "MED",
-    "sampleCount": 10,
+    "sampleCount": 3250,
     "topics": [
       "Cardiology",
       "Pulmonology",
@@ -1030,7 +1396,7 @@ export const subjects = [
     "name": "Surgery",
     "slug": "surgery",
     "code": "SUR",
-    "sampleCount": 10,
+    "sampleCount": 2650,
     "topics": [
       "General Surgery & Wounds",
       "Trauma & Burns",
@@ -1118,7 +1484,7 @@ export const subjects = [
     "name": "Obstetrics & Gynecology",
     "slug": "obstetrics-gynecology",
     "code": "OBG",
-    "sampleCount": 10,
+    "sampleCount": 2150,
     "topics": [
       "Normal Pregnancy & Labor",
       "Complications of Pregnancy",
@@ -1188,7 +1554,7 @@ export const subjects = [
     "name": "Pediatrics",
     "slug": "pediatrics",
     "code": "PED",
-    "sampleCount": 10,
+    "sampleCount": 1499,
     "topics": [
       "Neonatology",
       "Growth & Development",
@@ -1198,7 +1564,10 @@ export const subjects = [
       "Pediatric Respiratory",
       "Pediatric GI & Liver",
       "Pediatric CNS",
-      "Pediatric Nephrology"
+      "Pediatric Nephrology",
+      "Neonatal congenital anomalies",
+      "Growth and skeletal dysplasias",
+      "Musculoskeletal disorders"
     ],
     "chapters": {
       "Neonatology": [
@@ -1258,6 +1627,16 @@ export const subjects = [
         "Hemolytic Uremic Syndrome",
         "Renal Tumors",
         "Congenital Uropathies"
+      ],
+      "Neonatal congenital anomalies": [
+        "Craniofacial malformations"
+      ],
+      "Growth and skeletal dysplasias": [
+        "Distal radius growth disturbance"
+      ],
+      "Musculoskeletal disorders": [
+        "Dysplasia epiphysealis hemimelica",
+        "Congenital tibial nonunion"
       ]
     }
   },
@@ -1266,12 +1645,39 @@ export const subjects = [
     "name": "Orthopedics",
     "slug": "orthopedics",
     "code": "ORT",
-    "sampleCount": 10,
+    "sampleCount": 1457,
     "topics": [
       "Traumatology & Fractures",
       "Bone Infections & Tumors",
       "Regional Orthopedics",
-      "Joint Diseases & Sports Injuries"
+      "Joint Diseases & Sports Injuries",
+      "Spine imaging",
+      "Degenerative joint disease",
+      "Infection imaging",
+      "Metabolic bone disease",
+      "Benign bone lesions",
+      "Benign fibrous lesions",
+      "Post-traumatic and post-operative changes",
+      "Metabolic and remodeling disorders",
+      "Foot and ankle imaging",
+      "Congenital foot disorders",
+      "Pediatric hip disorders",
+      "Adult hip disorders",
+      "Sclerosing bone dysplasias",
+      "Bone tumors",
+      "Congenital upper-limb disorders",
+      "Foot and ankle trauma",
+      "Foot deformities",
+      "Forefoot disorders",
+      "Knee imaging",
+      "Pediatric foot disorders",
+      "Heel disorders",
+      "Forefoot deformities",
+      "Inflammatory arthropathy",
+      "Spine trauma and fragility fractures",
+      "Forefoot trauma",
+      "Pediatric lower-limb disorders",
+      "Wrist deformities"
     ],
     "chapters": {
       "Traumatology & Fractures": [
@@ -1311,6 +1717,95 @@ export const subjects = [
         "Rheumatoid Arthritis",
         "Crystal Arthropathies",
         "Osteoarthritis"
+      ],
+      "Spine imaging": [
+        "Coronal plane deformity"
+      ],
+      "Degenerative joint disease": [
+        "Degenerative arthropathy"
+      ],
+      "Infection imaging": [
+        "Bone infection"
+      ],
+      "Metabolic bone disease": [
+        "Defective mineralization in children"
+      ],
+      "Benign bone lesions": [
+        "Cystic bone lesions"
+      ],
+      "Benign fibrous lesions": [
+        "Fibrous cortical defect spectrum"
+      ],
+      "Post-traumatic and post-operative changes": [
+        "Ectopic bone formation"
+      ],
+      "Metabolic and remodeling disorders": [
+        "Abnormal bone remodeling"
+      ],
+      "Foot and ankle imaging": [
+        "Calcaneonavicular coalition",
+        "First MTP degenerative disease"
+      ],
+      "Congenital foot disorders": [
+        "Accessory toe deformity"
+      ],
+      "Pediatric hip disorders": [
+        "Femoral head osteonecrosis in childhood",
+        "Physeal slip disorders"
+      ],
+      "Adult hip disorders": [
+        "Femoral head osteonecrosis"
+      ],
+      "Sclerosing bone dysplasias": [
+        "Diffuse osteosclerosis"
+      ],
+      "Bone tumors": [
+        "Primary malignant bone tumors",
+        "Benign surface bone tumors",
+        "Benign intramedullary cartilaginous tumors",
+        "Benign cartilaginous lesions",
+        "Malignant cartilaginous tumors"
+      ],
+      "Congenital upper-limb disorders": [
+        "Congenital hand anomalies"
+      ],
+      "Foot and ankle trauma": [
+        "Midfoot injuries"
+      ],
+      "Foot deformities": [
+        "Flatfoot deformities",
+        "High-arched foot deformities",
+        "Congenital shortening disorders"
+      ],
+      "Forefoot disorders": [
+        "Metatarsal head osteochondrosis"
+      ],
+      "Knee imaging": [
+        "Subchondral insufficiency lesions"
+      ],
+      "Pediatric foot disorders": [
+        "Navicular osteochondrosis"
+      ],
+      "Heel disorders": [
+        "Heel enthesopathy"
+      ],
+      "Forefoot deformities": [
+        "First-ray alignment disorders"
+      ],
+      "Inflammatory arthropathy": [
+        "Inflammatory foot disease"
+      ],
+      "Spine trauma and fragility fractures": [
+        "Vertebral body fractures"
+      ],
+      "Forefoot trauma": [
+        "Phalangeal injuries of the foot"
+      ],
+      "Pediatric lower-limb disorders": [
+        "Congenital tibial nonunion"
+      ],
+      "Wrist deformities": [
+        "Distal radius growth disturbance"
       ]
     }
   },
@@ -1390,13 +1885,44 @@ export const subjects = [
     "name": "Dermatology",
     "slug": "dermatology",
     "code": "DER",
-    "sampleCount": 10,
+    "sampleCount": 1157,
     "topics": [
       "Skin Infections",
       "Papulosquamous Disorders",
       "Vesiculobullous Disorders",
       "Pigmentary Disorders",
-      "Skin Tumors & Appendages"
+      "Skin Tumors & Appendages",
+      "Infections",
+      "Inflammatory dermatoses",
+      "Skin tumors and appendages",
+      "Systemic dermatology",
+      "Genodermatoses",
+      "Vascular disorders",
+      "Connective tissue disorders",
+      "Eczematous Disorders",
+      "Photodermatoses",
+      "Granulomatous Disorders",
+      "Panniculitis & Vasculitis",
+      "Acneiform Disorders",
+      "Adnexal Disorders",
+      "Hair Disorders",
+      "Nail Disorders",
+      "Benign Tumors",
+      "Vascular Lesions",
+      "Scars & Fibrosing Disorders",
+      "Premalignant & Malignant Lesions",
+      "Sexually Transmitted Infections",
+      "Genital Dermatoses",
+      "Infestations",
+      "Urticaria and Hypersensitivity",
+      "Pruritic Disorders",
+      "Heat and Environmental Dermatoses",
+      "Oral Disorders",
+      "Nevi",
+      "Follicular Keratinization Disorders",
+      "Photosensitivity Disorders",
+      "Leprosy",
+      "Dermatopathology"
     ],
     "chapters": {
       "Skin Infections": [
@@ -1413,7 +1939,13 @@ export const subjects = [
         "Seborrheic Dermatitis",
         "Pityriasis Rubra Pilaris",
         "Reactive Arthritis",
-        "Erythroderma"
+        "Erythroderma",
+        "Papulosquamous disorders",
+        "Plaque Psoriasis",
+        "Guttate Psoriasis",
+        "Inverse Psoriasis",
+        "Lichen Nitidus",
+        "Parapsoriasis"
       ],
       "Vesiculobullous Disorders": [
         "Pemphigus Vulgaris",
@@ -1424,7 +1956,9 @@ export const subjects = [
         "Epidermolysis Bullosa Acquisita",
         "Linear IgA Bullous Dermatosis",
         "Hailey-Hailey Disease",
-        "Pemphigoid Gestationis"
+        "Pemphigoid Gestationis",
+        "Vesiculobullous disorders",
+        "Erythema Multiforme"
       ],
       "Pigmentary Disorders": [
         "Vitiligo",
@@ -1435,7 +1969,10 @@ export const subjects = [
         "Neurofibromatosis",
         "Incontinentia Pigmenti",
         "Ochronosis",
-        "Erythema Ab Igne"
+        "Erythema Ab Igne",
+        "Pigmentary disorders",
+        "Nevus Depigmentosus",
+        "Becker Nevus"
       ],
       "Skin Tumors & Appendages": [
         "Acanthosis Nigricans",
@@ -1449,6 +1986,136 @@ export const subjects = [
         "Androgenetic Alopecia",
         "Hidradenitis Suppurativa",
         "Dermatofibroma"
+      ],
+      "Infections": [
+        "Infections"
+      ],
+      "Inflammatory dermatoses": [
+        "Inflammatory dermatoses"
+      ],
+      "Skin tumors and appendages": [
+        "Skin tumors and appendages"
+      ],
+      "Systemic dermatology": [
+        "Systemic dermatology"
+      ],
+      "Genodermatoses": [
+        "Genodermatoses"
+      ],
+      "Vascular disorders": [
+        "Vascular disorders",
+        "Livedo Reticularis"
+      ],
+      "Connective tissue disorders": [
+        "Connective tissue disorders",
+        "Discoid Lupus Erythematosus",
+        "Calcinosis Cutis"
+      ],
+      "Eczematous Disorders": [
+        "Atopic Dermatitis",
+        "Seborrheic Dermatitis",
+        "Nummular Eczema",
+        "Dyshidrotic Eczema",
+        "Lichen Simplex Chronicus",
+        "Stasis Dermatitis"
+      ],
+      "Photodermatoses": [
+        "Porphyria Cutanea Tarda"
+      ],
+      "Granulomatous Disorders": [
+        "Granuloma Annulare"
+      ],
+      "Panniculitis & Vasculitis": [
+        "Erythema Nodosum"
+      ],
+      "Acneiform Disorders": [
+        "Rosacea",
+        "Perioral Dermatitis",
+        "Hidradenitis Suppurativa"
+      ],
+      "Adnexal Disorders": [
+        "Syringoma",
+        "Xanthelasma",
+        "Milia",
+        "Sebaceous Hyperplasia"
+      ],
+      "Hair Disorders": [
+        "Alopecia Areata",
+        "Trichotillomania",
+        "Frontal Fibrosing Alopecia"
+      ],
+      "Nail Disorders": [
+        "Nail Psoriasis",
+        "Koilonychia",
+        "Clubbing",
+        "Terry Nails",
+        "Onycholysis",
+        "Beau Lines",
+        "Chronic Paronychia",
+        "Leukonychia",
+        "Onychogryphosis"
+      ],
+      "Benign Tumors": [
+        "Seborrheic Keratosis"
+      ],
+      "Vascular Lesions": [
+        "Pyogenic Granuloma",
+        "Cherry Angioma",
+        "Infantile Hemangioma"
+      ],
+      "Scars & Fibrosing Disorders": [
+        "Keloid"
+      ],
+      "Premalignant & Malignant Lesions": [
+        "Basal Cell Carcinoma",
+        "Actinic Keratosis",
+        "Keratoacanthoma"
+      ],
+      "Sexually Transmitted Infections": [
+        "Genital Herpes"
+      ],
+      "Genital Dermatoses": [
+        "Zoon Balanitis"
+      ],
+      "Infestations": [
+        "Pediculosis Capitis",
+        "Pediculosis Pubis"
+      ],
+      "Urticaria and Hypersensitivity": [
+        "Acute Urticaria",
+        "Dermographism",
+        "Cholinergic Urticaria",
+        "Angioedema"
+      ],
+      "Pruritic Disorders": [
+        "Prurigo Nodularis"
+      ],
+      "Heat and Environmental Dermatoses": [
+        "Erythema Ab Igne"
+      ],
+      "Oral Disorders": [
+        "Aphthous Ulcer",
+        "Geographic Tongue",
+        "Angular Cheilitis",
+        "Mucous Cyst"
+      ],
+      "Nevi": [
+        "Congenital Melanocytic Nevus"
+      ],
+      "Follicular Keratinization Disorders": [
+        "Keratosis Pilaris"
+      ],
+      "Photosensitivity Disorders": [
+        "Phytophotodermatitis"
+      ],
+      "Leprosy": [
+        "Lepromatous Leprosy"
+      ],
+      "Dermatopathology": [
+        "Lichen Planus Histology",
+        "Pemphigus Vulgaris Histology",
+        "Bullous Pemphigoid Histology",
+        "Dermatitis Herpetiformis Histology"
       ]
     }
   },
@@ -1457,13 +2124,34 @@ export const subjects = [
     "name": "Radiology",
     "slug": "radiology",
     "code": "RAD",
-    "sampleCount": 10,
+    "sampleCount": 1078,
     "topics": [
       "General Physics & Principles",
       "Chest & CVS Imaging",
       "Neuroimaging",
       "GI & GU Imaging",
-      "MSK Imaging"
+      "MSK Imaging",
+      "Musculoskeletal imaging",
+      "Pediatric imaging",
+      "Chest imaging",
+      "Abdominal imaging",
+      "Breast imaging",
+      "Neuroradiology",
+      "Head and neck imaging",
+      "Pelvic imaging",
+      "Obstetric imaging",
+      "Genitourinary imaging",
+      "Cardiovascular imaging",
+      "Gastrointestinal imaging",
+      "Vascular imaging",
+      "Thoracic imaging",
+      "Cardiothoracic imaging",
+      "Hepatobiliary imaging",
+      "Pediatric thoracic imaging",
+      "Pediatric gastrointestinal imaging",
+      "Pancreatic imaging",
+      "Radiographic anatomy",
+      "Dental imaging"
     ],
     "chapters": {
       "General Physics & Principles": [
@@ -1488,7 +2176,12 @@ export const subjects = [
         "Infectious Diseases of Chest",
         "Lung Cancer Imaging",
         "Aortic Diseases",
-        "Pulmonary Edema"
+        "Pulmonary Edema",
+        "Air-space disease",
+        "Pleural disease",
+        "Thoracic CT",
+        "Diffuse lung opacities",
+        "Opportunistic infections"
       ],
       "Neuroimaging": [
         "Traumatic Brain Injury",
@@ -1496,7 +2189,9 @@ export const subjects = [
         "Demyelinating Diseases",
         "Ischemic Stroke",
         "CNS Infections",
-        "Brain Tumors"
+        "Brain Tumors",
+        "Intracranial trauma",
+        "Intracranial hemorrhage"
       ],
       "GI & GU Imaging": [
         "Esophageal Diseases",
@@ -1507,13 +2202,252 @@ export const subjects = [
         "Bowel Obstruction",
         "Liver Tumors",
         "Renal Imaging",
-        "Renal Tumors"
+        "Renal Tumors",
+        "Acute abdomen",
+        "Bowel obstruction",
+        "Large bowel obstruction"
       ],
       "MSK Imaging": [
         "Bone Tumors",
         "Benign Bone Tumors",
         "Arthritis Imaging",
-        "Spine Imaging"
+        "Spine Imaging",
+        "Wrist trauma",
+        "Forearm trauma",
+        "Hand trauma",
+        "Hip trauma"
+      ],
+      "Musculoskeletal imaging": [
+        "Bone dysplasia",
+        "Shoulder trauma",
+        "Wrist trauma",
+        "Foot trauma",
+        "Ankle trauma",
+        "Bone tumors",
+        "Sacroiliac joints",
+        "Metabolic bone disease",
+        "Knee ligaments",
+        "Benign bone tumors",
+        "Cartilage tumors",
+        "Shoulder disorders",
+        "Crystal arthropathy",
+        "Hip osteonecrosis",
+        "Hand arthritis",
+        "Pathological fracture",
+        "Cystic bone lesions",
+        "Intracapsular hip fracture",
+        "Axial spondyloarthritis",
+        "Osteoblastic disease",
+        "Pediatric incomplete fracture",
+        "Transitional ankle fracture",
+        "Plasma cell disorders",
+        "Paget disease",
+        "Marrow infiltration",
+        "Healing pathological fracture",
+        "Metastatic pattern",
+        "Elbow effusion",
+        "Syndesmophytes",
+        "Femoral head viability",
+        "Fracture risk in myeloma"
+      ],
+      "Pediatric imaging": [
+        "Neonatal abdomen",
+        "Foreign bodies",
+        "Elbow trauma",
+        "Hip disorders",
+        "Limb alignment",
+        "Neonatal lung",
+        "Skeletal dysplasia",
+        "Abdominal tumors",
+        "Neonatal obstruction",
+        "Physeal trauma",
+        "Metabolic bone disease",
+        "Bone fragility"
+      ],
+      "Chest imaging": [
+        "Pulmonary edema",
+        "Pulmonary vascular disease",
+        "Interstitial lung disease",
+        "Granulomatous disease",
+        "Pleural infection",
+        "Airway disease",
+        "Pleural malignancy",
+        "Cystic lung disease",
+        "Lobar collapse",
+        "Obstructive disease",
+        "Diaphragmatic disorders",
+        "Trauma",
+        "Mediastinal masses",
+        "Pulmonary nodules"
+      ],
+      "Abdominal imaging": [
+        "Perforation",
+        "Radiographic signs",
+        "Appendix",
+        "Pancreas",
+        "Liver tumors",
+        "Inflammatory bowel disease",
+        "Colon",
+        "Bowel obstruction",
+        "Trauma",
+        "Bowel ischemia",
+        "Benign liver tumors",
+        "Abdominal wall",
+        "Esophagus"
+      ],
+      "Breast imaging": [
+        "Calcifications",
+        "Solid breast lesions",
+        "Fibroepithelial tumors",
+        "Fat necrosis",
+        "Ductal lesions",
+        "Fat-containing lesions",
+        "Cystic lesions",
+        "Benign calcification",
+        "Reconstruction devices",
+        "Mass assessment",
+        "Systemic breast edema",
+        "Benign calcifications",
+        "Implant complications",
+        "Ultrasound terminology",
+        "Complex cystic lesions",
+        "Ductography",
+        "Implant follow-up"
+      ],
+      "Neuroradiology": [
+        "Traumatic hemorrhage",
+        "Ischemic stroke",
+        "Brain tumors",
+        "Extra-axial tumors",
+        "Demyelination",
+        "Cerebellopontine angle",
+        "Infection",
+        "Venous disorders",
+        "Sellar emergencies",
+        "Sellar masses",
+        "Vascular malformations",
+        "Small vessel disease",
+        "Craniocervical junction",
+        "Cisternal lesions",
+        "Spine",
+        "Pediatric tumors",
+        "Traumatic axonal injury",
+        "Intracranial metastatic disease",
+        "Ventricular obstruction",
+        "Dural venous sinuses",
+        "Mass effect"
+      ],
+      "Head and neck imaging": [
+        "Orbital trauma",
+        "Thyroid",
+        "Temporal bone trauma",
+        "Salivary tumors",
+        "Salivary obstruction",
+        "Thyroid Doppler",
+        "Cystic cervical nodes"
+      ],
+      "Pelvic imaging": [
+        "Adnexal masses",
+        "Adnexal cysts",
+        "Mullerian anomalies",
+        "Myometrial disease",
+        "Fallopian tube",
+        "Metastases",
+        "Adnexal mass",
+        "Intrauterine device localization",
+        "Uterine calcification",
+        "Adnexal torsion",
+        "Inguinal hernia",
+        "Hemorrhagic cyst",
+        "Adnexal teratoma"
+      ],
+      "Obstetric imaging": [
+        "Gestational trophoblastic disease",
+        "Early pregnancy",
+        "Postpartum hemorrhage",
+        "Mullerian anomalies"
+      ],
+      "Genitourinary imaging": [
+        "Renal tumors",
+        "Renal calcification",
+        "Acute scrotum",
+        "Obstructive nephropathy",
+        "Renal mass enhancement",
+        "Renal angiomyolipomas",
+        "Echogenic renal mass"
+      ],
+      "Cardiovascular imaging": [
+        "Aorta"
+      ],
+      "Gastrointestinal imaging": [
+        "Hirschsprung disease",
+        "Pharyngoesophageal diverticula",
+        "Free intraperitoneal gas",
+        "Large bowel obstruction",
+        "Colitis complications",
+        "Chronic inflammatory bowel disease",
+        "Appendicitis complication",
+        "Hiatal hernia anatomy",
+        "Diverticulitis complications"
+      ],
+      "Vascular imaging": [
+        "Renal angiography"
+      ],
+      "Thoracic imaging": [
+        "Pediatric foreign body",
+        "Pulmonary metastases",
+        "Pulmonary mass",
+        "Secondary pneumothorax",
+        "Bronchiectasis",
+        "Opportunistic infection",
+        "Esophageal dilation",
+        "Pulmonary edema signs",
+        "Opaque hemithorax"
+      ],
+      "Cardiothoracic imaging": [
+        "Pericardial fluid"
+      ],
+      "Hepatobiliary imaging": [
+        "Gallbladder ultrasound",
+        "Biliary obstruction",
+        "Tumor enhancement",
+        "CT of cholecystitis",
+        "Liver abscess"
+      ],
+      "Pediatric thoracic imaging": [
+        "Neonatal respiratory distress",
+        "Meconium aspiration",
+        "Congenital diaphragmatic hernia"
+      ],
+      "Pediatric gastrointestinal imaging": [
+        "Congenital obstruction",
+        "Intussusception"
+      ],
+      "Pancreatic imaging": [
+        "Local tumor staging",
+        "Chronic calcific pancreatitis"
+      ],
+      "Radiographic anatomy": [
+        "Ankle mortise",
+        "Ankle lateral view",
+        "Lisfranc alignment",
+        "Foot oblique view",
+        "Foot weight-bearing",
+        "Chest frontal view",
+        "Chest lateral view",
+        "Elbow AP",
+        "Elbow lateral",
+        "Hand PA",
+        "Hand oblique",
+        "Knee AP",
+        "Knee lateral",
+        "Patellar skyline",
+        "Shoulder Grashey view",
+        "Scapular Y view",
+        "Lateral skull"
+      ],
+      "Dental imaging": [
+        "Panoramic radiography"
       ]
     }
   },

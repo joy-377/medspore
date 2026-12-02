@@ -1,0 +1,99 @@
+
+> medspore@1.0.0 smoke
+> node --no-warnings --experimental-loader ./tools/qa-loader.mjs tools/smoke.mjs
+
+{
+  "status": "PASS",
+  "rendered": 22,
+  "details": [
+    {
+      "label": "Homepage",
+      "bytes": 17819
+    },
+    {
+      "label": "Daily dose",
+      "bytes": 4400
+    },
+    {
+      "label": "QBank",
+      "bytes": 12599
+    },
+    {
+      "label": "Test series",
+      "bytes": 4428
+    },
+    {
+      "label": "No active exam screen",
+      "bytes": 339
+    },
+    {
+      "label": "No result yet",
+      "bytes": 309
+    },
+    {
+      "label": "No review yet",
+      "bytes": 250
+    },
+    {
+      "label": "Profile",
+      "bytes": 5799
+    },
+    {
+      "label": "Insights",
+      "bytes": 17965
+    },
+    {
+      "label": "Settings",
+      "bytes": 4201
+    },
+    {
+      "label": "Medical articles",
+      "bytes": 120652
+    },
+    {
+      "label": "Subject Anatomy",
+      "bytes": 10933
+    },
+    {
+      "label": "First article",
+      "bytes": 6934
+    },
+    {
+      "label": "Related MCQs",
+      "bytes": 70
+    },
+    {
+      "label": "Flashcards and mnemonics",
+      "bytes": 1144
+    },
+    {
+      "label": "Free notes",
+      "bytes": 1873
+    },
+    {
+      "label": "PYQ collections",
+      "bytes": 1334
+    },
+    {
+      "label": "Saved library",
+      "bytes": 720
+    },
+    {
+      "label": "Mistake vault",
+      "bytes": 392
+    },
+    {
+      "label": "Test history",
+      "bytes": 559
+    },
+    {
+      "label": "Shared MCQ",
+      "bytes": 343
+    },
+    {
+      "label": "Practice empty state",
+      "bytes": 3980
+    }
+  ],
+  "errors": []
+}

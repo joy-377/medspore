@@ -6,7 +6,8 @@
 // Schema and MCQ IDs preserved for existing MedSpore frontend compatibility.
 // Note: QBank's current search code does not search tags; flashcard matching
 // requires a separate frontend change and cannot be enabled from this file.
-export default [
+import visualQuestions from '../image-mcqs/microbiology.js';
+const existingQuestions = [
   {
     "id": "MIC-Q-000001",
     "subjectId": "microbiology",
@@ -47704,3 +47705,4 @@ export default [
     "editorialObjective": "Strongyloides stercoralis/lab"
   }
 ];
+export default [...existingQuestions, ...visualQuestions];
