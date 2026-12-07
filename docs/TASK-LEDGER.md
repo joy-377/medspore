@@ -4,6 +4,7 @@
 |---|---|---|
 | Phase 0 audit | Completed | [Audit](BASELINE-AUDIT.md), pinned to `93fdc57`. |
 | Phase 1 engineering foundation | Completed and approved | Checkpoint dated 2026-12-07 on `medspore-v2-premium`. Integrity gate, documentation and regression tests verified locally. Phase 2 awaits separate approval. |
+| Reusable Codex skills setup | Installed in the development checkout | [Reviewed skills and reuse instructions](AGENT-SKILLS.md). Draft PR integrity verification tracks the published development head. |
 | Design system | Awaits approval | Token and component pilot with mobile and accessibility checks. |
 | Redesign, solved library, SEO and release | Future | Separate approval, editorial and external verification gates described in the audit. |
 
