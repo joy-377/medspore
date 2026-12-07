@@ -39,6 +39,8 @@ jobs:
           python3 -m pip install playwright==1.62.0
           python3 -m playwright install --with-deps chromium
       - name: Test browser behavior
+        env:
+          MEDSPORE_OVERFLOW_PROFILE: github-ubuntu-playwright
         run: |
           set -o pipefail
           if python3 tests/browser_regression.py 2>&1 | tee "$RUNNER_TEMP/browser-regression.log"; then

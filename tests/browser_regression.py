@@ -51,7 +51,9 @@ class BrowserRegression(unittest.TestCase):
 
     def test_home_navigation_and_existing_overflow_limits(self):
         _, page = self.page(service_workers="block")
-        limits = json.loads((ROOT / "tools/baselines/mobile-overflow.json").read_text())
+        profile = os.environ.get("MEDSPORE_OVERFLOW_PROFILE", "cloud-chromium")
+        profiles = json.loads((ROOT / "tools/baselines/mobile-overflow.json").read_text())
+        limits = profiles[profile]
         self.load(page, "/")
         expect(page.locator("#view").get_by_role("heading", name="Daily Goal")).to_be_visible()
         expect(page.locator("#view").get_by_role("heading", name="Clinical Pearl")).to_be_visible()
