@@ -10,6 +10,8 @@ The intended central catalog is the owner's private `joy-377/AI-Business-Skills`
 
 For BUGOL, PrepNexa, GNM and future projects, copy the two reviewed skill folders into each project's `.agents/skills/`, or into `~/.agents/skills/` on an owner-controlled persistent Codex CLI host. Retain `LICENSE`, `NOTICE.md` where applicable and `UPSTREAM.md`. Start a new Codex session in the target project and confirm both skills are listed and can be read. Keep project-specific constraints in the target repository. Review upstream changes before replacing either copy.
 
-## Integrity verification
+## Discovery and integrity verification
 
-The draft pull request from `medspore-v2-premium` to `main` is the hosted integrity checkpoint. Inspect the check attached to the current PR head. Keep the PR a draft and unmerged. Phase 2 remains separate.
+A fresh Codex app server listed both skills as enabled repository skills and resolved readable instructions from a clean checkout of the published development commit. This verifies discovery without submitting a model request. A separate hosted Cloud task and in-task invocation remain unverified because the environment proxy denied access to the Cloud task launcher.
+
+[Draft PR #7](https://github.com/joy-377/medspore/pull/7) from `medspore-v2-premium` to `main` is the hosted integrity checkpoint. Inspect the check attached to the current PR head. Keep the PR a draft and unmerged. Phase 2 remains separate.
