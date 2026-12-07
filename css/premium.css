@@ -116,3 +116,6 @@ body{font-size:15px;line-height:1.62}
 .ms-reading :where(.ms-section-trap,.exam-trap){border-left:3px solid #da7777!important}
 .ms-reading table{font-variant-numeric:tabular-nums}
 @media(max-width:480px){.ms-activity-chart{gap:3px}.ms-activity-col{grid-template-rows:auto 77px auto}.ms-activity-col>small{font-size:.56rem}}
+/* Final edition controls */
+.q-builder select,.q-builder input:not([type=checkbox]){width:100%;margin:5px 0 10px;padding:10px;border-radius:10px;background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.q-builder .stack>label{display:block;min-width:0}.ms-local-figure img{max-width:100%;height:auto;object-fit:contain}.ms-image-zoom{display:block;max-width:100%;margin:auto;background:transparent;border:0}.ms-zoom-scroll{overflow:auto;max-height:70vh}.ms-zoom-scroll img{display:block;max-width:none;max-height:none;min-width:100%;height:auto}.ms-image-credit{font-size:.75rem}.ms-subtopic-details{margin-top:12px}.ms-subtopic-choice{width:100%;text-align:left;justify-content:space-between}.ms-subtopic-choice small{white-space:nowrap}.q-builder .q-sub-head{min-width:0}.q-builder .q-check span{overflow-wrap:anywhere}

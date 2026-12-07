@@ -1,0 +1,32 @@
+{
+  "status": "PARTIAL",
+  "tests": [
+    {
+      "test": "Mobile homepage",
+      "status": "FAIL",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://medspore.pages.dev/\nCall log:\n  - navigating to \"https://medspore.pages.dev/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "test": "Daily metadata reveal",
+      "status": "FAIL",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://medspore.pages.dev/daily/\nCall log:\n  - navigating to \"https://medspore.pages.dev/daily/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "test": "Fixed mock start, answer, reload, submit",
+      "status": "FAIL",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://medspore.pages.dev/tests/\nCall log:\n  - navigating to \"https://medspore.pages.dev/tests/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "test": "Custom anatomy image-only filter",
+      "status": "FAIL",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://medspore.pages.dev/qbank/\nCall log:\n  - navigating to \"https://medspore.pages.dev/qbank/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "test": "Theme switching",
+      "status": "FAIL",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://medspore.pages.dev/settings/\nCall log:\n  - navigating to \"https://medspore.pages.dev/settings/\", waiting until \"domcontentloaded\"\n"
+    }
+  ],
+  "pageErrors": [],
+  "scope": "Local Chromium mobile viewport; external Firebase blocked; no live deployment"
+}

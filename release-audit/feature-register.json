@@ -1,0 +1,29 @@
+{
+  "release": "20261206-RC1",
+  "status": "static-validated; browser and live acceptance outstanding",
+  "source": "MedSpore-FINAL-Tablet-First-Redesign-200-Articles-1380-MCQs.zip",
+  "features": {
+    "questionBank": "37989 records, stable legacy + numeric ID",
+    "localVisuals": "7336 question assets and 655 explanation assets; hash and path reconciliation",
+    "fixedMockTests": "440 packs, 14250 nonrepeating slots; exam config separated",
+    "dailyDose": "365 fixed 10-question sets, IST",
+    "clinicalPearl": "deterministic rotation of existing articles",
+    "taxonomy": "18197 migrations; 1489 active groups >=10; 266 residual microtopic items accessible by topic",
+    "metadataRules": "practice modes show, daily reveals after answer, exams after submit",
+    "customTests": "subject/topic/subtopic, difficulty/type/revision/priority/all selection",
+    "visualMix": "variable randomized gaps; no forced irrelevant image",
+    "savedAndMistakes": "existing state retained, mistake vault, due revision",
+    "analytics": "subject and weak-topic analysis, test result review",
+    "relatedPractice": "related concept practice",
+    "report": "mailto with question ID",
+    "resume": "local stored session, fixed continuous timer",
+    "offline": "explicit subject text or media cache, quota dependent",
+    "themes": "source design and themes retained, additional responsive media controls",
+    "SEO": "490 sitemap URLs, local topic guides, trust pages",
+    "AdSense": "existing publisher metadata and ads.txt; no ads injected",
+    "PWA": "versioned caching, local visual files",
+    "medicalLimits": "AI editorial audit only; no independent medical or legal verification",
+    "examLimits": "INI-CET SBA only; editorial not official weighting",
+    "QA": "static + rendering checks pass; browser admin-blocked; preview required"
+  }
+}

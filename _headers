@@ -16,3 +16,7 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
+/release-audit/*
+  X-Robots-Tag: noindex, nofollow
+/tools/*
+  X-Robots-Tag: noindex, nofollow
