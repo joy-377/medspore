@@ -1,0 +1,44 @@
+name: MedSpore integrity
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Protected content and routes
+        run: |
+          node tools/check-integrity.mjs
+          python3 tools/check_routes.py
+          python3 -m unittest discover -s tests -p test_route_gate.py
+      - name: Existing release validation and render smoke
+        run: npm test
+      - name: Build generated output outside the checkout
+        run: |
+          npm run build -- --output-dir "$RUNNER_TEMP/medspore-build"
+          cmp sitemap.xml "$RUNNER_TEMP/medspore-build/sitemap.xml"
+      - name: Prepare browser testing
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --with-deps chromium
+      - name: Test browser behavior
+        run: python3 tests/browser_regression.py
+      - name: Verify tests left the checkout clean
+        run: test -z "$(git status --porcelain)"
