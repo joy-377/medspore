@@ -646,3 +646,15 @@ body:has(.v24-public-home) .ms-public-preview { max-width:var(--ms-workspace); }
   .v26-library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .v26-saved-mcqs { grid-column:1/-1; }
 }
+
+/* Leave room for wider system fonts around the two navigation transitions. */
+@media (740px <= width < 1120px) {
+  #app-shell .app-topbar { gap:7px; padding-inline:12px; }
+}
+@media (740px <= width < 980px) {
+  #app-shell .app-topbar .bottom-nav a { gap:4px; padding-inline:5px; }
+}
+@media (980px <= width < 1120px) {
+  .v26-desktop-nav { gap:4px; }
+  .v26-desktop-nav a,.v26-desktop-nav summary { gap:5px; padding-inline:7px; }
+}

@@ -108,13 +108,14 @@ class BrowserRegression(unittest.TestCase):
                             self.assertGreater(nav_y, 790)
                         else:
                             self.assertLess(nav_y, 65)
-            with self.subTest(theme=theme, width=360, font="DejaVu Sans"):
-                page.set_viewport_size({"width": 360, "height": 880})
-                page.add_style_tag(content='body { font-family: "DejaVu Sans", monospace; }')
-                self.assertEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 0)
-                self.assertTrue(page.locator(".v24-articles .v24-feature").evaluate_all(
-                    "cards => cards.every(card => card.scrollWidth <= card.clientWidth)"
-                ))
+            page.add_style_tag(content='body { font-family: "DejaVu Sans", monospace; }')
+            for width in (360, 740, 768, 980, 1024):
+                with self.subTest(theme=theme, width=width, font="DejaVu Sans"):
+                    page.set_viewport_size({"width": width, "height": 880})
+                    self.assertEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 0)
+                    self.assertTrue(page.locator(".v24-articles .v24-feature").evaluate_all(
+                        "cards => cards.every(card => card.scrollWidth <= card.clientWidth)"
+                    ))
         self.assertEqual(surfaces["light"],surfaces["dark"])
 
     def test_v24_daily_navigation_and_independent_progress(self):
