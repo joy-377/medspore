@@ -14,7 +14,7 @@ export function articleRoster() {
 }
 
 export function clinicalPearl(articles, date) {
-  const tips = articles.filter(article => article.category === 'Clinical Tips');
+  const tips = articles.filter(article => article.category === 'Clinical Tips' && !article.clinicalReview);
   const dayNumber = Math.floor(Date.parse(date + 'T12:00:00Z') / 86_400_000);
   return shuffle(tips, hash('MedSpore clinical pearls 2026'))[dayNumber % tips.length];
 }

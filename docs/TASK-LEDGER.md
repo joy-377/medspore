@@ -69,3 +69,7 @@ Base 250fb422dd0c. Focused on final matrix units 08, 19, 20, 24, 25, 27, 29, 44 
 ## Final website engineering pass · 8 December 2026 (IST)
 
 Base 7bf559aa18f9. Whole-subject QBank counts no longer wait for catalogue data where registry totals give the exact count. Exact filtered pools and actual test generation still use catalogues. The direct QBank page preloads its module and the Generate control prevents overlapping submissions while showing preparation state. The app retains specific direct-page metadata and updates canonicals, indexing directives and titles during internal navigation. Trust links and the active-page state are accessible from the shell. The [website release checklist](WEBSITE-RELEASE-CHECKLIST.md) separates preview review from editorial and external account verification.
+
+## V2.5 development candidate · 8 December 2026 (IST)
+
+Continued from `542d21031979`. The V2.5 work uses the original ECG/cross mark and hero artwork, adds a styled no-JavaScript entry, preserves the 19 home subject cards, and applies shared accents to the home, study workspace, Custom builder, Exam Centre, Insights and account surfaces. The exact continuation instructions and release gates are in [MEDSPORE-PROGRESS.md](../MEDSPORE-PROGRESS.md).

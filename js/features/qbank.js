@@ -1,3 +1,5 @@
+import {practiceMinutes} from '/data/config/exams.js';
+import {icon} from '../core/icons.js';
 import {subjects,catalogs,sampleMixed} from '../data/bank.js';
 import {getState,update} from '../core/storage.js';
 import {esc} from '../core/helpers.js';
@@ -23,6 +25,7 @@ function toggle(keys,on){
 const opts=(items,value)=>items.map(([key,label])=>`<option value="${esc(key)}" ${key===value?'selected':''}>${esc(label)}</option>`).join('');
 
 let priorQuery=null;
+let showAllSubjects=false;
 function sync(){
   if(priorQuery===location.search)return;
   priorQuery=location.search;
@@ -46,15 +49,15 @@ function box(label,keys,action,data,selected,detail=''){
     ${count===keys.length?'checked':count?'data-partial="true" aria-checked="mixed"':''}>
     <span>${esc(label)}${detail?`<small>${esc(detail)}</small>`:''}</span></label>`;
 }
-function tree(subject,selected){
+function tree(subject,selected,compact){
   const open=form.expanded.includes(subject.id),keys=subjectKeys(subject);
   const name=subject.id==='obg'?'Obstetrics & Gynaecology':subject.name;
-  return `<div class="q-sub"><div class="q-sub-head">${box(name,keys,'qbank-subject',`data-subject="${subject.id}"`,selected,`${keys.length} groups`)}
-    <button class="q-expand" data-action="qbank-expand" data-key="${subject.id}" aria-label="Topics for ${esc(name)}" aria-expanded="${open}">${open?'−':'+'}</button></div>
+  return `<div class="q-sub v24-subject-${subject.slug}${compact?' v25-compact-extra':''}"><div class="q-sub-head">${box(name,keys,'qbank-subject',`data-subject="${subject.id}"`,selected,`${subject[form.type==='text'?'textCount':form.type==='image'?'imageCount':'sampleCount'].toLocaleString('en-IN')} MCQs in subject`)}
+    <button class="q-expand" data-action="qbank-expand" data-key="${subject.id}" aria-label="Topics for ${esc(name)}" aria-expanded="${open}">${icon('chevron')}</button></div>
     ${open?`<div class="q-topic-list">${subject.topics.map(topic=>{
       const key=token(subject.id,topic,''),expanded=form.expanded.includes(key);
       return `<div><div class="q-sub-head">${box(topic,leaves(subject,topic),'qbank-topic',`data-subject="${subject.id}" data-topic="${esc(topic)}"`,selected)}
-        <button class="q-expand" data-action="qbank-expand" data-key="${esc(key)}" aria-label="Subtopics for ${esc(topic)}" aria-expanded="${expanded}">${expanded?'−':'+'}</button></div>
+        <button class="q-expand" data-action="qbank-expand" data-key="${esc(key)}" aria-label="Subtopics for ${esc(topic)}" aria-expanded="${expanded}">${icon('chevron')}</button></div>
         ${expanded?`<div class="v24-qbank-leaves">${[...(subject.chapters[topic]||[]),'@rest'].map(chapter=>{
           const leaf=token(subject.id,topic,chapter);
           return box(chapter==='@rest'?'Other questions in this topic':chapter,[leaf],'qbank-leaf',`data-key="${esc(leaf)}"`,selected);
@@ -116,15 +119,19 @@ export async function renderQBank(){
   const count=await matchCount(),selected=new Set(form.selected);
   const setting=getState().settings.customMarking||{correct:1,deduction:0};
   const levels=['Easy','Moderate','Hard'];
-  return `${pageHeader('','Custom QBank','Build a timed test from your selected subjects and topics. Answers and metadata appear after submission.')}
+  const selectedSubjects=subjects.filter(subject=>subjectKeys(subject).some(key=>selected.has(key)));
+  const expandedSubjects=subjects.filter(subject=>form.expanded.includes(subject.id));
+  const compactSubjects=new Set([...new Set([...expandedSubjects,...selectedSubjects,...subjects])].slice(0,4));
+  return `${pageHeader('','Custom Question Bank','Build a timed test from your selected subjects and topics. Answers and metadata appear after submission.')}
     <div class="q-builder v24-qbank">
       <section class="card v24-qbank-tree">
         <div class="section-head"><h2>Subjects &amp; topics</h2><div class="flex-wrap">
           <button class="btn small secondary" data-action="qbank-all">Select all</button>
           <button class="btn small secondary" data-action="qbank-clear">Clear all</button>
         </div></div>
-        <p class="muted tiny">${selected.size.toLocaleString('en-IN')} groups selected</p>
-        ${subjects.map(subject=>tree(subject,selected)).join('')}
+        <p class="muted tiny">${selectedSubjects.length} of ${subjects.length} subjects selected</p>
+        ${subjects.map(subject=>tree(subject,selected,!showAllSubjects&&!compactSubjects.has(subject))).join('')}
+        <button class="btn secondary v25-expand-subjects" type="button" aria-expanded="${showAllSubjects}" data-action="qbank-show-subjects">${showAllSubjects?'Show fewer subjects':`Show all ${subjects.length} subjects`} ${icon('chevron')}</button>
       </section>
       <section class="card v24-qbank-config">
         <h2>Test settings</h2>
@@ -158,7 +165,7 @@ export async function renderQBank(){
 function markingNote(){
   if(form.exam==='usmle')return 'Practice score: 1 point per correct answer. No official scaled score.';
   if(form.exam==='custom')return 'Custom marking is saved on this device.';
-  return 'Legacy practice scoring. This is not a claim about current official exam rules.';
+  return 'Scoring and timing use the selected practice configuration. These are not official exam settings.';
 }
 let seq=0,starting=false;
 async function refresh(restore){
@@ -185,7 +192,8 @@ export async function updateQBankSearch(value){form.search=value;save();await up
 export async function qbankAction(action,el){
   const {key,topic,subject:subjectId}=el.dataset;
   const subject=subjects.find(s=>s.id===subjectId);
-  if(action==='qbank-expand')form.expanded=form.expanded.includes(key)?form.expanded.filter(x=>x!==key):[...form.expanded,key];
+  if(action==='qbank-show-subjects')showAllSubjects=!showAllSubjects;
+  else if(action==='qbank-expand')form.expanded=form.expanded.includes(key)?form.expanded.filter(x=>x!==key):[...form.expanded,key];
   else if(action==='qbank-all')form.selected=all;
   else if(action==='qbank-clear')form.selected=[];
   else if(action==='qbank-subject'&&subject){
@@ -206,7 +214,7 @@ export async function qbankAction(action,el){
       const count=requested(matches.length), marking=form.exam==='custom'?customMarking():null;
       if(!count||form.exam==='custom'&&!marking){toast(selectionMessage(matches.length),'error');return true}
       const questions=sampleMixed(matches,count).map(q=>q.id);
-      await prepareTest({exam:form.exam,kind:'qbank',title:'Custom QBank Test',questions,count,minutes:Math.ceil(count*(form.exam==='inicet'?.9:210/180)),sections:1,marking});
+      await prepareTest({exam:form.exam,kind:'qbank',title:'Custom QBank Test',questions,count,minutes:practiceMinutes(form.exam,count),sections:1,marking});
     } finally {
       starting=false;
       el.removeAttribute('aria-busy');

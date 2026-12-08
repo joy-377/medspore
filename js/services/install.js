@@ -2,8 +2,9 @@ import {toast,openModal,closeOverlay} from '../components/layout.js';
 import {icon} from '../core/icons.js';
 let installEvent=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;window.dispatchEvent(new Event('medspore-install-ready'))});
-window.addEventListener('appinstalled',()=>{installEvent=null;toast('MedSpore is installed. Open it from your Home Screen.','success')});
+window.addEventListener('appinstalled',()=>{installEvent=null;document.documentElement.dataset.installed='true';toast('MedSpore is installed. Open it from your Home Screen.','success')});
 const installed=()=>window.matchMedia?.('(display-mode: standalone)')?.matches||window.navigator.standalone===true;
+if(installed())document.documentElement.dataset.installed='true';
 const isiOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent||'');
 const isAndroid=()=>/android/i.test(navigator.userAgent||'');
 export function installApp(){if(installed()){toast('MedSpore is already installed.');return}

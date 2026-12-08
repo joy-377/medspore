@@ -1,7 +1,7 @@
 /* MedSpore offline shell. Versioned network-first strategy prevents old MCQ modules from masking new questions. */
-const VERSION='medspore-v24-r5';
+const VERSION='medspore-v25-r1';
 const LEGACY='medspore-final-20261206-r1';
-const PREVIOUS=['medspore-v24-r4','medspore-v24-r3','medspore-v24-r2','medspore-v24-r1',LEGACY];
+const PREVIOUS=['medspore-v24-r5','medspore-v24-r4','medspore-v24-r3','medspore-v24-r2','medspore-v24-r1',LEGACY];
 const revisedClinicalSlugs=new Set([
  '109-top-5-dangerous-drug-drug-interactions',
  '501-cardiovascular-endocrine-drug-of-choice-doc',
@@ -25,7 +25,7 @@ async function cachedResponse(request){
  if(downloaded)return downloaded;
  if(request.mode==='navigate'&&offlineStudyRoutes.has(path))return caches.match(path);
 }
-const SHELL=['/','/css/base.css','/css/light-theme.css','/css/dark-theme.css','/css/layout.css','/css/components.css','/css/quiz.css','/css/responsive.css','/css/premium.css','/js/main.js','/js/core/exam-rules.js','/js/data/articles.js','/js/features/subject-guide.js','/manifest.webmanifest','/assets/icons/icon-192.png','/assets/icons/icon-512.png','/offline.html'];
+const SHELL=['/','/css/base.css','/css/light-theme.css','/css/dark-theme.css','/css/layout.css','/css/components.css','/css/quiz.css','/css/responsive.css','/css/premium.css','/js/main.js','/js/core/exam-rules.js','/js/data/articles.js','/js/features/subject-guide.js','/manifest.webmanifest','/assets/favicon.svg','/assets/icons/icon-192.png','/assets/icons/icon-512.png','/offline.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const keep=[VERSION,...PREVIOUS];

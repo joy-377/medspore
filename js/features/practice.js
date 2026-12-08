@@ -48,7 +48,7 @@ export async function renderDaily(){
 export async function renderPractice(){if(['daily','shared'].includes(practice?.mode))practice=null;if(!practice){const saved=getState().activePractice;if(saved?.ids?.length){const qs=await questionsByIds(saved.ids);if(qs.length===saved.ids.length)practice={questions:qs,mode:saved.mode,key:saved.key,index:saved.index,choices:saved.choices||{},date:saved.date,started:Date.now(),title:saved.title}}}if(!practice)return `<div class="empty"><h3>Ready for your next practice?</h3><p class="muted">Choose a subject, resume a saved topic, or build a custom test.</p><div class="flex-wrap"><button class="btn primary" data-go="/qbank/">Explore QBank</button><button class="btn secondary" data-go="/">Home</button></div></div>`;return `${pageHeader('Active learning',practice.title,'Pick an answer, then review the key point and the rationale.')}${renderPracticeBody(false)}`}
 export async function renderSharedQuestion(id){const q=await findQuestion(id);if(!q)return emptyState('Question not found','This sample may have been replaced or its ID changed.','<button class="btn primary" data-go="/qbank/">Explore QBank</button>');if(!practice||practice.mode!=='shared'||practice.questions[0]?.id!==q.id)startPractice([q],'shared',{navigate:false,title:'Shared Clinical MCQ'});return `${pageHeader('Shared question','Learn together','Read the question, save it and share a direct MedSpore link.')}${renderPracticeBody(false)}`}
 function currentChoice(q){const stored=practice.choices[q.id];if(stored!==undefined)return stored;const prior=practice.mode==='daily'?fromEvent(q,'daily',practice.date):null;return prior?.choice}
-export function questionCard(q,{selected=null,revealed=false,exam=false,review=false,showNotes=true,actions=''}={}){
+export function questionCard(q,{selected=null,revealed=false,exam=false,review=false,hideMetadata=false,showNotes=true,actions=''}={}){
   const saved=getState().savedQuestions.includes(q.id), correct=selected===q.correctIndex;
   const options=q.options.map((option,i)=>{
     const cls=revealed?(i===q.correctIndex?'correct':i===selected?'incorrect':''):i===selected?'selected':'';
@@ -56,24 +56,21 @@ export function questionCard(q,{selected=null,revealed=false,exam=false,review=f
     return `<button class="choice ${cls}" ${review?'':`data-action="${action}" data-choice="${i}"`}
       ${revealed||review?'disabled':`aria-pressed="${selected===i}"`}>
       <span class="letter">${alphabet[i]}</span><span>${esc(option)}</span>
-      ${revealed&&i===q.correctIndex?icon('check'):revealed&&i===selected&&!correct?icon('x'):''}
+      ${revealed&&i===q.correctIndex?`${icon('check')}<span class="sr-only">Correct answer</span>`:revealed&&i===selected&&!correct?`${icon('x')}<span class="sr-only">Your answer was incorrect</span>`:''}
     </button>`;
   }).join('');
   const toolbar=`<div class="quiz-toolbar">
     <button class="btn small secondary" data-action="save-question" data-id="${esc(q.id)}">${icon('bookmark')} ${saved?'Saved':'Save MCQ'}</button>
     <button class="btn small secondary" data-action="share-choices" data-media="${Boolean(q.media)}" data-id="${esc(q.id)}">${icon('share')} Share</button>
     <button class="btn small secondary" data-action="note-question" data-id="${esc(q.id)}">${icon('edit')} My Notes</button>
-    <a class="btn small secondary" href="mailto:injoy3707@gmail.com?subject=${encodeURIComponent('MedSpore correction · '+(q.questionId||q.id))}">Report question</a>
     <button class="btn small secondary" data-action="related-question" data-id="${esc(q.id)}">Related practice</button>
   </div>`;
   return `<article class="card question-card">
-    <div class="ms-question-stem"><h2 class="question-text" tabindex="-1">${esc(q.prompt)}</h2></div>
-    ${mediaView(q.media,{conceal:!revealed})}
+    ${!exam&&(!hideMetadata||revealed)?`<div class="v24-question-meta" aria-label="Question details"><strong>${esc(q.subject)}</strong><span>${esc(q.topic)}</span><span>${esc(q.level)}</span><span>ID ${esc(q.questionId||q.id)}</span></div>`:''}
+    <div class="ms-question-stem"><h2 class="question-text" tabindex="-1">${esc(q.prompt)}</h2>
+      ${mediaView(q.media,{conceal:!revealed})}</div>
     <div class="options">${options}</div>
-    ${revealed?`<div class="notice-box v24-feedback"><strong class="${correct?'text-success':'text-danger'}">${correct?'Correct':selected===null?'Unanswered':'Incorrect'}</strong>
-      <p>Correct answer: ${alphabet[q.correctIndex]}. ${esc(q.options[q.correctIndex])}</p></div>
-      <div class="v24-question-meta"><strong>${esc(q.subject)} · ${esc(q.level)}</strong>
-      <span>${esc(q.topic)} · ${esc(q.subtopic||q.chapter)} · ID ${esc(q.questionId||q.id)}</span></div>`:''}
+    ${revealed?`<p class="sr-only v24-feedback" role="status">${correct?'Correct.':selected===null?'Unanswered.':'Incorrect.'} Correct answer: ${alphabet[q.correctIndex]}.</p>`:''}
     ${actions}
     ${revealed?toolbar+explanation(q):''}
     ${showNotes&&revealed&&getState().questionNotes[q.id]?`<div class="notice-box"><strong>Your note</strong><p>${esc(getState().questionNotes[q.id])}</p></div>`:''}
@@ -81,23 +78,23 @@ export function questionCard(q,{selected=null,revealed=false,exam=false,review=f
 }
 export function explanation(q){
   const rationale=q.explanation||{};
-  const wrong=q.options.map((option,i)=>({option,i})).filter(x=>x.i!==q.correctIndex);
+  const wrong=q.options.map((_,i)=>i).filter(i=>i!==q.correctIndex);
   return `<section class="explanation v24-explanations">
-    <section><h3>Quick Explanation</h3><p>${esc(rationale.quick||'')}</p></section>
-    <section><h3>Detailed Explanation</h3>${(rationale.details||[]).map(line=>`<p>${esc(line)}</p>`).join('')}
+    <section class="v25-accent v25-teal"><h3>${icon('zap')} Quick Explanation</h3><p>${esc(rationale.quick||'')}</p></section>
+    <section class="v25-accent v25-blue"><h3>${icon('book')} Detailed Explanation</h3>${rationale.details?.length?`<ul>${rationale.details.map(line=>`<li>${esc(line)}</li>`).join('')}</ul>`:''}
       ${mediaView(rationale.media,{explanation:true})}${(rationale.visuals||[]).map(v=>mediaView(v,{explanation:true})).join('')}
     </section>
-    <section><h3>Why Others Are Incorrect</h3>
-      ${wrong.map(({option,i},index)=>`<div class="v24-rationale"><strong>${alphabet[i]}. ${esc(option)}</strong><p>${esc(rationale.ruleOut?.[index]||'')}</p></div>`).join('')}
+    <section class="v25-accent v25-violet"><h3>${icon('info')} Why Other Options Are Incorrect</h3>
+      ${wrong.map((i,index)=>`<div class="v24-rationale"><strong>Option ${alphabet[i]}</strong><p>${esc(rationale.ruleOut?.[index]||'')}</p></div>`).join('')}
     </section>
   </section>`;
 }
 export function navigatorButtons(questions,current,action,statusFor){
   return `<div class="v24-navigator" aria-label="Questions">${questions.map((question,i)=>{
-    const {answered=false,flagged=false,locked=false}=statusFor(question,i);
-    const label=[`Question ${i+1}`,i===current?'current':'',answered?'answered':'unanswered',flagged?'marked for review':'',locked?'locked in another section':''].filter(Boolean).join(', ');
-    return `<button class="v24-nav-cell ${i===current?'is-current':''}" aria-label="${label}" ${i===current?'aria-current="step"':''}
-      ${locked?'disabled':''} data-action="${action}" data-index="${i}"><span>${i+1}</span><small aria-hidden="true">${locked?'–':flagged?'◆':answered?'✓':'·'}</small></button>`;
+    const {answered=false,flagged=false,locked=false,outcome=null}=statusFor(question,i);
+    const label=[`Question ${i+1}`,i===current?'current':'',outcome||(answered?'answered':'unanswered'),flagged?'marked for review':'',locked?'locked in another section':''].filter(Boolean).join(', ');
+    return `<button class="v24-nav-cell ${i===current?'is-current':''} ${outcome?'is-'+outcome:answered?'is-answered':''}" aria-label="${label}" ${i===current?'aria-current="step"':''}
+      ${locked?'disabled':''} data-action="${action}" data-index="${i}"><span>${i+1}</span><small aria-hidden="true">${locked?'–':`${outcome==='incorrect'?'×':answered?'✓':'·'}${flagged?' ⚑':''}`}</small></button>`;
   }).join('')}</div>`;
 }
 function renderPracticeBody(daily=false){const p=practice;if(!p||!p.questions.length)return emptyState('No questions','Try another practice set.');if(p.index>=p.questions.length){if(p.mode!=='daily'&&getState().activePractice?.key===p.key)update(s=>{s.activePractice=null});const selected=p.questions.map(q=>currentChoice(q));const done=selected.filter(x=>x!==undefined).length;const correct=p.questions.filter((q,i)=>selected[i]===q.correctIndex).length;const rate=pct(correct,Math.max(done,1));return `<div class="card celebrate text-center" style="padding:32px"><div class="badge-medal">${icon('trophy')}</div><h2>${rate>=80?'Excellent work!':rate>=50?'Nice progress!':'Every question builds your skills.'}</h2><p class="muted">You've completed ${done} questions · ${correct} correct · ${rate}% accuracy</p><div class="flex-wrap" style="justify-content:center;margin-top:15px"><button class="btn primary" data-go="/">Back to Home</button><button class="btn secondary" data-go="/qbank/">More practice</button>${p.mode==='daily'?`<button class="btn secondary" data-action="daily-date" data-date="${dateOffset(-1)}">Yesterday’s Dose</button><button class="btn secondary" data-action="practice-jump" data-index="0">Review this set</button>`:''}</div></div>`}
@@ -110,7 +107,7 @@ function renderPracticeBody(daily=false){const p=practice;if(!p||!p.questions.le
   return `<div class="v24-session">
     <div class="v24-session-head"><div><strong>Question ${p.index+1} of ${p.questions.length}</strong></div>
       <button class="btn secondary" data-action="practice-navigator">${icon('grid')} Navigator</button>
-    </div>${questionCard(q,{selected:selected??null,revealed,actions})}</div>`;
+    </div>${questionCard(q,{selected:selected??null,revealed,hideMetadata:p.mode==='daily',actions})}</div>`;
 }
 function redraw(focus=false){
   const el=document.getElementById('view');
@@ -130,7 +127,7 @@ export async function practiceAction(action,el){
   if(!practice?.questions.length)return false;
   const q=practice.questions[practice.index];
   if(action==='practice-navigator'){
-    openModal('Question Navigator',`<p class="muted">✓ Answered · · Unanswered</p>${navigatorButtons(practice.questions,practice.index,'practice-jump',question=>({answered:currentChoice(question)!==undefined}))}`);
+    openModal('Question Navigator',`<p class="muted">✓ Correct · × Incorrect · · Unanswered</p>${navigatorButtons(practice.questions,practice.index,'practice-jump',question=>{const choice=currentChoice(question);return {answered:choice!==undefined,outcome:choice===undefined?null:choice===question.correctIndex?'correct':'incorrect'}})}`);
     return true;
   }
   if(action==='practice-answer'){
@@ -143,7 +140,7 @@ export async function practiceAction(action,el){
     sound(choice===q.correctIndex?'correct':'wrong');
     saveProgress();
     redraw();
-    document.getElementById('view')?.querySelector('.v24-feedback')?.setAttribute('role','status');
+    document.querySelector('.question-text')?.focus({preventScroll:true});
     return true;
   }
   if(['practice-next','practice-prev','practice-jump'].includes(action)){

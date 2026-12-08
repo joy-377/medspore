@@ -99,10 +99,13 @@ class BrowserRegression(unittest.TestCase):
                     page.set_viewport_size({"width":width,"height":880})
                     overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
                     self.assertLessEqual(overflow, 0)
-                    if width <= 768:
-                        menu = page.get_by_role("button", name="Open menu")
-                        self.assertLess(menu.bounding_box()["y"], 65)
-                        self.assertGreater(page.locator(".bottom-nav").bounding_box()["y"], 790)
+                    menu = page.get_by_role("button", name="Open menu")
+                    self.assertLess(menu.bounding_box()["y"], 65)
+                    nav_y = page.locator(".bottom-nav").bounding_box()["y"]
+                    if width < 740:
+                        self.assertGreater(nav_y, 790)
+                    else:
+                        self.assertLess(nav_y, 65)
             with self.subTest(theme=theme, width=360, font="DejaVu Sans"):
                 page.set_viewport_size({"width": 360, "height": 880})
                 page.add_style_tag(content='body { font-family: "DejaVu Sans", monospace; }')
@@ -199,6 +202,7 @@ class BrowserRegression(unittest.TestCase):
     def test_fixed_mock_locks_elapsed_sections_and_preserves_attempt(self):
         _, page = self.page(service_workers="block")
         self.load(page, "/tests/")
+        page.get_by_role("button", name="NEET PG Full Grand Mock", exact=False).click()
         page.locator(".ms-test-set").first.click()
         page.locator("#agree-test").check()
         page.locator("[data-action='start-prepared']").click()
@@ -314,9 +318,72 @@ class BrowserRegression(unittest.TestCase):
         expect(canonical).to_have_attribute("href", "https://medspore.pages.dev/subjects/anatomy/")
         expect(robots).to_have_attribute("content", "index,follow")
         expect(page.locator('script[type="application/ld+json"]')).to_have_count(0)
-        page.get_by_role("link", name="QBank", exact=True).click()
+        page.get_by_role("link", name="Custom", exact=True).click()
         expect(robots).to_have_attribute("content", "noindex,follow")
         expect(canonical).to_have_attribute("href", "https://medspore.pages.dev/qbank/")
+
+    def test_v25_public_start_and_legal_theme(self):
+        context, page = self.page(service_workers="block", viewport={"width": 390, "height": 840})
+        context.add_init_script("""localStorage.setItem('medspore-v1-state',
+            JSON.stringify({settings:{theme:'dark'}}))""")
+        page.route("**/js/main.js", lambda route: route.abort())
+        self.load(page, "/")
+        expect(page.locator(".ms-public-header")).to_contain_text("MedSpore")
+        expect(page.locator(".ms-public-preview .v24-hero")).to_be_visible()
+        expect(page.get_by_role("link", name="Anatomy", exact=True)).to_be_visible()
+        self.load(page, "/about.html")
+        expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+        expect(page.get_by_role("heading", name="About MedSpore")).to_be_visible()
+
+    def test_v25_custom_mobile_list_exam_clock_and_back(self):
+        _, page = self.page(service_workers="block", viewport={"width": 390, "height": 840})
+        self.load(page, "/")
+        page.get_by_role("link", name="Create Custom Test").click()
+        expect(page.locator(".q-sub:visible")).to_have_count(4)
+        page.get_by_role("button", name="Show all 19 subjects").click()
+        expect(page.locator(".q-sub:visible")).to_have_count(19)
+        page.locator("input[data-action=qbank-subject][data-subject=anatomy]").check()
+        page.get_by_role("button", name="Show fewer subjects").click()
+        expect(page.locator(".q-sub:visible")).to_have_count(4)
+        expect(page.locator("#qbank-match")).to_have_text("2,532 matching MCQs")
+        page.get_by_role("link", name="Back", exact=True).click()
+        expect(page.get_by_role("heading", name="Welcome, Future Doctor!")).to_be_visible()
+        page.get_by_role("link", name="Tests", exact=True).click()
+        expect(page.locator(".ms-test-set")).to_have_count(0)
+        page.get_by_role("button", name="Subject-wise Tests").click()
+        page.get_by_role("button", name="Anatomy", exact=False).click()
+        expect(page.locator(".ms-test-set").first).to_contain_text("24 min")
+        page.get_by_role("button", name="INI-CET", exact=True).click()
+        expect(page.locator(".ms-test-set").first).to_contain_text("18 min")
+        page.locator(".ms-test-set").first.click()
+        expect(page.locator(".ms-instruction-stats")).to_contain_text("18 min")
+
+    def test_v25_rotations_and_daily_metadata(self):
+        _, page = self.page(service_workers="block")
+        self.load(page, "/")
+        hero = page.locator("#view .v24-hero h2")
+        expect(hero).to_be_visible()
+        headline = hero.inner_text()
+        article = page.locator(".v24-articles h3").first.inner_text()
+        page.reload()
+        expect(hero).to_have_text(headline)
+        self.assertEqual(page.locator(".v24-articles h3").first.inner_text(), article)
+        page.clock.set_fixed_time("2026-12-08T12:00:00+05:30")
+        page.reload()
+        expect(hero).not_to_have_text(headline)
+        self.assertNotEqual(page.locator(".v24-articles h3").first.inner_text(), article)
+        self.load(page, "/daily/")
+        expect(page.locator(".v24-question-meta")).to_have_count(0)
+        page.locator("[data-action='practice-answer']").first.click()
+        expect(page.locator(".v24-question-meta")).to_contain_text("ID")
+        expect(page.locator(".choice.correct")).to_have_count(1)
+        self.assertEqual(set(page.locator(".question-card .choice").evaluate_all(
+            "(choices) => choices.map(x => getComputedStyle(x).opacity)"
+        )), {"1"})
+        page.get_by_role("button", name="Navigator").click()
+        expect(page.get_by_role("dialog").locator("button.is-correct,button.is-incorrect")).to_have_count(1)
+        page.keyboard.press("Escape")
+        expect(page.get_by_role("dialog")).to_have_count(0)
 
     def test_saved_and_mistake_libraries_transfer_to_qbank(self):
         _, page = self.page(service_workers="block")

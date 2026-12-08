@@ -6,6 +6,12 @@ export const EXAMS = {
 // Only single-best-answer examples are included; INI-CET multiple-correct questions will need new reviewed data.
 export function getTestPreset(exam,kind){if(exam==='fmge'&&!EXAMS.fmge)throw new Error('FMGE is awaiting an official bulletin specification.');const x=EXAMS[exam]||EXAMS.neetpg;const factor=kind==='full'?1:kind==='half'?0.5:kind==='mini'?0.25:0;return {count:Math.round(x.fullQuestions*factor),minutes:Math.round(x.fullMinutes*factor),sections:kind==='full'||kind==='half'?x.sections:1};}
 
+// The practice clock is proportional to the checked-in format for this exam.
+export function practiceMinutes(exam, count) {
+  const pattern = EXAMS[exam] || EXAMS.neetpg;
+  return Math.max(1, Math.ceil(count * pattern.fullMinutes / pattern.fullQuestions));
+}
+
 // Keep unpublished specifications outside EXAMS. This validates shape and source
 // provenance fields, not the medical or examination content of a bulletin.
 export function prepareFmgeSpecification(spec) {
