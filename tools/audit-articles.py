@@ -77,7 +77,7 @@ def audit():
         status = article.get("reviewStatus") or "undocumented"
         if status == "legacy-medical-fact-check-required":
             flags.append("legacy-fact-check-required")
-        if RISK.search(article["title"]) and ("no-linked-sources-detected" in flags or status in ("undocumented", "legacy-medical-fact-check-required")):
+        if article.get("clinicalReview") or RISK.search(article["title"]) and ("no-linked-sources-detected" in flags or status in ("undocumented", "legacy-medical-fact-check-required")):
             flags.append("priority-clinical-review")
         if any(link.get("slug") not in slugs for link in article.get("inlineLinks", [])):
             flags.append("invalid-related-article")

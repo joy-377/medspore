@@ -4,57 +4,30 @@
   "slug": "912-malignant-hyperthermia-crisis-protocol-antidote",
   "category": "Final Year (Part 2)",
   "subject": "Anesthesia",
-  "title": "Malignant Hyperthermia: Recognize the Anesthetic Emergency",
-  "preview": "Malignant hyperthermia is a hypermetabolic anesthetic crisis; rapid recognition and removal of triggering agents are vital.",
-  "body": "",
+  "title": "Malignant Hyperthermia: Recognition in Anesthesia",
+  "preview": "Use an anesthesia vignette to practise recognizing a possible crisis and identifying the observations the team needs.",
   "readingMinutes": 2,
   "reviewStatus": "legacy-medical-fact-check-required",
   "sections": [
     {
-      "title": "Mechanism and recognition",
-      "type": "pearl",
-      "points": [
-        "Dysregulated skeletal-muscle calcium release drives hypermetabolism, heat production and muscle breakdown.",
-        "Hyperthermia may develop after earlier physiologic abnormalities; waiting for a high temperature may delay recognition."
-      ]
+      "title": "Case reasoning",
+      "type": "",
+      "text": "Use an anesthesia vignette to practise recognizing a possible crisis and identifying the observations the team needs."
     },
     {
-      "title": "Emergency management",
-      "type": "flow",
-      "points": [
-        "Stop triggering agents, ventilate with oxygen, administer dantrolene according to the current crisis protocol and correct complications.",
-        "Monitor electrolytes, rhythm, kidney function, temperature and recurrence risk."
-      ]
-    },
-    {
-      "title": "Exam trap",
-      "type": "trap",
-      "points": [
-        "Dantrolene is a specific therapy; naloxone is not the reversal agent for malignant hyperthermia.",
-        "Early ETCO2 rise may be more informative than a late fever spike."
-      ]
+      "title": "Protocol material under review",
+      "type": "",
+      "text": "The previous instructions and treatment quiz have been withdrawn pending review against current specialist guidance. Use the relevant current local protocol for clinical decisions."
     }
   ],
   "images": [],
   "quickRevision": [
-    "Triggering volatile anesthetics and succinylcholine can provoke malignant hyperthermia in susceptible patients.",
-    "Early clues include rising end-tidal carbon dioxide, tachycardia, rigidity and metabolic or respiratory acidosis.",
-    "Stop triggers, call for help, give dantrolene and provide intensive physiological support using a rehearsed protocol."
+    "Identify the anesthetic exposure and record the order in which the observations appear.",
+    "Explain which observations in the case are early clues and which emerge later."
   ],
   "medicalEditorialStatus": "topic-specific-reviewed-against-open-authoritative-guidance-not-clinician-peer-reviewed",
-  "quiz": [
-    {
-      "question": "Which drug is specifically used to treat malignant hyperthermia?",
-      "options": [
-        "Dantrolene",
-        "Flumazenil",
-        "Vitamin K",
-        "Naloxone"
-      ],
-      "correct": 0,
-      "explanation": "Dantrolene is a specific therapy; naloxone is not the reversal agent for malignant hyperthermia.",
-      "type": "High-yield recall"
-    }
-  ],
-  "valueSources": []
+  "quiz": [],
+  "valueSources": [],
+  "clinicalReview": "protocol-held",
+  "lastModified": "2026-12-08"
 }

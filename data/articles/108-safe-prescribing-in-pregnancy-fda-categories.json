@@ -52,5 +52,6 @@
       "explanation": "Risk assessment is drug- and gestation-specific. Avoid assuming that every agent within a drug class shares an identical risk profile.",
       "type": "High-yield recall"
     }
-  ]
+  ],
+  "clinicalReview": "priority-review"
 }

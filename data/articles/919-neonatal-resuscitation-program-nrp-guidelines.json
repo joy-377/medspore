@@ -4,57 +4,30 @@
   "slug": "919-neonatal-resuscitation-program-nrp-guidelines",
   "category": "Final Year (Part 2)",
   "subject": "Pediatrics",
-  "title": "Neonatal Resuscitation: Ventilation Comes First",
-  "preview": "At birth, evaluate breathing and heart rate while preventing heat loss; effective ventilation is central when resuscitation is needed.",
-  "body": "",
+  "title": "Neonatal Resuscitation: Initial Assessment for Exam Revision",
+  "preview": "Practise reading newborn assessment findings and distinguishing observations from interventions.",
   "readingMinutes": 2,
   "reviewStatus": "legacy-medical-fact-check-required",
   "sections": [
     {
-      "title": "Prepare and assess",
-      "type": "pearl",
-      "points": [
-        "Anticipate risk, assemble the team and equipment, support thermoregulation and use appropriate cord management.",
-        "Use pulse oximetry to guide oxygen titration when needed."
-      ]
+      "title": "Case reasoning",
+      "type": "",
+      "text": "Practise reading newborn assessment findings and distinguishing observations from interventions."
     },
     {
-      "title": "Correct ventilation first",
-      "type": "flow",
-      "points": [
-        "Mask seal, airway positioning and effective lung inflation are prerequisites to judging the response.",
-        "If bradycardia persists despite optimized ventilation, escalate via the current neonatal life-support algorithm."
-      ]
-    },
-    {
-      "title": "Exam trap",
-      "type": "trap",
-      "points": [
-        "Ineffective ventilation is a common correctable cause of persistent neonatal bradycardia.",
-        "Chest compressions are not the first response for every noncrying newborn."
-      ]
+      "title": "Protocol material under review",
+      "type": "",
+      "text": "The previous instructions and treatment quiz have been withdrawn pending review against current specialist guidance. Use the relevant current local protocol for clinical decisions."
     }
   ],
   "images": [],
   "quickRevision": [
-    "Most newborns transition without resuscitation; assess breathing, tone and heart rate in an appropriate neonatal setting.",
-    "When assisted ventilation is needed, effectiveness is indicated by a rising heart rate.",
-    "If the heart rate fails to improve, reassess the airway and ventilation before escalating to compressions and other measures."
+    "Identify the breathing, tone and heart-rate findings in the stem.",
+    "Identify which additional observations would be needed before discussing the next stage of assessment."
   ],
   "medicalEditorialStatus": "topic-specific-reviewed-against-open-authoritative-guidance-not-clinician-peer-reviewed",
-  "quiz": [
-    {
-      "question": "What is central to effective initial neonatal resuscitation?",
-      "options": [
-        "Prolonged suctioning in every newborn",
-        "Immediate chest compressions for all babies",
-        "Establishing effective ventilation",
-        "Routine high-dose glucose for every newborn"
-      ],
-      "correct": 2,
-      "explanation": "Establishing effective ventilation. If bradycardia persists despite optimized ventilation, escalate via the current neonatal life-support algorithm.",
-      "type": "High-yield recall"
-    }
-  ],
-  "valueSources": []
+  "quiz": [],
+  "valueSources": [],
+  "clinicalReview": "protocol-held",
+  "lastModified": "2026-12-08"
 }

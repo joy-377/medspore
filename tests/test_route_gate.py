@@ -68,6 +68,16 @@ class RouteGateTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "namespace"):
             check_routes.main()
 
+    def test_lastmod_must_be_a_valid_calendar_date(self):
+        template = f"<urlset {XMLNS}><url><loc>{HOME}</loc><lastmod>{{}}</lastmod></url></urlset>"
+        self.assertEqual(check_routes.parse_sitemap(template.format('2026-12-08').encode(), None)[1], [HOME])
+        with self.assertRaises(ValueError):
+            check_routes.parse_sitemap(template.format('2026-02-30').encode(), None)
+
+    def test_preview_check_rejects_production_origin_before_http(self):
+        with self.assertRaisesRegex(AssertionError, "preview origin"):
+            check_routes.check_http(HOME, [HOME], preview=True)
+
     def test_specific_robots_disallow_overrides_wildcard_allow(self):
         self.write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /subject/\nSitemap: {HOME}sitemap.xml\n")
         with self.assertRaisesRegex(AssertionError, "robots.txt blocks googlebot"):

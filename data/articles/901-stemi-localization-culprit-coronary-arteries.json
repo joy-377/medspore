@@ -62,5 +62,6 @@
       "type": "High-yield recall"
     }
   ],
-  "valueSources": []
+  "valueSources": [],
+  "clinicalReview": "priority-review"
 }

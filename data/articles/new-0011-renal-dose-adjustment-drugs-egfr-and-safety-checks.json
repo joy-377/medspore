@@ -51,5 +51,6 @@
   ],
   "images": [],
   "medicalEditorialStatus": "author-drafted-not-clinician-peer-reviewed",
-  "inlineLinks": []
+  "inlineLinks": [],
+  "clinicalReview": "priority-review"
 }

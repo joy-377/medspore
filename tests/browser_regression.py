@@ -285,6 +285,57 @@ class BrowserRegression(unittest.TestCase):
             expect(page.get_by_text("awaiting medical fact-checking", exact=False)).to_be_visible()
             self.assertNotIn(withdrawn, page.locator("main").inner_text())
 
+    def test_public_subject_guides_and_topic_example_without_javascript(self):
+        _, page = self.page(java_script_enabled=False, service_workers="block")
+        subjects = sorted((ROOT / "subjects").glob("*/index.html"))
+        self.assertEqual(len(subjects), 19)
+        for subject in subjects:
+            with self.subTest(subject=subject.parent.name):
+                self.load(page, f"/subjects/{subject.parent.name}/")
+                expect(page.get_by_role("heading", name="How to revise", exact=False)).to_be_visible()
+                expect(page.locator(".subject-study-guide a[href^='/articles/']").first).to_be_visible()
+                expect(page.get_by_role("heading", name="Topic outline")).to_be_visible()
+        self.load(page, "/topics/anatomy/1/")
+        expect(page.get_by_role("heading", name="Revision approach")).to_be_visible()
+        expect(page.get_by_role("navigation", name="Breadcrumb").get_by_role("link", name="Anatomy")).to_be_visible()
+
+    def test_subject_topic_cards_fit_narrow_screens_when_expanded(self):
+        for theme in ("light", "dark"):
+            _, page = self.page(service_workers="block", color_scheme=theme)
+            self.load(page, "/subjects/anatomy/")
+            page.add_style_tag(content='body { font-family: "DejaVu Sans", monospace; }')
+            page.locator(".ms-subtopic-details summary").first.click()
+            for width in (360, 390):
+                with self.subTest(theme=theme, width=width):
+                    page.set_viewport_size({"width": width, "height": 850})
+                    self.assertEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 0)
+
+    def test_guest_preferences_survive_reload(self):
+        _, page = self.page(service_workers="block", color_scheme="light")
+        self.load(page, "/settings/")
+        page.get_by_role("button", name="Dark", exact=True).click()
+        expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+        page.locator("#daily-goal-input").fill("42")
+        page.get_by_role("button", name="Save preferences").click()
+        page.wait_for_function("""() => {
+          const settings = JSON.parse(localStorage.getItem('medspore-v1-state'))?.settings;
+          return settings?.dailyGoal === 42 && settings?.theme === 'dark';
+        }""")
+        page.reload()
+        expect(page.locator("#daily-goal-input")).to_have_value("42")
+        expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+
+    def test_held_article_and_legacy_payload_follow_review_status(self):
+        _, page = self.page(service_workers="block", java_script_enabled=False)
+        slug = "919-neonatal-resuscitation-program-nrp-guidelines"
+        self.load(page, f"/articles/{slug}/")
+        expect(page.get_by_text("Protocol details on hold", exact=True)).to_be_visible()
+        expect(page.get_by_role("heading", name="Protocol material under review")).to_be_visible()
+        expect(page.get_by_role("heading", name="Practice MCQs")).to_have_count(0)
+        for slug in (slug, "109-top-5-dangerous-drug-drug-interactions", "501-cardiovascular-endocrine-drug-of-choice-doc"):
+            article = page.request.get(f"{self.base}/data/articles/{slug}.json").json()
+            self.assertNotIn("body", article)
+
     def test_warm_home_loads_offline(self):
         context, page = self.page()
         self.load(page, "/")
@@ -309,6 +360,7 @@ class BrowserRegression(unittest.TestCase):
         page.evaluate("""async () => {
           const previous = await caches.open('medspore-v24-r1-subject-fixture');
           await previous.put('/offline-probe', new Response('preserved'));
+          await previous.put('/data/articles/919-neonatal-resuscitation-program-nrp-guidelines.json', new Response('superseded'));
           await caches.open('medspore-obsolete-fixture');
           await navigator.serviceWorker.register('/sw.js?update-fixture=1');
         }""")
@@ -330,6 +382,7 @@ class BrowserRegression(unittest.TestCase):
         page.reload()
         expect(page.locator(".v24-session-head")).to_contain_text("Question 2 of 10")
         self.assertEqual(page.evaluate("fetch('/sitemap.xml').then(r => r.status).catch(() => 'network only')"), "network only")
+        self.assertEqual(page.evaluate("fetch('/data/articles/919-neonatal-resuscitation-program-nrp-guidelines.json').then(r => r.status)"), 503)
 
 
 if __name__ == "__main__":

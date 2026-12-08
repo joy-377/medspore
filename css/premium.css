@@ -343,3 +343,15 @@ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 .v24-solved-item img { max-width:100%; height:auto; }
 
 .v24-daily-pearl { max-width:810px; margin:14px auto 0; }
+
+/* Shared between the public subject page and the study workspace. */
+.subject-study-guide { margin-block:16px; overflow-wrap:anywhere; }
+.subject-study-guide h2 { margin-bottom:.5rem; }
+.subject-study-guide p + p { margin-top:.55rem; }
+.subject-study-guide h3 { margin-top:1rem; }
+.subject-study-guide li { margin-block:.3rem; }
+.ms-subject-topic, .ms-subject-topic :is(h3,.ms-subtopic-choice span) { min-width:0; }
+.ms-subject-topic :is(h3,.ms-subtopic-choice span) { overflow-wrap:anywhere; }
+.ms-subject-topic :is(.chip,.ms-subtopic-choice small) { flex:none; }
+.article-review-banner { margin:12px 0; }
+.article-review-banner a { text-decoration:underline; }

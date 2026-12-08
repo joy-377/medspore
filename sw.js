@@ -1,18 +1,31 @@
 /* MedSpore offline shell. Versioned network-first strategy prevents old MCQ modules from masking new questions. */
-const VERSION='medspore-v24-r2';
+const VERSION='medspore-v24-r3';
 const LEGACY='medspore-final-20261206-r1';
-const PREVIOUS='medspore-v24-r1';
+const PREVIOUS=['medspore-v24-r2','medspore-v24-r1',LEGACY];
+const revisedClinicalSlugs=new Set([
+ '109-top-5-dangerous-drug-drug-interactions',
+ '501-cardiovascular-endocrine-drug-of-choice-doc',
+ '902-acute-stroke-management-window-timelines',
+ '912-malignant-hyperthermia-crisis-protocol-antidote',
+ '917-postpartum-hemorrhage-pph-management-protocol',
+ '919-neonatal-resuscitation-program-nrp-guidelines',
+ 'new-0010-anaphylaxis-recognition-and-emergency-priorities',
+]);
 async function cachedResponse(request){
- for(const cacheName of [VERSION,PREVIOUS,LEGACY]){
+ const path=new URL(request.url).pathname;
+ const article=path.match(/^\/articles\/([^/]+)(?:\/index\.html|\/)?$/)?.[1]
+   ||path.match(/^\/data\/articles\/([^/]+)\.json$/)?.[1];
+ if(revisedClinicalSlugs.has(article))return caches.match(request,{cacheName:VERSION});
+ for(const cacheName of [VERSION,...PREVIOUS]){
   const response=await caches.match(request,{cacheName});
   if(response)return response;
  }
  return caches.match(request);
 }
-const SHELL=['/','/css/base.css','/css/light-theme.css','/css/dark-theme.css','/css/layout.css','/css/components.css','/css/quiz.css','/css/responsive.css','/css/premium.css','/js/main.js','/js/core/exam-rules.js','/js/data/articles.js','/manifest.webmanifest','/assets/icons/icon-192.png','/assets/icons/icon-512.png','/offline.html'];
+const SHELL=['/','/css/base.css','/css/light-theme.css','/css/dark-theme.css','/css/layout.css','/css/components.css','/css/quiz.css','/css/responsive.css','/css/premium.css','/js/main.js','/js/core/exam-rules.js','/js/data/articles.js','/js/features/subject-guide.js','/manifest.webmanifest','/assets/icons/icon-192.png','/assets/icons/icon-512.png','/offline.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- const keep=[VERSION,PREVIOUS,LEGACY];
+ const keep=[VERSION,...PREVIOUS];
  const keys=await caches.keys();
  await Promise.all(keys.filter(key=>key.startsWith('medspore-')&&
    !keep.some(prefix=>key===prefix||key===prefix+'-images'||key.startsWith(prefix+'-subject-'))

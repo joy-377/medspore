@@ -60,6 +60,7 @@
     "category": "Clinical Tips",
     "subject": "Prescription Pearls",
     "preview": "Empirical antimicrobial decisions balance immediate infection risk with local susceptibility and safe de-escalation.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -69,6 +70,7 @@
     "category": "Clinical Tips",
     "subject": "Prescription Pearls",
     "preview": "Which antihypertensives, antibiotics, and analgesics are safe for expecting mothers...",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -78,6 +80,7 @@
     "category": "Clinical Tips",
     "subject": "Prescription Pearls",
     "preview": "Use five familiar medication pairs to practise spotting potential interactions and checking prescribing information.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -294,6 +297,7 @@
     "category": "High-Yield Tables",
     "subject": "Drug of Choice",
     "preview": "Use the case details to review why emergency drug choices depend on the diagnosis, stability and contraindications.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -303,6 +307,7 @@
     "category": "High-Yield Tables",
     "subject": "Drug of Choice",
     "preview": "Recognize urgent treatments by syndrome while avoiding universal “drug of choice” claims that ignore severity, resistance and contraindications.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -312,6 +317,7 @@
     "category": "High-Yield Tables",
     "subject": "Clinical Scoring Systems",
     "preview": "Recognize the Glasgow Coma Scale, the clinical probability role of the Wells score, and why modern burn fluid resuscitation is titrated.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 2
   },
   {
@@ -546,15 +552,17 @@
     "category": "Final Year (Part 2)",
     "subject": "Medicine",
     "preview": "Localize possible culprit coronary territories on the ECG without treating lead patterns as absolute arterial proof.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
     "id": "ART-902",
     "slug": "902-acute-stroke-management-window-timelines",
-    "title": "Acute Ischemic Stroke: Recognition, Imaging and Reperfusion Decisions",
+    "title": "Acute Ischemic Stroke: Recognition and Reperfusion Study Questions",
     "category": "Final Year (Part 2)",
     "subject": "Medicine",
-    "preview": "Stroke treatment depends on last-known-well time, neurological disability, vessel status and imaging—not one memorized number.",
+    "preview": "Review the distinction between stroke recognition, imaging and treatment eligibility.",
+    "clinicalReview": "protocol-held",
     "readingMinutes": 1
   },
   {
@@ -641,10 +649,11 @@
   {
     "id": "ART-912",
     "slug": "912-malignant-hyperthermia-crisis-protocol-antidote",
-    "title": "Malignant Hyperthermia: Recognize the Anesthetic Emergency",
+    "title": "Malignant Hyperthermia: Recognition in Anesthesia",
     "category": "Final Year (Part 2)",
     "subject": "Anesthesia",
-    "preview": "Malignant hyperthermia is a hypermetabolic anesthetic crisis; rapid recognition and removal of triggering agents are vital.",
+    "preview": "Use an anesthesia vignette to practise recognizing a possible crisis and identifying the observations the team needs.",
+    "clinicalReview": "protocol-held",
     "readingMinutes": 1
   },
   {
@@ -686,10 +695,11 @@
   {
     "id": "ART-917",
     "slug": "917-postpartum-hemorrhage-pph-management-protocol",
-    "title": "Postpartum Hemorrhage: Recognition and Emergency Response",
+    "title": "Postpartum Hemorrhage: Recognition and the Four Ts",
     "category": "Final Year (Part 2)",
     "subject": "OBG",
-    "preview": "Rapidly identify excessive postpartum bleeding, resuscitate and address uterine tone, tissue, trauma and coagulation.",
+    "preview": "Use the four Ts framework to organize postpartum bleeding case questions.",
+    "clinicalReview": "protocol-held",
     "readingMinutes": 1
   },
   {
@@ -704,10 +714,11 @@
   {
     "id": "ART-919",
     "slug": "919-neonatal-resuscitation-program-nrp-guidelines",
-    "title": "Neonatal Resuscitation: Ventilation Comes First",
+    "title": "Neonatal Resuscitation: Initial Assessment for Exam Revision",
     "category": "Final Year (Part 2)",
     "subject": "Pediatrics",
-    "preview": "At birth, evaluate breathing and heart rate while preventing heat loss; effective ventilation is central when resuscitation is needed.",
+    "preview": "Practise reading newborn assessment findings and distinguishing observations from interventions.",
+    "clinicalReview": "protocol-held",
     "readingMinutes": 1
   },
   {
@@ -753,7 +764,8 @@
     "category": "Clinical Tips",
     "subject": "Emergency Triage",
     "preview": "FAST highlights Face weakness, Arm weakness and Speech disturbance; Time means activating emergency assessment without delay.",
-    "readingMinutes": 2
+    "clinicalReview": "priority-review",
+    "readingMinutes": 1
   },
   {
     "id": "ART-NEW-0003",
@@ -821,10 +833,11 @@
   {
     "id": "ART-NEW-0010",
     "slug": "new-0010-anaphylaxis-recognition-and-emergency-priorities",
-    "title": "Anaphylaxis: Recognition and Emergency Priorities",
+    "title": "Anaphylaxis: Recognition for Exam Revision",
     "category": "Clinical Tips",
     "subject": "Ward Protocols",
-    "preview": "Anaphylaxis is a rapidly developing systemic hypersensitivity reaction involving airway, breathing or circulation; a rash may be absent.",
+    "preview": "Review the features described in an anaphylaxis case stem and distinguish recognition from protocol decisions.",
+    "clinicalReview": "protocol-held",
     "readingMinutes": 1
   },
   {
@@ -834,6 +847,7 @@
     "category": "Clinical Tips",
     "subject": "Prescription Pearls",
     "preview": "Renal drug adjustment considers the drug, kidney function estimate, route, indication and whether kidney function is stable.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1185,6 +1199,7 @@
     "category": "High-Yield Tables",
     "subject": "Drug of Choice",
     "preview": "Antiseizure drugs differ in sodium-channel, calcium-channel and synaptic transmitter mechanisms.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1347,6 +1362,7 @@
     "category": "First Year MBBS",
     "subject": "Anatomy",
     "preview": "Portal-systemic anastomoses connect portal venous tributaries to systemic veins at sites such as esophagus, rectum and abdominal wall.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1464,6 +1480,7 @@
     "category": "Second Year MBBS",
     "subject": "Pharmacology",
     "preview": "Anticholinergic toxicity may cause dry skin, mydriasis, tachycardia, urinary retention, hyperthermia and delirium.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1491,6 +1508,7 @@
     "category": "Second Year MBBS",
     "subject": "Pharmacology",
     "preview": "Type A adverse drug reactions are predictable from known pharmacology and often dose-related.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1509,6 +1527,7 @@
     "category": "Second Year MBBS",
     "subject": "Microbiology",
     "preview": "Tuberculosis diagnosis integrates clinical suspicion with microbiological tests such as nucleic acid amplification and culture.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1545,6 +1564,7 @@
     "category": "Second Year MBBS",
     "subject": "Microbiology",
     "preview": "MIC measures the lowest tested antimicrobial concentration preventing visible growth under standardized conditions.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1698,6 +1718,7 @@
     "category": "Final Year (Part 2)",
     "subject": "Medicine",
     "preview": "TIA is transient focal neurological dysfunction from ischemia without evidence of acute infarction in the modern tissue-based concept.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1734,6 +1755,7 @@
     "category": "Final Year (Part 2)",
     "subject": "OBG",
     "preview": "Ectopic pregnancy can present with amenorrhea, unilateral pain, vaginal bleeding or collapse from intra-abdominal hemorrhage.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {
@@ -1770,6 +1792,7 @@
     "category": "Final Year (Part 2)",
     "subject": "Pediatrics",
     "preview": "Newborn jaundice requires interpretation by age in hours, gestation, bilirubin level and risk factors.",
+    "clinicalReview": "priority-review",
     "readingMinutes": 1
   },
   {

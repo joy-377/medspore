@@ -7,6 +7,7 @@ import re
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -68,6 +69,12 @@ def parse_sitemap(body, kind):
         assert entry.tag == NAMESPACE + allowed[name], "Unexpected sitemap entry"
         found = entry.findall(NAMESPACE + "loc")
         assert len(found) == 1 and found[0].text and found[0].text == found[0].text.strip(), "Invalid sitemap loc"
+        modifications = entry.findall(NAMESPACE + "lastmod")
+        assert len(modifications) < 2, "Duplicate sitemap lastmod"
+        if modifications:
+            value = modifications[0].text or ""
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", value), "Invalid sitemap lastmod"
+            date.fromisoformat(value)
         locations.append(found[0].text)
     assert 0 < len(locations) <= 50_000 and len(locations) == len(set(locations)), "Invalid or duplicate sitemap URLs"
     return name, locations
@@ -118,19 +125,22 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def check_http(base_url, expected):
+def check_http(base_url, expected, *, preview=False):
     base = urlsplit(base_url)
-    assert ((base.scheme == "https" and base.netloc == ORIGIN) or
-            (base.scheme == "http" and base.hostname in {"127.0.0.1", "localhost"})) and not any(
+    allowed = (base.scheme == "https" and re.fullmatch(r"[a-z0-9-]+\.medspore\.pages\.dev", base.netloc)) if preview else (
+        (base.scheme == "https" and base.netloc == ORIGIN) or
+        (base.scheme == "http" and base.hostname in {"127.0.0.1", "localhost"}))
+    assert allowed and not any(
                 (base.username, base.password, base.query, base.fragment, base.path.rstrip("/"))
-            ), "Use the production origin or an HTTP loopback origin"
+            ), "Use a MedSpore Cloudflare preview origin" if preview else "Use the production origin or an HTTP loopback origin"
     opener = urllib.request.build_opener(NoRedirect())
     def get(path, mime):
         request = urllib.request.Request(base_url.rstrip("/") + path, headers={"User-Agent": "MedSpore-Release-Check/1.0"})
         with opener.open(request, timeout=12) as response:
             assert response.status == 200, f"Expected anonymous HTTP 200: {path}"
             assert response.headers.get_content_type() in mime, f"Wrong content type: {path}"
-            assert not contains_noindex(response.headers.get("X-Robots-Tag", "")), f"HTTP indexing block: {path}"
+            blocked = contains_noindex(response.headers.get("X-Robots-Tag", ""))
+            assert blocked == preview, f"Unexpected HTTP indexing policy: {path}"
             return response.read(52_428_801)
     urls, checked_files = sitemap_urls(lambda path: get(path, XML_TYPES))
     assert set(urls) == set(expected), "HTTP sitemap does not match local reviewed sitemap inventory"
@@ -147,7 +157,7 @@ def check_http(base_url, expected):
     print(f"PASS HTTP: {len(checked_files)} XML files and {len(urls)} canonical HTML pages via exact anonymous GET.")
 
 
-def main(http_base=None):
+def main(http_base=None, preview_base=None):
     baseline = json.loads((ROOT / "tools/baselines/routes.json").read_text())
     pages = {}
     for filename, canonicals in baseline["html"].items():
@@ -177,12 +187,16 @@ def main(http_base=None):
           f"{len(files)} XML files, {len(missing_links)} known broken links.")
     if http_base:
         check_http(http_base, urls)
+    if preview_base:
+        check_http(preview_base, urls, preview=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--http-base", help="Check anonymous GET against loopback or MedSpore production.")
+    parser.add_argument("--preview-base", help="Check MedSpore preview responses for HTTP noindex and production canonicals.")
     try:
-        main(parser.parse_args().http_base)
+        options = parser.parse_args()
+        main(options.http_base, options.preview_base)
     except (AssertionError, OSError, ET.ParseError, ValueError) as error:
         parser.exit(1, f"FAIL: {error}\n")

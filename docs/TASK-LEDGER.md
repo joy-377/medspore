@@ -53,3 +53,11 @@ Next authorized action is owner review of the source patch and independent clini
 ## V2.4 final development gates · 8 December 2026 (IST)
 
 The prior 360 px hosted failure was reproduced with DejaVu Sans and traced to the homepage article tile's implicit grid column. The scoped fix passed the original hosted browser workflow on `df1de8640139`. The later candidate adds regression coverage for library-to-QBank filters and no-JavaScript rendering of the two revised articles. The [release-gate record](V2.4-RELEASE-GATE.md) documents the recovered image-audit decisions, fingerprint reconciliation, remaining clinical review, and production and AdSense checks. No new solved material is eligible for publication.
+
+## V2.4 completion candidate · 8 December 2026 (IST)
+
+Base `5540b8064b46`. Added 19 shared subject revision guides, six expanded topic pages, and crawlable study guidance on existing notes, flashcards and PYQ availability routes. Fixed the static not-found message, scoped noindex to preview hosts and added dates for seven substantive article changes. All 490 sitemap destinations remain.
+
+All 23 priority articles carry a prominent review status. Five emergency articles retain their URLs and review prompts while unsourced protocol text and treatment quizzes are withheld. Two previously revised articles had superseded instructions in unused public JSON fields, which were removed. Original sources were preserved for owner review, and the updated worker blocks stale article copies from older fallback caches.
+
+The versioned RC1 report records 32,414 baseline and 5,575 expansion questions. Current IDs and hashes still reconcile to 37,989. The separately named approved/rejected packages, expansion ledger and reconciliation scripts were unavailable. Keep the solved eligibility ledger empty until attributable current-record decisions can be matched. Production release, Search Console, AdSense, independent review and live account testing remain gated.
