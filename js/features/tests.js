@@ -23,9 +23,9 @@ function setRow({exam='neetpg',kind='full',set=1,subject=null}){
     <span><strong>Mock ${set}</strong><small>${plan.count} MCQs · ${plan.minutes} min${active?' · Resume':complete?' · Completed':''}</small></span>${icon('chevron')}
   </button>`;
 }
-function choice(label,key,description,iconName){
+function choice(label,key,description,iconName,subject){
   return `<button class="ms-test-choice ${opened===key?'is-open':''}" data-action="test-open" data-key="${key}" aria-expanded="${opened===key}">
-    <span class="ms-test-choice-icon">${icon(iconName)}</span><span><strong>${label}</strong><small>${description}</small></span>${icon('chevron')}
+    <span class="ms-test-choice-icon">${subject?`<img src="/assets/ui-art/${subject.slug}.svg" width="36" height="36" alt="" loading="lazy">`:icon(iconName)}</span><span><strong>${label}</strong><small>${description}</small><span class="v26-test-cta">${opened===key?'Hide sets':'Choose a set'}</span></span>${icon('chevron')}
   </button>`;
 }
 export async function renderTests(){
@@ -37,15 +37,15 @@ export async function renderTests(){
     panel=['full','half','mini'].flatMap(kind=>['neetpg','inicet'].map(exam=>{
       const key=`${kind}-${exam}`,plan=preset(exam,kind);
       const label=`${exam==='inicet'?'INI-CET':'NEET PG'} ${({full:'Full Grand Mock',half:'Half Mock',mini:'Mini Mock'})[kind]}`;
-      return `<div class="ms-test-item">${choice(label,key,`${plan.count} MCQs · ${plan.minutes} min · 10 sets`,'target')}
+      return `<div class="ms-test-item v26-test-${kind} ${exam}">${choice(label,key,`${plan.count} MCQs · ${plan.minutes} min · 10 sets`,{full:'target',half:'layers',mini:'zap'}[kind])}
         ${opened===key?`<div class="ms-test-detail"><div class="ms-test-set-grid">${tests.map(set=>setRow({exam,kind,set})).join('')}</div></div>`:''}</div>`;
     })).join('');
   }else if(section==='subject'){
     const exam=state.settings.mockPattern==='inicet'||(!state.settings.mockPattern&&state.profile.exam==='inicet')?'inicet':'neetpg';
     panel=`<div class="flex-wrap" role="group" aria-label="Subject test format">
       ${['neetpg','inicet'].map(key=>`<button class="tag ${exam===key?'active':''}" aria-pressed="${exam===key}" data-action="mock-exam" data-exam="${key}">${key==='inicet'?'INI-CET':'NEET PG'}</button>`).join('')}</div>
-      <div class="ms-subject-mocks">${subjects.map(subject=>`<div class="ms-test-item">
-        ${choice(esc(subject.name),subject.id,`20 MCQs · ${practiceMinutes(exam,20)} min practice · 10 sets`,'book')}
+      <div class="ms-subject-mocks">${subjects.map(subject=>`<div class="ms-test-item v24-subject-${subject.slug}">
+        ${choice(esc(subject.name),subject.id,`20 MCQs · ${practiceMinutes(exam,20)} min practice · 10 sets`,'book',subject)}
         ${opened===subject.id?`<div class="ms-test-detail"><div class="ms-test-set-grid">${tests.map(set=>setRow({exam,kind:'subject',subject:subject.id,set})).join('')}</div></div>`:''}
       </div>`).join('')}</div>`;
   }else{
@@ -55,7 +55,7 @@ export async function renderTests(){
     <section class="ms-test-landing">
     ${state.activeTest?`<div class="ms-resume-row">${icon('rotate')}<span><strong>${esc(state.activeTest.title)}</strong><small>${Object.keys(state.activeTest.answers).length}/${state.activeTest.count} answered</small></span><button class="btn primary small" data-go="/exam/">Resume</button></div>`:''}
     <div class="ms-test-tabs" role="group" aria-label="Test categories">${sections.map(([key,label,symbol,tone])=>`<button class="v25-accent v25-${tone} ${section===key?'active':''}" aria-pressed="${section===key}" data-action="test-section" data-section="${key}">${icon(symbol)}<span>${label}</span></button>`).join('')}</div>
-    <div class="ms-test-content">${panel}</div></section>`;
+    <div class="ms-test-content ${section==='standard'?'v26-mock-grid':''}">${panel}</div></section>`;
 }
 export async function prepareTest({exam='neetpg',kind='qbank',title='Custom Practice',questions=[],count,minutes,sections=1,seed=0,subject=null,fixedKey=null,marking=null}={}){
  let pool=Array.isArray(questions)?questions.map(q=>typeof q==='object'?q?.id:q).filter(Boolean):[];
@@ -99,7 +99,7 @@ export async function renderExam(){const t=currentTest();if(!t)return emptyState
     <div class="v24-session-head"><div><h1>${esc(current.title)}</h1>
       <p>Question ${current.index+1}/${current.count} · Section ${current.section+1}/${current.sections} · ${answered} answered</p></div>
       <div class="v24-exam-tools"><div class="timer" id="exam-timer" role="timer">${timerText(current)}</div>
-      <button class="btn secondary" data-action="exam-navigator">${icon('grid')} Navigator</button></div>
+      <button class="icon-btn v26-session-settings" data-global="quick-settings" aria-label="Practice settings">${icon('settings')}</button><button class="btn secondary" data-action="exam-navigator">${icon('grid')} Navigator</button></div>
     </div>
     ${questionCard(q,{exam:true,selected:current.answers[q.id]??null,actions})}
     <div class="v24-exam-tools"><button class="btn secondary" data-action="leave-exam">Save &amp; Exit</button>
@@ -128,7 +128,7 @@ async function tick(){
  }finally{ticking=false}
 }
 async function redraw(){const el=document.getElementById('view');if(el)el.innerHTML=await renderExam()}
-export async function testAction(action,el){if(action==='resume-fixed'){navigate('/exam/');return true}if(action==='test-section'){section=el.dataset.section;opened='';document.getElementById('view').innerHTML=await renderTests();return true}if(action==='test-open'){opened=opened===el.dataset.key?'':el.dataset.key;document.getElementById('view').innerHTML=await renderTests();return true}if(action==='mock-exam'){update(s=>s.settings.mockPattern=el.dataset.exam);document.getElementById('view').innerHTML=await renderTests();return true}if(action==='test-set'){const exam=el.dataset.exam,kind=el.dataset.kind,set=Number(el.dataset.set),sid=el.dataset.subject,presetInfo=sid?{count:20,minutes:practiceMinutes(exam,20),sections:1}:preset(exam,kind);await prepareTest({exam,kind:sid?'subject':kind,title:sid?`${subjects.find(s=>s.id===sid)?.name} — Mini Mock ${set}`:`${examLabel(exam)} ${kind.toUpperCase()} Mock ${set}`,count:presetInfo.count,minutes:presetInfo.minutes,sections:presetInfo.sections,seed:`${exam}|${kind}|${sid||''}|${set}`,fixedKey:`${exam}|${kind}|${sid||''}|${set}`,subject:sid||null});return true}if(action==='start-prepared'){if(!document.getElementById('agree-test')?.checked){toast('Please read and agree to the instructions first.','error');return true}beginPrepared();return true}if(action==='replace-prepared'){closeOverlay();beginPrepared(true);return true}if(action==='preset-test'){await launchTest(el.dataset.exam,el.dataset.kind);return true}if(action==='custom-test'){await launchTest(document.getElementById('custom-exam')?.value,'custom',{count:Number(document.getElementById('custom-count')?.value),minutes:Number(document.getElementById('custom-minutes')?.value)});return true}
+export async function testAction(action,el){if(action==='resume-fixed'){navigate('/exam/');return true}if(action==='test-section'){section=el.dataset.section;opened='';document.getElementById('view').innerHTML=await renderTests();return true}if(action==='test-open'){opened=opened===el.dataset.key?'':el.dataset.key;document.getElementById('view').innerHTML=await renderTests();return true}if(action==='mock-exam'){update(s=>s.settings.mockPattern=el.dataset.exam);document.getElementById('view').innerHTML=await renderTests();return true}if(action==='test-set'){const exam=el.dataset.exam,kind=el.dataset.kind,set=Number(el.dataset.set),sid=el.dataset.subject,presetInfo=sid?{count:20,minutes:practiceMinutes(exam,20),sections:1}:preset(exam,kind);await prepareTest({exam,kind:sid?'subject':kind,title:sid?`${subjects.find(s=>s.id===sid)?.name} — Mini Mock ${set}`:`${examLabel(exam)} ${kind.toUpperCase()} Mock ${set}`,count:presetInfo.count,minutes:presetInfo.minutes,sections:presetInfo.sections,seed:`${exam}|${kind}|${sid||''}|${set}`,fixedKey:`${exam}|${kind}|${sid||''}|${set}`,subject:sid||null});return true}if(action==='start-prepared'){if(!document.getElementById('agree-test')?.checked){toast('Please read and agree to the instructions first.','error');return true}beginPrepared();return true}if(action==='replace-prepared'){closeOverlay(false);beginPrepared(true);return true}if(action==='preset-test'){await launchTest(el.dataset.exam,el.dataset.kind);return true}if(action==='custom-test'){await launchTest(document.getElementById('custom-exam')?.value,'custom',{count:Number(document.getElementById('custom-count')?.value),minutes:Number(document.getElementById('custom-minutes')?.value)});return true}
  const t=currentTest();if(!t)return false;
  if(action.startsWith('exam-')&&examClock(t,Date.now()).state!=='current'){await tick();return true}
  if(action==='exam-navigator'){openModal('Question Navigator',paletteHtml(t));return true}
@@ -138,14 +138,14 @@ export async function testAction(action,el){if(action==='resume-fixed'){navigate
  if(['exam-next','exam-prev','exam-jump'].includes(action)){const idx=action==='exam-next'?t.index+1:action==='exam-prev'?t.index-1:Number(el.dataset.index);if(idx<0||idx>=t.questions.length||!correctSection(t,idx)){toast('Question is outside the active section.','error');return true}update(s=>{s.activeTest.index=idx;s.activeTest.questionEnteredAt=Date.now()});if(action==='exam-jump')closeOverlay();flush();sound('nav');await redraw();document.querySelector('.question-text')?.focus();return true}
  if(action==='exam-pause'){update(s=>{const x=s.activeTest;if(x.paused){x.endsAt=Date.now()+(x.remaining||0);x.sectionBeganAt=Date.now();x.paused=false}else{x.remaining=Math.max(0,x.endsAt-Date.now());x.paused=true;beginAnswerClock(null)}});await redraw();return true}
  if(action==='leave-exam'){
-   closeOverlay();pauseTestForHome();flush();
+   closeOverlay(false);pauseTestForHome();flush();
    const fallback=t.kind==='qbank'?'/qbank/':'/tests/';
    const previous=previousStudyRoute();
    navigate(previous?.startsWith('/instructions/')?fallback:previous||'/');
    return true;
  }
  if(action==='ask-submit'){const answered=Object.keys(t.answers).length;openModal('Submit this test?',`<p><strong>${answered} of ${t.count}</strong> questions answered. ${t.count-answered} remain unanswered.</p><p>Once submitted, your answers are finalized and your result becomes available in Test History.</p>`,`<button class="btn primary" data-action="confirm-submit">Yes, Submit Test</button><button class="btn secondary" data-global="close-overlay">Continue Test</button>`);return true}
- if(action==='confirm-submit'){closeOverlay();const el=document.getElementById('view');if(el)el.innerHTML=`<div class="ms-result-loading" role="status"><span class="loader"></span><h2>Preparing your result…</h2><p>Your answer report is being calculated.</p></div>`;try{await finishTest()}catch(error){toast('The attempt was preserved. Reopen it to retry submission.','error');navigate('/')}return true}
+ if(action==='confirm-submit'){closeOverlay(false);const el=document.getElementById('view');if(el)el.innerHTML=`<div class="ms-result-loading" role="status"><span class="loader"></span><h2>Preparing your result…</h2><p>Your answer report is being calculated.</p></div>`;try{await finishTest()}catch(error){toast('The attempt was preserved. Reopen it to retry submission.','error');navigate('/')}return true}
  return false;
 }
 async function finishTest(){

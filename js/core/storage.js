@@ -13,6 +13,33 @@ export function flush(){clearTimeout(savedTimeout);try{localStorage.setItem(scop
 export function setStorageScope(uid){const next=uid||'guest';if(next===scope)return;flush();scope=next;let fresh=defaults();try{let value=JSON.parse(localStorage.getItem(scopedKey())||'null');if(value&&typeof value==='object')fresh={...fresh,...value,settings:{...fresh.settings,...value.settings},profile:{...fresh.profile,...value.profile}}}catch{}state=fresh;for(const o of observers)o(state)}
 export function resetState(){state=defaults();persist();for(const o of observers)o(state)}
 export function mergeCloud(remote){if(!remote||typeof remote!=='object')return;update(s=>{s.answers=unique([...s.answers,...(remote.answers||[])],'eventId');s.savedQuestions=[...new Set([...s.savedQuestions,...(remote.savedQuestions||[])])];s.savedArticles=[...new Set([...s.savedArticles,...(remote.savedArticles||[])])];s.savedNotes=[...new Set([...s.savedNotes,...(remote.savedNotes||[])])];s.mistakeIds=[...new Set([...s.mistakeIds,...(remote.mistakeIds||[])])];s.questionNotes={...(remote.questionNotes||{}),...s.questionNotes};s.results=unique([...s.results,...(remote.results||[])],'id');s.profile={...s.profile,...remote.profile,photo:s.profile.photo||''};s.settings={...s.settings,...remote.settings};s.activity={...(remote.activity||{}),...s.activity};s.inbox=unique([...s.inbox,...(remote.inbox||[])],'id')})}
+function storedGuest() {
+  try { return JSON.parse(localStorage.getItem(KEY)||'null'); } catch { return null; }
+}
+export function canCopyGuestProgress() {
+  const guest=storedGuest();
+  return scope!=='guest'&&Boolean(guest&&(guest.answers?.length||guest.results?.length||
+    guest.savedQuestions?.length||guest.savedArticles?.length||guest.savedNotes?.length));
+}
+export function copyGuestProgress() {
+  if(!canCopyGuestProgress())return false;
+  const guest=storedGuest();
+  update(account=>{
+    const known=new Set(account.answers.map(answer=>answer.eventId));
+    for(const answer of guest.answers||[]){
+      if(!answer.eventId||known.has(answer.eventId))continue;
+      account.answers.push(answer);
+      known.add(answer.eventId);
+      if(answer.date)account.activity[answer.date]=(account.activity[answer.date]||0)+1;
+    }
+    for(const key of ['savedQuestions','savedArticles','savedNotes','mistakeIds'])
+      account[key]=[...new Set([...account[key],...(guest[key]||[])])];
+    account.results=unique([...(guest.results||[]),...account.results],'id')
+      .sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,120);
+  });
+  flush();
+  return true;
+}
 function unique(list,key){return [...new Map(list.filter(Boolean).map((x,i)=>[x[key]||i,x])).values()]}
 export function markAnswer(q,choice,seconds=0,mode='practice',sessionDate){const eventId=`${q.id}:${mode}:${Date.now()}:${Math.random().toString(36).slice(2,7)}`;update(s=>{s.answers.push({eventId,id:q.id,subjectId:q.subjectId,topic:q.topic,correct:choice===q.correctIndex,choice,mode,seconds,...(mode==='daily'?{sessionDate}:{}),date:today(),at:Date.now()});if(choice!==q.correctIndex&&!s.mistakeIds.includes(q.id))s.mistakeIds.push(q.id);if(choice===q.correctIndex&&s.mistakeIds.includes(q.id))s.mistakeIds=s.mistakeIds.filter(x=>x!==q.id);s.activity[today()]=(s.activity[today()]||0)+1})}
 export function toggleArray(key,id){update(s=>{s[key]=s[key].includes(id)?s[key].filter(x=>x!==id):[...s[key],id]});return getState()[key].includes(id)}

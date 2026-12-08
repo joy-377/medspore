@@ -36,3 +36,27 @@ Base `542d21031979cfae04883c851e7b43b3483a2179` on `medspore-v2-premium`. The ch
 - HTTP and crawl validation passed locally for 490 exact sitemap HTML URLs and XML. Zero broken links among sitemap pages. The sitemap inventory did not change.
 - Browser evidence uses local Chromium. The throttled mobile median was 3.985 seconds for initial Anatomy Custom availability and 5.331 seconds for interactive Home. Static Home paints independently. These are lab measurements.
 - Resume on `medspore-v2-premium` from its latest V2.5 commit or the saved patch in `/workspace/shared/downloads/medspore-v2.5-review`. Run `git status -sb` and compare the exact SHA with draft PR #7. Review the external package before rerunning any checks. If rebuilding, follow [the maintenance guide](docs/V2.5-MAINTENANCE.md). Use the existing owner release checklist for the preview and external service gates.
+
+# MedSpore V2.6 checkpoint
+
+- Started from clean `63808bd3ded5e1fb0e75d7f21c1d4c65e6e0c2ab` on `medspore-v2-premium`. Read the complete 31,543-byte V2.6 owner brief and the supplied concept.
+- Baseline passed for 37,989 question fingerprints, 8,023 protected images, 19 subjects, 1,890 protected paths and 490 sitemap URLs. The protected ledger has 0 accepted solved items. Reuse V2.5 evidence for editorial and account gates.
+- The V2.5 HTML renders a simplified subject list and different headline before the dynamic homepage replaces it. Reuse the same hero and subject components in the static and interactive entry.
+- Next implement the shared homepage, navigation, settings and Back, then practice and dashboard changes, run the responsive and integrity tests, and verify the existing draft PR workflow and Cloudflare preview. Keep production untouched.
+
+## V2.6 implementation checkpoint
+
+- Homepage and navigation now use the reference's full-width medical study composition, navy header, stable headline, four compact metrics and four differentiated learning actions. Original ECG logo and 19 subject artworks remain. Two optimized decorative WebPs are registered outside the protected image manifest. The static homepage shares the hero and subject components, and the interactive shell renders before recommendations finish loading.
+- Search uses the existing subject/topic and article indexes and direct permanent question IDs. Profile and session controls open preferences without changing the active exam deadline. Dialogs own a temporary history entry.
+- Custom and Mock Tests gained nested taxonomy cards, configuration styling, subject artwork and responsive test grids. Profile and Insights reuse real compact metrics. The seven-day chart labels comparisons against the current goal. Guest sign-in reminders require three distinct activity dates, and guest-to-account copying requires confirmation. The disabled future membership configuration is at `data/config/membership.js`.
+- Modified `index.html`, `css/premium.css`, `js/{components,core,features,services}/` and `js/main.js`, the decorative art manifest, service worker, generator, integrity gate, browser regressions and configuration. Root checkout contains all phase changes.
+- Resume with targeted log in `/workspace/shared/downloads/medspore-v2.6-review`; fix failures, run the complete suite and build check, capture owner evidence, and verify PR #7 / Cloudflare for the pushed SHA.
+
+## V2.6 validation and continuation
+
+- The exact static build reproduces 509 generated files. Integrity passed for 37,989 question fingerprints and IDs, 8,023 protected image hashes, mappings and attribution. The same 490 canonical HTML destinations and the XML returned anonymous HTTP 200 on loopback. No existing articles, pack data, sitemap, account rules, publisher configuration or editorial holds changed.
+- Chromium evidence covers 12 widths from 320 to 1920 px, nine routes and both themes. The matrix has 216 observations and zero horizontal overflow. A dialog history race on exam submission was fixed and the submit, Back and mobile drawer focus tests passed afterward.
+- The throttled Chromium lab median was 4.08 s for interactive Home, with 1.70 s first contentful paint, and 4.03 s for Anatomy Custom. The generated photo was the Home LCP in the lab at a median 3.81 s. These are local lab measurements, not field data.
+- Browser Back closes the temporary dialog entry. Forward does not reopen a closed dialog. Historical day-specific targets are unavailable. Signed-in sync, native install and push on physical devices, assistive technology, Cloudflare live HTTP, and the Google account checks remain manual release gates. The publisher guidance request received a proxy CONNECT 403.
+- Read [the V2.6 review guide](docs/V2.6-REVIEW.md). Preserve the existing draft PR and review the ZIP in `/workspace/shared/downloads`. Resolve the exact branch commit with `git rev-parse HEAD` and compare that SHA with the GitHub and Cloudflare receipt in the package. Rerun only the failed or changed surface. Do not deploy or merge without owner approval.
+- All 28 Chromium regressions passed in the final local run, including the existing GitHub viewport profile, preview-style no-JavaScript content, service worker cache upgrade, session settings, saved learning and exam submission.

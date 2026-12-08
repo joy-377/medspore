@@ -54,14 +54,14 @@ function tree(subject,selected,compact){
   const name=subject.id==='obg'?'Obstetrics & Gynaecology':subject.name;
   return `<div class="q-sub v24-subject-${subject.slug}${compact?' v25-compact-extra':''}"><div class="q-sub-head">${box(name,keys,'qbank-subject',`data-subject="${subject.id}"`,selected,`${subject[form.type==='text'?'textCount':form.type==='image'?'imageCount':'sampleCount'].toLocaleString('en-IN')} MCQs in subject`)}
     <button class="q-expand" data-action="qbank-expand" data-key="${subject.id}" aria-label="Topics for ${esc(name)}" aria-expanded="${open}">${icon('chevron')}</button></div>
-    ${open?`<div class="q-topic-list">${subject.topics.map(topic=>{
+    ${open?`<div class="q-topic-list v26-topic-list" role="group" aria-label="Topics in ${esc(name)}">${subject.topics.map(topic=>{
       const key=token(subject.id,topic,''),expanded=form.expanded.includes(key);
-      return `<div><div class="q-sub-head">${box(topic,leaves(subject,topic),'qbank-topic',`data-subject="${subject.id}" data-topic="${esc(topic)}"`,selected)}
+      return `<section class="v26-topic" aria-label="${esc(topic)}"><div class="q-sub-head">${box(topic,leaves(subject,topic),'qbank-topic',`data-subject="${subject.id}" data-topic="${esc(topic)}"`,selected,`${subject.topicCounts[topic]} MCQs in topic`)}
         <button class="q-expand" data-action="qbank-expand" data-key="${esc(key)}" aria-label="Subtopics for ${esc(topic)}" aria-expanded="${expanded}">${icon('chevron')}</button></div>
-        ${expanded?`<div class="v24-qbank-leaves">${[...(subject.chapters[topic]||[]),'@rest'].map(chapter=>{
+        ${expanded?`<div class="v24-qbank-leaves" role="group" aria-label="Subtopics in ${esc(topic)}">${[...(subject.chapters[topic]||[]),'@rest'].map(chapter=>{
           const leaf=token(subject.id,topic,chapter);
           return box(chapter==='@rest'?'Other questions in this topic':chapter,[leaf],'qbank-leaf',`data-key="${esc(leaf)}"`,selected);
-        }).join('')}</div>`:''}</div>`;
+        }).join('')}</div>`:''}</section>`;
     }).join('')}</div>`:''}</div>`;
 }
 export function applyQBankChecks(container=document){
@@ -138,13 +138,13 @@ export async function renderQBank(){
         <fieldset><legend>Difficulty</legend><div class="v24-qbank-levels">
           ${levels.map(level=>`<label><input type="checkbox" value="${level}" data-qbank-level ${form.level==='all'||[form.level].flat().includes(level)?'checked':''}> ${level}</label>`).join('')}
         </div></fieldset>
-        <div class="v24-qbank-fields">
-          <label>Exam marking<select id="qbank-exam">${opts([['neetpg','NEET PG legacy'],['inicet','INI-CET legacy SBA'],['usmle','USMLE-style practice'],['custom','Custom marking']],form.exam)}</select></label>
-          <label>Question type<select id="qbank-type">${opts([['all','Mixed'],['text','Text only'],['image','Image only']],form.type)}</select></label>
-          <label>Attempts<select id="qbank-revision">${opts([['all','All questions'],['new','Unattempted'],['saved','Saved questions'],['wrong','Previously incorrect']],form.revision)}</select></label>
-          <label>Priority<select id="qbank-priority">${opts([['all','All questions'],['high','High-yield candidates']],form.priority)}</select></label>
-          <label>Filter topic names<input id="qbank-search" value="${esc(form.search)}" placeholder="Search selected topics"></label>
-          <label>Question count<select id="qbank-count">${opts(presets.map(key=>[key,key==='all'?'All matching':key==='manual'?'Enter manually':key]),form.count)}</select></label>
+        <div class="v24-qbank-fields v26-config-fields">
+          <label><span>${icon('flag')} Exam marking</span><select id="qbank-exam">${opts([['neetpg','NEET PG legacy'],['inicet','INI-CET legacy SBA'],['usmle','USMLE-style practice'],['custom','Custom marking']],form.exam)}</select></label>
+          <label><span>${icon('layers')} Question type</span><select id="qbank-type">${opts([['all','Mixed'],['text','Text only'],['image','Image only']],form.type)}</select></label>
+          <label><span>${icon('rotate')} Attempts</span><select id="qbank-revision">${opts([['all','All questions'],['new','Unattempted'],['saved','Saved questions'],['wrong','Previously incorrect']],form.revision)}</select></label>
+          <label><span>${icon('zap')} Priority</span><select id="qbank-priority">${opts([['all','All questions'],['high','High-yield candidates']],form.priority)}</select></label>
+          <label><span>${icon('search')} Filter topic names</span><input id="qbank-search" value="${esc(form.search)}" placeholder="Search selected topics"></label>
+          <label><span>${icon('grid')} Question count</span><select id="qbank-count">${opts(presets.map(key=>[key,key==='all'?'All matching':key==='manual'?'Enter manually':key]),form.count)}</select></label>
           <label id="qbank-manual-field" ${form.count==='manual'?'':'hidden'}>Manual count<input id="qbank-manualCount" type="number" min="1" max="${MAX_QUESTIONS}" step="1" value="${esc(form.manualCount)}"></label>
         </div>
         <div id="qbank-marking-fields" ${form.exam==='custom'?'':'hidden'}>
@@ -153,7 +153,7 @@ export async function renderQBank(){
             <label>Deduction per wrong answer (−)<input id="qbank-deduction" type="number" min="0" max="100" step="any" value="${esc(setting.deduction)}"></label>
           </div><p class="muted tiny">Unanswered questions score zero.</p>
         </div>
-        <p id="qbank-marking-note" class="muted tiny">${markingNote()}</p>
+        <p id="qbank-marking-note" class="muted">${markingNote()}</p>
         <div class="v24-qbank-summary">
           <p id="qbank-match" aria-live="polite">${count.toLocaleString('en-IN')} matching MCQs</p>
           <p id="qbank-validation" class="muted tiny">${selectionMessage(count)}</p>

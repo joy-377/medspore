@@ -73,3 +73,7 @@ Base 7bf559aa18f9. Whole-subject QBank counts no longer wait for catalogue data 
 ## V2.5 development candidate · 8 December 2026 (IST)
 
 Continued from `542d21031979`. The V2.5 work uses the original ECG/cross mark and hero artwork, adds a styled no-JavaScript entry, preserves the 19 home subject cards, and applies shared accents to the home, study workspace, Custom builder, Exam Centre, Insights and account surfaces. The exact continuation instructions and release gates are in [MEDSPORE-PROGRESS.md](../MEDSPORE-PROGRESS.md).
+
+## V2.6 owner preview · 8 December 2026 (IST)
+
+Owner-reference homepage and navigation, lighter metrics, Daily Learning, study flows, levelled QBank panels, improved Exam Centre and Insights, contextual settings and guest reminder. The static homepage shares the hero and subject markup with the app. Protected content, the canonical host and the eligibility ledger are preserved. See [the V2.6 review guide](V2.6-REVIEW.md) and [checkpoint](../MEDSPORE-PROGRESS.md).

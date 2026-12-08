@@ -94,7 +94,7 @@ for (const [path, expected] of imagePaths) {
 }
 const decorativeArt = JSON.parse(read('assets/ui-art/manifest.json'));
 assert.equal(new Set(decorativeArt).size, decorativeArt.length, 'Duplicate decorative asset');
-assert(decorativeArt.every(file => /^[a-z-]+\.svg$/.test(file)), 'Invalid decorative asset path');
+assert(decorativeArt.every(file => /^[a-z-]+\.svg$/.test(file) || /^medical-study(?:-small)?\.webp$/.test(file)), 'Invalid decorative asset path');
 const artPaths = new Set(decorativeArt.map(file => 'ui-art/' + file));
 for (const path of artPaths) {
   assert(lstatSync(new URL('assets/' + path, root)).isFile(), 'Missing decorative artwork: ' + path);

@@ -106,7 +106,7 @@ function renderPracticeBody(daily=false){const p=practice;if(!p||!p.questions.le
   </div>`;
   return `<div class="v24-session">
     <div class="v24-session-head"><div><strong>Question ${p.index+1} of ${p.questions.length}</strong></div>
-      <button class="btn secondary" data-action="practice-navigator">${icon('grid')} Navigator</button>
+      <button class="icon-btn v26-session-settings" data-global="quick-settings" aria-label="Practice settings">${icon('settings')}</button><button class="btn secondary" data-action="practice-navigator">${icon('grid')} Navigator</button>
     </div>${questionCard(q,{selected:selected??null,revealed,hideMetadata:p.mode==='daily',actions})}</div>`;
 }
 function redraw(focus=false){

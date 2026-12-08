@@ -94,18 +94,20 @@ class BrowserRegression(unittest.TestCase):
               });
             }""")
             self.assertGreaterEqual(min(contrast), 4.5, theme)
-            for width in (360, 390, 430, 768, 1024, 1440):
+            for width in (320, 360, 390, 430, 600, 768, 820, 1024, 1280, 1366, 1440, 1920):
                 with self.subTest(theme=theme,width=width):
                     page.set_viewport_size({"width":width,"height":880})
                     overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
                     self.assertLessEqual(overflow, 0)
-                    menu = page.get_by_role("button", name="Open menu")
-                    self.assertLess(menu.bounding_box()["y"], 65)
-                    nav_y = page.locator(".bottom-nav").bounding_box()["y"]
-                    if width < 740:
-                        self.assertGreater(nav_y, 790)
+                    if width >= 980:
+                        self.assertLess(page.locator(".v26-desktop-nav").bounding_box()["y"], 65)
                     else:
-                        self.assertLess(nav_y, 65)
+                        self.assertLess(page.get_by_role("button", name="Open menu").bounding_box()["y"], 65)
+                        nav_y = page.locator(".bottom-nav").bounding_box()["y"]
+                        if width < 740:
+                            self.assertGreater(nav_y, 790)
+                        else:
+                            self.assertLess(nav_y, 65)
             with self.subTest(theme=theme, width=360, font="DejaVu Sans"):
                 page.set_viewport_size({"width": 360, "height": 880})
                 page.add_style_tag(content='body { font-family: "DejaVu Sans", monospace; }')
@@ -231,7 +233,7 @@ class BrowserRegression(unittest.TestCase):
         expect(page.get_by_text("Practice examples", exact=True)).to_be_visible()
 
     def test_menu_contains_focus_and_restores_the_trigger(self):
-        _, page = self.page(service_workers="block")
+        _, page = self.page(service_workers="block", viewport={"width":390,"height":844})
         self.load(page, "/")
         trigger = page.get_by_role("button", name="Open menu")
         trigger.click()
@@ -318,7 +320,8 @@ class BrowserRegression(unittest.TestCase):
         expect(canonical).to_have_attribute("href", "https://medspore.pages.dev/subjects/anatomy/")
         expect(robots).to_have_attribute("content", "index,follow")
         expect(page.locator('script[type="application/ld+json"]')).to_have_count(0)
-        page.get_by_role("link", name="Custom", exact=True).click()
+        page.locator(".v26-top-group summary").filter(has_text="Practice").click()
+        page.get_by_role("link", name="Custom Question Bank", exact=True).click()
         expect(robots).to_have_attribute("content", "noindex,follow")
         expect(canonical).to_have_attribute("href", "https://medspore.pages.dev/qbank/")
 
@@ -330,7 +333,7 @@ class BrowserRegression(unittest.TestCase):
         self.load(page, "/")
         expect(page.locator(".ms-public-header")).to_contain_text("MedSpore")
         expect(page.locator(".ms-public-preview .v24-hero")).to_be_visible()
-        expect(page.get_by_role("link", name="Anatomy", exact=True)).to_be_visible()
+        expect(page.locator(".v24-subject[href='/subjects/anatomy/']")).to_be_visible()
         self.load(page, "/about.html")
         expect(page.locator("html")).to_have_attribute("data-theme", "dark")
         expect(page.get_by_role("heading", name="About MedSpore")).to_be_visible()
@@ -338,7 +341,7 @@ class BrowserRegression(unittest.TestCase):
     def test_v25_custom_mobile_list_exam_clock_and_back(self):
         _, page = self.page(service_workers="block", viewport={"width": 390, "height": 840})
         self.load(page, "/")
-        page.get_by_role("link", name="Create Custom Test").click()
+        page.locator(".v26-daily-actions").get_by_role("link", name="Create Custom Test", exact=False).click()
         expect(page.locator(".q-sub:visible")).to_have_count(4)
         page.get_by_role("button", name="Show all 19 subjects").click()
         expect(page.locator(".q-sub:visible")).to_have_count(19)
@@ -358,19 +361,20 @@ class BrowserRegression(unittest.TestCase):
         page.locator(".ms-test-set").first.click()
         expect(page.locator(".ms-instruction-stats")).to_contain_text("18 min")
 
-    def test_v25_rotations_and_daily_metadata(self):
+    def test_v26_stable_hero_article_rotation_and_daily_metadata(self):
         _, page = self.page(service_workers="block")
         self.load(page, "/")
         hero = page.locator("#view .v24-hero h2")
         expect(hero).to_be_visible()
         headline = hero.inner_text()
         article = page.locator(".v24-articles h3").first.inner_text()
+        self.assertEqual(headline.split(), ["Stay", "Curious,", "Keep", "Learning."])
         page.reload()
         expect(hero).to_have_text(headline)
         self.assertEqual(page.locator(".v24-articles h3").first.inner_text(), article)
         page.clock.set_fixed_time("2026-12-08T12:00:00+05:30")
         page.reload()
-        expect(hero).not_to_have_text(headline)
+        expect(hero).to_have_text(headline)
         self.assertNotEqual(page.locator(".v24-articles h3").first.inner_text(), article)
         self.load(page, "/daily/")
         expect(page.locator(".v24-question-meta")).to_have_count(0)
@@ -384,6 +388,64 @@ class BrowserRegression(unittest.TestCase):
         expect(page.get_by_role("dialog").locator("button.is-correct,button.is-incorrect")).to_have_count(1)
         page.keyboard.press("Escape")
         expect(page.get_by_role("dialog")).to_have_count(0)
+
+    def test_v26_search_and_dialog_back_preserve_route(self):
+        _, page = self.page(service_workers="block")
+        self.load(page, "/")
+        page.locator(".v26-desktop-nav").get_by_role("link",name="Articles").click()
+        first = page.url
+        page.get_by_role("button",name="Search MedSpore").click()
+        page.locator("#site-search").fill("Brachial plexus")
+        expect(page.locator("#site-search-results").get_by_role("link",name="Brachial Plexus Injuries",exact=False)).to_be_visible()
+        page.go_back()
+        expect(page.get_by_role("dialog")).to_have_count(0)
+        self.assertEqual(page.url,first)
+        page.go_back()
+        expect(page.locator("#view .v26-hero")).to_be_visible()
+        self.assertEqual(urlsplit(page.url).path,"/")
+
+    def test_v26_session_settings_keep_answers_and_clock(self):
+        _, page = self.page(service_workers="block",viewport={"width":390,"height":844})
+        self.load(page, "/qbank/?subject=anatomy")
+        page.locator("#qbank-count").select_option("10")
+        page.locator("[data-action=qbank-start]").click()
+        page.locator("#agree-test").check()
+        page.locator("[data-action=start-prepared]").click()
+        page.locator("[data-action=exam-answer]").first.click()
+        deadline=page.evaluate("import('/js/core/storage.js').then(m=>m.getState().activeTest.endsAt)")
+        page.get_by_role("button",name="Practice settings").click()
+        page.get_by_role("button",name="Dark",exact=True).click()
+        expect(page.locator("html")).to_have_attribute("data-theme","dark")
+        page.get_by_role("button",name="Sound on",exact=True).click()
+        page.keyboard.press("Escape")
+        expect(page.get_by_role("dialog")).to_have_count(0)
+        expect(page.locator(".choice.selected")).to_have_count(1)
+        self.assertEqual(deadline,page.evaluate("import('/js/core/storage.js').then(m=>m.getState().activeTest.endsAt)"))
+        expect(page.locator(".choice.correct,.choice.incorrect")).to_have_count(0)
+
+    def test_v26_guest_trends_zero_goal_and_dismissal(self):
+        _, page = self.page(service_workers="block")
+        self.load(page, "/")
+        expect(page.locator("#guest-sync-reminder")).to_be_empty()
+        page.evaluate("""localStorage.setItem('medspore-v1-state',JSON.stringify({
+          settings:{theme:'system',dailyGoal:0},
+          activity:{'2026-12-07':2,'2026-12-06':1,'2026-11-30':1},
+          answers:[{id:'q1',subjectId:'anatomy',date:'2026-12-07',correct:true,seconds:15},
+            {id:'q2',subjectId:'anatomy',date:'2026-12-06',correct:true,seconds:20},
+            {id:'q3',subjectId:'anatomy',date:'2026-11-30',correct:false,seconds:30}]
+        }))""")
+        page.reload()
+        expect(page.get_by_text("No goal set")).to_be_visible()
+        expect(page.get_by_text("+100 pp · 7 days vs prior")).to_be_visible()
+        expect(page.get_by_text("Keep your learning progress safe")).to_be_visible()
+        page.get_by_role("button",name="Not now").click()
+        page.reload()
+        expect(page.locator("#guest-sync-reminder")).to_be_empty()
+        self.load(page, "/insights/")
+        expect(page.locator(".v26-chart-day")).to_have_count(7)
+        expect(page.get_by_text("Set a daily goal to see goal attainment.")).to_be_visible()
+        page.emulate_media(color_scheme="dark")
+        expect(page.locator("html")).to_have_attribute("data-theme","dark")
 
     def test_saved_and_mistake_libraries_transfer_to_qbank(self):
         _, page = self.page(service_workers="block")
