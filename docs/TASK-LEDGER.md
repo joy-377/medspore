@@ -49,3 +49,7 @@ Checkpoint stays local. Existing draft PR #7 and remote development branch conta
 | Protection and handoff | 8,023 existing asset hashes, 37,989 question IDs and fingerprints, attribution and mappings, and 19 subjects passed. Local validation included 22 render checks, 8 Node unit cases, 7 route parser cases and 11 Chromium regressions. | Draft PR #7 GitHub and Cloudflare checks are green for `d7bfef6b168b` only. Working changes remain local. Review the build, editorial queues and screenshot evidence before authorizing a push or deployment. |
 
 Next authorized action is owner review of the source patch and independent clinical, rights, privacy and live-fetch evidence. The [release guide](RELEASE-READINESS.md) records the repeatable commands and rollback procedure. No protected data, images, live configuration, release, or account submission changed.
+
+## V2.4 final development gates · 8 December 2026 (IST)
+
+The prior 360 px hosted failure was reproduced with DejaVu Sans and traced to the homepage article tile's implicit grid column. The scoped fix passed the original hosted browser workflow on `df1de8640139`. The later candidate adds regression coverage for library-to-QBank filters and no-JavaScript rendering of the two revised articles. The [release-gate record](V2.4-RELEASE-GATE.md) documents the recovered image-audit decisions, fingerprint reconciliation, remaining clinical review, and production and AdSense checks. No new solved material is eligible for publication.

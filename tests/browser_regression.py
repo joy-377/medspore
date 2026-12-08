@@ -244,6 +244,47 @@ class BrowserRegression(unittest.TestCase):
         self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", png[16:24]), (1080, 1920))
 
+    def test_saved_and_mistake_libraries_transfer_to_qbank(self):
+        _, page = self.page(service_workers="block")
+        self.load(page, "/question/?id=1000")
+        page.locator("[data-action='practice-answer']").first.click()
+        save = page.locator("[data-action='save-question']").first
+        expect(save).to_be_visible()
+        record_id = save.get_attribute("data-id")
+        save.click()
+        page.wait_for_function("""id => {
+          const state = JSON.parse(localStorage.getItem('medspore-v1-state'));
+          return state?.savedQuestions?.includes(id) && state?.mistakeIds?.includes(id);
+        }""", arg=record_id)
+        for path, revision in (("/saved/", "saved"), ("/mistakes/", "wrong")):
+            with self.subTest(revision=revision):
+                self.load(page, path)
+                page.locator(f"a[href='/qbank/?revision={revision}']").click()
+                expect(page.locator("#qbank-revision")).to_have_value(revision)
+                page.locator("#qbank-type").select_option("image")
+                expect(page.locator("#qbank-match")).to_have_text("0 matching MCQs")
+                expect(page.locator("[data-action='qbank-start']")).to_be_disabled()
+                page.locator("#qbank-type").select_option("text")
+                expect(page.locator("#qbank-match")).to_have_text("1 matching MCQs")
+
+    def test_revised_articles_render_at_original_canonicals_without_javascript(self):
+        _, page = self.page(java_script_enabled=False, service_workers="block")
+        cases = {
+            "109-top-5-dangerous-drug-drug-interactions": (
+                "Five medicine pairs to look up", "massive, irreversible"
+            ),
+            "501-cardiovascular-endocrine-drug-of-choice-doc": (
+                "Verify the protocol separately", "rapid bolus 6 mg"
+            ),
+        }
+        for slug, (heading, withdrawn) in cases.items():
+            path = f"/articles/{slug}/"
+            self.load(page, path)
+            expect(page.locator("link[rel=canonical]")).to_have_attribute("href", f"https://medspore.pages.dev{path}")
+            expect(page.get_by_role("heading", name=heading)).to_be_visible()
+            expect(page.get_by_text("awaiting medical fact-checking", exact=False)).to_be_visible()
+            self.assertNotIn(withdrawn, page.locator("main").inner_text())
+
     def test_warm_home_loads_offline(self):
         context, page = self.page()
         self.load(page, "/")
