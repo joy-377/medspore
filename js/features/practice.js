@@ -164,6 +164,18 @@ export async function shareQuestion(id){const q=await findQuestion(id);if(!q){to
 if(q.media){toast('Public sharing is on hold for this image question pending rights review.');return}
 const url=`https://medspore.pages.dev/question/?id=${encodeURIComponent(q.questionId||q.id)}`,short=q.prompt;
 const text=`${short}\n${q.options.map((item,i)=>`${alphabet[i]}. ${item}`).join('\n')}\nPractise on MedSpore.`;
-try{if(navigator.share)await navigator.share({title:'MedSpore · Clinical MCQ',text,url});else{await navigator.clipboard.writeText(`${text}\n${url}`);toast('Share preview and question link copied.','success')}}catch(e){if(e.name!=='AbortError')toast('Unable to share on this device.','error')}}
+if(navigator.share){
+  try{await navigator.share({title:'MedSpore · Clinical MCQ',text,url});return}
+  catch(error){if(error.name==='AbortError')return}
+}
+try{
+  await navigator.clipboard.writeText(`${text}\n${url}`);
+  toast('Share preview and question link copied.','success');
+}catch{
+  openModal('Copy question link',`<label>Question link<input class="input" readonly value="${esc(url)}"></label>`);
+  const field=document.querySelector('#overlay-root input');
+  field?.focus();
+  field?.select();
+}}
 export function openQuestionNote(id){openModal('My question notes',`<p class="muted tiny">Your personal note stays on this device; signed-in state may sync when Firestore rules permit.</p><textarea class="textarea" id="question-note-text" rows="6" maxlength="5000">${esc(getState().questionNotes[id]||'')}</textarea>`,`<button class="btn primary" data-action="save-note" data-id="${esc(id)}">Save Note</button>`)}
 export function saveQuestionNote(id){const text=document.getElementById('question-note-text')?.value?.slice(0,5000)||'';update(s=>{if(text.trim())s.questionNotes[id]=text;else delete s.questionNotes[id]});toast('Note saved.','success')}

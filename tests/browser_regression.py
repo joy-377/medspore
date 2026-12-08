@@ -226,6 +226,47 @@ class BrowserRegression(unittest.TestCase):
         self.load(page, "/topics/anatomy/1/")
         expect(page.get_by_text("Practice examples", exact=True)).to_be_visible()
 
+    def test_menu_contains_focus_and_restores_the_trigger(self):
+        _, page = self.page(service_workers="block")
+        self.load(page, "/")
+        trigger = page.get_by_role("button", name="Open menu")
+        trigger.click()
+        close = page.locator(".v24-menu-close")
+        expect(close).to_be_focused()
+        expect(page.locator(".app-main")).to_have_attribute("inert", "")
+        page.keyboard.press("Shift+Tab")
+        self.assertTrue(page.evaluate("document.querySelector('#sidebar').contains(document.activeElement)"))
+        page.keyboard.press("Tab")
+        expect(close).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(trigger).to_be_focused()
+        expect(trigger).to_have_attribute("aria-expanded", "false")
+
+    def test_rejected_native_share_has_selectable_link_when_clipboard_denied(self):
+        _, page = self.page(service_workers="block")
+        page.add_init_script("""
+          Object.defineProperty(navigator, 'share', {value: async () => { throw new Error('unavailable'); }});
+          Object.defineProperty(navigator, 'clipboard', {value: {writeText: async () => { throw new Error('denied'); }}});
+        """)
+        self.load(page, "/question/?id=1000")
+        page.locator("[data-action='practice-answer']").first.click()
+        page.get_by_role("button", name="Share", exact=True).click()
+        page.get_by_role("button", name="Share Question Link").click()
+        field = page.get_by_role("textbox", name="Question link")
+        expect(field).to_be_focused()
+        expect(field).to_have_value("https://medspore.pages.dev/question/?id=1000")
+
+    def test_downloaded_subject_opens_filtered_qbank_offline(self):
+        context, page = self.page()
+        self.load(page, "/subjects/anatomy/")
+        page.wait_for_function("navigator.serviceWorker.controller")
+        button = page.locator("[data-action=subject-offline]:not([data-media])")
+        button.click()
+        expect(button).to_have_text("Saved offline", timeout=30000)
+        context.set_offline(True)
+        self.load(page, "/qbank/?subject=anatomy")
+        expect(page.locator("#qbank-match")).to_contain_text("2,532 matching MCQs")
+
     def test_text_question_sharing_copy_and_portrait(self):
         context, page = self.page(service_workers="block", accept_downloads=True)
         context.grant_permissions(["clipboard-read", "clipboard-write"])

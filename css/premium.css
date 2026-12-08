@@ -129,7 +129,7 @@ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
   width:min(310px, 88vw); visibility:hidden; transform:translateX(-105%) !important;
   transition:transform .18s ease, visibility .18s; box-shadow:var(--shadow-strong);
 }
-#app-shell .app-sidebar.is-open { visibility:visible; transform:translateX(0) !important; }
+#app-shell .app-sidebar.is-open { visibility:visible; transform:translateX(0) !important; transition-property:transform; }
 #app-shell .sidebar-scrim.is-open { display:block!important; position:fixed; inset:0; background:var(--overlay); z-index:49; }
 #app-shell .mobile-menu { display:grid!important; flex:none; }
 #app-shell .app-sidebar .brand { padding-right:52px; }

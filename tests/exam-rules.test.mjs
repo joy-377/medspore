@@ -1,3 +1,4 @@
+import {getTestPreset,prepareFmgeSpecification} from '../data/config/exams.js';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {examClock,scoreReviews} from '../js/core/exam-rules.js';
@@ -20,4 +21,10 @@ test('deadlines advance multiple elapsed sections without extending the original
   assert.deepEqual(examClock(exam,181000),{state:'advance',section:3,index:30,endsAt:240000,sectionBeganAt:180000});
   assert.deepEqual(examClock(exam,240000),{state:'finished'});
   assert.deepEqual(examClock({...exam,paused:true},240000),{state:'current'});
+});
+
+test('FMGE stays unavailable without a scoped official specification',()=>{
+  assert.throws(()=>getTestPreset('fmge','full'),/official bulletin/);
+  assert.throws(()=>prepareFmgeSpecification({bulletin:'https://example.test/bulletin'}),/official NBEMS/);
+  assert.throws(()=>prepareFmgeSpecification({bulletin:'https://natboard.edu.in/test-fixture'}),/session and bulletin page/);
 });
