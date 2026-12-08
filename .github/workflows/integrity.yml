@@ -28,12 +28,13 @@ jobs:
           node tools/check-integrity.mjs
           python3 tools/check_routes.py
           python3 -m unittest discover -s tests -p test_route_gate.py
+          python3 tools/audit-articles.py
       - name: Existing release validation and render smoke
         run: npm test
       - name: Build generated output outside the checkout
         run: |
           npm run build -- --output-dir "$RUNNER_TEMP/medspore-build"
-          cmp sitemap.xml "$RUNNER_TEMP/medspore-build/sitemap.xml"
+          python3 tools/check_build.py "$RUNNER_TEMP/medspore-build"
       - name: Prepare browser testing
         run: |
           python3 -m pip install playwright==1.62.0

@@ -1,13 +1,31 @@
 /* MedSpore offline shell. Versioned network-first strategy prevents old MCQ modules from masking new questions. */
-const VERSION='medspore-final-20261206-r1';
-const SHELL=['/','/css/base.css','/css/light-theme.css','/css/dark-theme.css','/css/layout.css','/css/components.css','/css/quiz.css','/css/responsive.css','/css/premium.css','/js/main.js','/manifest.webmanifest','/assets/icons/icon-192.png','/assets/icons/icon-512.png','/offline.html'];
+const VERSION='medspore-v24-r2';
+const LEGACY='medspore-final-20261206-r1';
+const PREVIOUS='medspore-v24-r1';
+async function cachedResponse(request){
+ for(const cacheName of [VERSION,PREVIOUS,LEGACY]){
+  const response=await caches.match(request,{cacheName});
+  if(response)return response;
+ }
+ return caches.match(request);
+}
+const SHELL=['/','/css/base.css','/css/light-theme.css','/css/dark-theme.css','/css/layout.css','/css/components.css','/css/quiz.css','/css/responsive.css','/css/premium.css','/js/main.js','/js/core/exam-rules.js','/js/data/articles.js','/manifest.webmanifest','/assets/icons/icon-192.png','/assets/icons/icon-512.png','/offline.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('medspore-')&&k!==VERSION&&k!==VERSION+'-images'&&!k.startsWith(VERSION+'-subject-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const keep=[VERSION,PREVIOUS,LEGACY];
+ const keys=await caches.keys();
+ await Promise.all(keys.filter(key=>key.startsWith('medspore-')&&
+   !keep.some(prefix=>key===prefix||key===prefix+'-images'||key.startsWith(prefix+'-subject-'))
+ ).map(key=>caches.delete(key)));
+ await self.clients.claim();
+})()));
 self.addEventListener('fetch',event=>{
  const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
- const url=new URL(req.url);const isData=url.pathname.startsWith('/data/')||url.pathname.startsWith('/js/')||url.pathname.startsWith('/css/')||url.pathname==='/manifest.webmanifest';
- if(req.mode==='navigate'||isData){event.respondWith(fetch(req).then(res=>{if(res.ok){const copy=res.clone();caches.open(VERSION).then(c=>c.put(req,copy)).catch(()=>{})}return res}).catch(async()=>await caches.match(req)|| (req.mode==='navigate'?await caches.match('/offline.html'):new Response('Offline resource unavailable',{status:503}))));return}
- event.respondWith(caches.match(req).then(cached=>cached||fetch(req).then(res=>{if(res.ok&&['image','font'].includes(req.destination)){const copy=res.clone();caches.open(VERSION+'-images').then(async c=>{await c.put(req,copy);const keys=await c.keys();for(const key of keys.slice(0,Math.max(0,keys.length-180)))await c.delete(key)}).catch(()=>{})}return res})))
+ const url=new URL(req.url);
+ if(url.pathname==='/robots.txt'||url.pathname.endsWith('.xml'))return;
+ const isData=url.pathname.startsWith('/data/')||url.pathname.startsWith('/js/')||url.pathname.startsWith('/css/')||url.pathname==='/manifest.webmanifest';
+ if(req.mode==='navigate'||isData){event.respondWith(fetch(req,{cache:'no-cache'}).then(res=>{if(res.ok){const copy=res.clone();event.waitUntil(caches.open(VERSION).then(c=>c.put(req,copy)).catch(()=>{}))}return res}).catch(async()=>await cachedResponse(req)|| (req.mode==='navigate'?await caches.match('/offline.html'):new Response('Offline resource unavailable',{status:503}))));return}
+ event.respondWith(cachedResponse(req).then(cached=>cached||fetch(req).then(res=>{if(res.ok&&['image','font'].includes(req.destination)){const copy=res.clone();caches.open(VERSION+'-images').then(async c=>{await c.put(req,copy);const keys=await c.keys();for(const key of keys.slice(0,Math.max(0,keys.length-180)))await c.delete(key)}).catch(()=>{})}return res})))
 });
 self.addEventListener('push',event=>{let payload={};try{payload=event.data?.json()||{}}catch{}const msg=payload.data||payload;event.waitUntil(self.registration.showNotification(msg.title||'MedSpore',{body:msg.body||'New learning update',icon:'/assets/icons/icon-192.png',badge:'/assets/icons/icon-192.png',data:{url:msg.url||'/'}}))});
 self.addEventListener('notificationclick',event=>{event.notification.close();let path='/';try{const url=new URL(event.notification.data?.url||'/',self.location.origin);if(url.origin===self.location.origin)path=url.pathname+url.search}catch{}event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async clients=>{const match=clients.find(c=>c.url.startsWith(self.location.origin)&&'focus'in c);if(match){await match.focus();return match.navigate(path)}return self.clients.openWindow(path)}))});

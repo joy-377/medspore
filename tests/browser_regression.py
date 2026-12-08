@@ -3,6 +3,7 @@
 import functools
 import json
 import os
+import struct
 import threading
 import unittest
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -65,6 +66,78 @@ class BrowserRegression(unittest.TestCase):
         self.load(page, "/subjects/anatomy/")
         expect(page.locator("#view [data-action='topic-practice']").first).to_be_visible()
 
+    def test_v24_mobile_layout_and_pastel_identity_in_both_themes(self):
+        surfaces = {}
+        for theme in ("light", "dark"):
+            _, page = self.page(service_workers="block", color_scheme=theme)
+            self.load(page, "/")
+            subject = page.locator(".v24-subject").first
+            expect(subject).to_be_visible()
+            expect(page.locator(".v24-subject")).to_have_count(19)
+            expect(page.get_by_role("heading", name="Welcome, Future Doctor!")).to_be_visible()
+            expect(page.get_by_role("heading", name="Continue Learning")).to_have_count(0)
+            surfaces[theme] = subject.evaluate("e => getComputedStyle(e).backgroundColor")
+            self.assertEqual(len(set(page.locator(".v24-subject").evaluate_all(
+                "cards => cards.map(card => getComputedStyle(card).backgroundColor)"
+            ))), 19)
+            contrast = page.locator(".v24-subject").evaluate_all("""cards => {
+              const luminance = rgb => rgb.match(/\\d+/g).slice(0, 3).map(Number).map(n => {
+                const x = n / 255;
+                return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+              }).reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
+              return cards.flatMap(card => {
+                const surface = luminance(getComputedStyle(card).backgroundColor);
+                return [...card.querySelectorAll('h3, small, strong, p')].map(label => {
+                  const text = luminance(getComputedStyle(label).color);
+                  return (Math.max(text, surface) + .05) / (Math.min(text, surface) + .05);
+                });
+              });
+            }""")
+            self.assertGreaterEqual(min(contrast), 4.5, theme)
+            for width in (360, 390, 430, 768, 1024, 1440):
+                with self.subTest(theme=theme,width=width):
+                    page.set_viewport_size({"width":width,"height":880})
+                    overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+                    self.assertLessEqual(overflow, 0)
+                    if width <= 768:
+                        menu = page.get_by_role("button", name="Open menu")
+                        self.assertLess(menu.bounding_box()["y"], 65)
+                        self.assertGreater(page.locator(".bottom-nav").bounding_box()["y"], 790)
+        self.assertEqual(surfaces["light"],surfaces["dark"])
+
+    def test_v24_daily_navigation_and_independent_progress(self):
+        _, page = self.page(service_workers="block")
+        self.load(page, "/daily/")
+        expect(page.locator(".v24-daily-dates button")).to_have_count(6)
+        pearl = page.locator(".v24-daily-pearl a")
+        expect(pearl).to_have_count(1)
+        first_pearl = pearl.get_attribute("href")
+        expect(page.locator(".v24-question-meta, .explanation")).to_have_count(0)
+        first = page.locator(".question-text").inner_text()
+        page.locator("[data-action='practice-answer']").first.click()
+        expect(page.locator(".v24-rationale")).to_have_count(3)
+        expect(pearl).to_have_attribute("href", first_pearl)
+        self.assertTrue(page.locator(".v24-question-actions").evaluate(
+            "e => Boolean(e.compareDocumentPosition(document.querySelector('.explanation')) & Node.DOCUMENT_POSITION_FOLLOWING)"
+        ))
+        page.get_by_role("button",name="Navigator").click()
+        dialog = page.get_by_role("dialog",name="Question Navigator")
+        expect(dialog).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(dialog).to_have_count(0)
+        expect(page.get_by_role("button",name="Navigator")).to_be_focused()
+        page.get_by_role("button",name="Next question").click()
+        expect(page.locator(".v24-session-head")).to_contain_text("Question 2 of 10")
+        page.reload()
+        expect(page.locator(".v24-session-head")).to_contain_text("Question 2 of 10")
+        page.locator(".v24-daily-dates button").nth(1).click()
+        self.assertNotEqual(page.locator(".question-text").inner_text(),first)
+        page.locator(".v24-daily-dates button").last.click()
+        expect(page.get_by_text("Daily set unavailable")).to_be_visible()
+        page.locator(".v24-daily-dates button").first.click()
+        expect(page.locator(".v24-session-head")).to_contain_text("Question 2 of 10")
+        expect(pearl).to_have_attribute("href", first_pearl)
+
     def test_daily_answer_and_saved_question_survive_reload(self):
         _, page = self.page(service_workers="block")
         self.load(page, "/daily/")
@@ -84,6 +157,21 @@ class BrowserRegression(unittest.TestCase):
         expect(page.locator("#view .explanation").first).to_be_visible()
         expect(page.locator("#view [data-action='save-question']").first).to_contain_text("Saved")
 
+    def test_daily_completion_does_not_double_count_on_review(self):
+        _, page = self.page(service_workers="block")
+        self.load(page, "/daily/")
+        for _ in range(10):
+            page.locator("[data-action='practice-answer']").first.click()
+            page.locator("[data-action='practice-next']").click()
+        expect(page.get_by_text("You've completed 10 questions", exact=False)).to_be_visible()
+        page.reload()
+        expect(page.get_by_text("You've completed 10 questions", exact=False)).to_be_visible()
+        page.get_by_role("button", name="Review this set").click()
+        expect(page.locator(".v24-rationale")).to_have_count(3)
+        expect(page.locator("[data-action='practice-answer']").first).to_be_disabled()
+        self.load(page, "/insights/")
+        expect(page.locator(".v24-activity-total")).to_have_text("10")
+
     def test_qbank_exam_submits_and_enters_results(self):
         _, page = self.page(service_workers="block")
         self.load(page, "/qbank/?subject=anatomy")
@@ -101,9 +189,27 @@ class BrowserRegression(unittest.TestCase):
         self.assertEqual(urlsplit(page.url).path, "/result/")
         expect(page.locator("#view a[data-go^='/review/'], #view button[data-go^='/review/']").first).to_be_visible()
 
+    def test_fixed_mock_locks_elapsed_sections_and_preserves_attempt(self):
+        _, page = self.page(service_workers="block")
+        self.load(page, "/tests/")
+        page.locator(".ms-test-set").first.click()
+        page.locator("#agree-test").check()
+        page.locator("[data-action='start-prepared']").click()
+        answer = page.locator("[data-action='exam-answer']").first
+        answer.click()
+        expect(page.locator(".v24-session-head")).to_contain_text("Section 1/")
+        page.get_by_role("button", name="Save & Exit").click()
+        page.clock.set_fixed_time("2026-12-07T12:43:00+05:30")
+        self.load(page, "/exam/")
+        expect(page.locator(".v24-session-head")).to_contain_text("Section 2/")
+        expect(page.locator(".v24-session-head")).to_contain_text("1 answered")
+        page.get_by_role("button", name="Navigator").click()
+        expect(page.get_by_role("button", name="Question 1, answered, locked")).to_be_disabled()
+
     def test_article_and_topic_are_readable_without_javascript(self):
         _, page = self.page(java_script_enabled=False, service_workers="block")
         self.load(page, "/articles/")
+        expect(page.get_by_role("navigation", name="Article categories").get_by_role("link")).to_have_count(9)
         article = page.locator("main a[href^='/articles/']:not([href='/articles/'])").first
         if article.count() == 0:
             article = page.locator("a[href^='/articles/']:not([href='/articles/'])").first
@@ -112,6 +218,24 @@ class BrowserRegression(unittest.TestCase):
         self.assertGreater(len(page.locator("body").inner_text()), 500)
         self.load(page, "/topics/anatomy/1/")
         expect(page.get_by_text("Practice examples", exact=True)).to_be_visible()
+
+    def test_text_question_sharing_copy_and_portrait(self):
+        context, page = self.page(service_workers="block", accept_downloads=True)
+        context.grant_permissions(["clipboard-read", "clipboard-write"])
+        page.add_init_script("Object.defineProperty(navigator, 'share', {value: undefined})")
+        self.load(page, "/question/?id=1000")
+        page.locator("[data-action='practice-answer']").first.click()
+        page.get_by_role("button", name="Share", exact=True).click()
+        page.get_by_role("button", name="Share Question Link").click()
+        expect(page.get_by_text("Share preview and question link copied.")).to_be_visible()
+        clip = page.evaluate("navigator.clipboard.readText()")
+        self.assertIn("https://medspore.pages.dev/question/?id=1000", clip)
+        self.assertNotIn("Correct answer", clip)
+        with page.expect_download() as item:
+            page.get_by_role("button", name="Share as Story / Image").click()
+        png = item.value.path().read_bytes()
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", png[16:24]), (1080, 1920))
 
     def test_warm_home_loads_offline(self):
         context, page = self.page()
@@ -125,6 +249,39 @@ class BrowserRegression(unittest.TestCase):
         context.set_offline(True)
         page.reload()
         expect(heading).to_be_visible()
+
+    def test_worker_update_preserves_daily_progress_and_skips_xml(self):
+        context, page = self.page()
+        self.load(page, "/")
+        page.wait_for_function("navigator.serviceWorker.controller")
+        self.load(page, "/daily/")
+        page.locator("[data-action='practice-answer']").first.click()
+        page.get_by_role("button", name="Next question").click()
+        page.wait_for_function("async () => Boolean(await caches.match('/daily/'))")
+        page.evaluate("""async () => {
+          const previous = await caches.open('medspore-v24-r1-subject-fixture');
+          await previous.put('/offline-probe', new Response('preserved'));
+          await caches.open('medspore-obsolete-fixture');
+          await navigator.serviceWorker.register('/sw.js?update-fixture=1');
+        }""")
+        self.assertTrue(page.evaluate("""async () => {
+          for (let attempt = 0; attempt < 100; attempt++) {
+            const worker = navigator.serviceWorker.controller;
+            if (worker?.scriptURL.includes('update-fixture=1') && worker.state === 'activated'
+                && !await caches.has('medspore-obsolete-fixture')) return true;
+            await new Promise(resolve => setTimeout(resolve, 50));
+          }
+          return false;
+        }"""))
+        self.assertTrue(page.evaluate("async () => Boolean(await caches.match('/offline-probe'))"))
+        manifest = page.evaluate("fetch('/manifest.webmanifest').then(r => r.json())")
+        self.assertEqual((manifest["start_url"], manifest["display"]), ("/", "standalone"))
+        self.assertEqual({icon["sizes"] for icon in manifest["icons"]}, {"192x192", "512x512"})
+        self.assertIn("xml", page.evaluate("fetch('/sitemap.xml').then(r => r.headers.get('Content-Type'))"))
+        context.set_offline(True)
+        page.reload()
+        expect(page.locator(".v24-session-head")).to_contain_text("Question 2 of 10")
+        self.assertEqual(page.evaluate("fetch('/sitemap.xml').then(r => r.status).catch(() => 'network only')"), "network only")
 
 
 if __name__ == "__main__":

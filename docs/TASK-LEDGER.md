@@ -22,3 +22,30 @@ The local release check and 22 render smoke checks, four route-gate tests and fi
 | Home horizontal overflow | 26 px at 360 px and 11 px at 390 px | Browser tests prevent increases. Design system phase owns layout correction. |
 
 Existing defects remain baseline findings. Integrity failures outside the known exceptions block the gate. Changes to protected data or existing public URLs require explicit approval even if intended as defect fixes.
+
+## V2.4 local review checkpoint · 8 December 2026 (IST)
+
+Base `d7bfef6b168b` on `medspore-v2-premium`. The branch and workspace were clean, the remote branch matched, and no stash or previously named Phase 2 review archive was available. The reported 75-question / seven-URL pilot was not recovered. No existing route, image, question, article data, protected pack or fingerprint was dropped.
+
+| Surface | Checkpoint | Resume point |
+|---|---|---|
+| Shell, dashboard, subjects | Implemented with compact blue hero, 19 pastel cards in both themes, original SVG artwork, working study links and persisted progress | `css/premium.css`, `js/features/home.js`, `js/components/layout.js`; follow up with owner visual review and expanded device/accessibility coverage. |
+| Practice, Daily Dose and exams | Implemented central workspace and overlay navigator, early navigation, expanded rationales, post-answer/review metadata, daily positions, clear/flag controls and submission persistence | `js/features/practice.js`, `js/features/tests.js`, `js/core/storage.js`; test fixed mocks across real section rollover, warm-cache upgrade and signed-in resume. Existing exam dates and packs are preserved. |
+| Custom QBank, mock selector, insights, library and settings | Implemented nested selections, validated count and decimal marking, available count, fixed test list/status, last-seven-day analytics and saved/mistake test transfer | `js/features/qbank.js`, `js/features/tests.js`, `js/features/profile.js`, `js/features/library.js`; verify current official bulletins before adding FMGE or making official-format claims. |
+| Sharing and notifications | Implemented stable numeric links and a local four-option story renderer for text MCQs. Image exports remain on review hold. Escaped notifications from stored messages. Existing app inbox and opt-in device setup retained | `js/services/sharing.js`, `js/services/notifications.js`; native share, permission/revocation, consent, Firebase delivery, accessibility devices and live behavior remain unverified. |
+| Static library and indexing | Implemented gated HTML generator, deterministic pagination and synthetic coverage tests. Zero records approved for new publication. Original 490 sitemap URLs preserved. Repaired two dangling topic links via filtered practice | `tools/build-solved.mjs`, `tools/solved-eligibility.json`, `tools/build-content.mjs`; recover any original pilot first, then attach independent medical, rights, and privacy evidence for the next reviewed batch. No empty public library route was created. |
+| Editorial, privacy and AdSense | Improved correction policy, conducted structural and representative article audit, recorded owner release gates | Audit outcome is in the local V2.4 review package. Independent clinical review, rights/consent, first-party account and live fetch checks are release blockers. |
+
+Checkpoint stays local. Existing draft PR #7 and remote development branch contain the earlier work only. The working changes and review package are the handoff for this checkpoint. No publication, merge, live settings change or account submission is authorized.
+
+## V2.4 extended local checkpoint · 8 December 2026 (IST)
+
+| Surface | Verified local result | Remaining gate |
+|---|---|---|
+| Homepage and learning | Refined white-coat artwork, 19 separate pastel identities with tested label contrast in both themes, real weak-topic recommendations, and a date-linked Daily Clinical Pearl. Browser checks cover complete and partial Daily Dose and account-free persistence. | Physical-device and screen-reader acceptance, and any future confidence tracking that would require collecting new data. |
+| Assessments and PWA | Decimal and negative marking with unattempted items, resumable fixed mock section rollover, text-share PNG and clipboard, worker activation, prior subject-cache retention and warm offline progress passed. | Live Firebase sessions and delivery, fresh-device install prompts, native shares, and official current examination patterns. |
+| SEO, crawl and build | 1,890 protected HTML paths, all 490 existing URLs verified by exact anonymous loopback GET, zero broken sitemap-page links, and default/split sitemap coverage equivalence. All 505 generated files matched the checkout. | Validate authorized Cloudflare and Google production responses, then review the draft candidate on the approved release workflow. |
+| Editorial and publisher readiness | 200 article records triaged and existing references surfaced. The no-JavaScript article directory is grouped under its nine existing categories. Solved publication requires independent evidence against an exact question fingerprint. Queue contains 296 held items, 37,693 pending manual review, zero approved items. | 23 articles prioritized for clinical review, plus broader sourcing, rights, privacy and consent review. The earlier 75-question pilot remains unavailable. |
+| Protection and handoff | 8,023 existing asset hashes, 37,989 question IDs and fingerprints, attribution and mappings, and 19 subjects passed. Local validation included 22 render checks, 8 Node unit cases, 7 route parser cases and 11 Chromium regressions. | Draft PR #7 GitHub and Cloudflare checks are green for `d7bfef6b168b` only. Working changes remain local. Review the build, editorial queues and screenshot evidence before authorizing a push or deployment. |
+
+Next authorized action is owner review of the source patch and independent clinical, rights, privacy and live-fetch evidence. The [release guide](RELEASE-READINESS.md) records the repeatable commands and rollback procedure. No protected data, images, live configuration, release, or account submission changed.

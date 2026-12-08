@@ -1,11 +1,144 @@
-import {subjects,dailyQuestions,totalQuestions} from '../data/bank.js';
-import {getState,studyStats} from '../core/storage.js';
-import {hash,today,pct,esc,shuffle} from '../core/helpers.js';
+import {subjects, dailyQuestions, totalQuestions} from '../data/bank.js';
+import {articleRoster, clinicalPearl} from '../data/articles.js';
+import {getState, studyStats} from '../core/storage.js';
+import {hash, today, esc, shuffle, rankedPracticeTopics} from '../core/helpers.js';
 import {icon} from '../core/icons.js';
-const quotes=['Small steps, repeated daily, create remarkable progress.','Every question brings you closer to clinical confidence.','Study the reasoning, not just the answer.','Consistency today becomes confidence tomorrow.','A difficult MCQ is a chance to discover a blind spot.','Let curiosity guide your next clinical decision.','One question. One insight. One step forward.'];
-const icons=['brain','heart','layers','search','pill','microscope','alert','chart','ear','eye','stethoscope','target','heart','user','layers','brain','heart','grid','clock'];
-let articlesCache=null;async function articles(){if(articlesCache)return articlesCache;try{const r=await fetch('/data/articles/index.json');if(!r.ok)throw Error('load');return articlesCache=await r.json()}catch{return articlesCache=[]}}
-function metric(ic,name,value,href){return `<button class="ms-home-stat" data-go="${href}"><span class="ms-metric-symbol">${icon(ic)}</span><strong>${esc(value)}</strong><small>${esc(name)}</small>${icon('chevron')}</button>`}
-export async function renderHome(){const s=getState(),st=studyStats(),all=await dailyQuestions(today()).catch(()=>[]),arts=await articles(),day=Math.floor(new Date(today()+'T12:00:00').getTime()/86400000),quote=quotes[day%quotes.length],featured=all[0]||null,roster=shuffle(arts,hash(today())),pearl=arts.length?shuffle(arts,hash("MedSpore clinical pearls 2026"))[day%arts.length]:null,doneDaily=new Set(s.answers.filter(a=>a.mode==='daily'&&a.sessionDate===today()).map(a=>a.id)).size>=10;
-return `<div class="ms-home"><section class="ms-home-welcome"><div class="ms-home-hello"><span class="ms-doctor-icon">${icon('stethoscope')}</span><div><span class="eyebrow">WELCOME TO MEDSPORE</span><h1>Welcome back, Dr. ${esc(s.profile.name==='Medical Student'?'Future Doctor':s.profile.name.replace(/^Dr\.?\s*/i,''))}!</h1></div></div><button class="ms-streak" data-go="/insights/"><span>${icon('flame')}</span><strong>${st.streak}</strong><small>Day streak</small></button></section><div class="ms-motivation">“${esc(quote)}”</div>${s.activeTest?`<section class="ms-home-resume"><div class="ms-resume-details">${icon('rotate')}<span><strong>Unfinished practice</strong><small>${esc(s.activeTest.title)} · ${Object.keys(s.activeTest.answers).length}/${s.activeTest.count} answered</small></span></div><button class="btn primary small" data-go="/exam/">Resume ${icon('arrow')}</button></section>`:''}${s.activePractice?`<section class="ms-home-resume"><div class="ms-resume-details">${icon('book')}<span><strong>Continue topic practice</strong><small>${esc(s.activePractice.title)} · Question ${(s.activePractice.index||0)+1} of ${s.activePractice.ids.length}</small></span></div><button class="btn secondary small" data-go="/practice/">Resume ${icon('arrow')}</button></section>`:''}<section class="ms-home-intro"><div><span class="eyebrow">YOUR DAILY CLINICAL EDGE</span><h2>Every MCQ is a chance to discover a blind spot.</h2><p>Build understanding, sharpen decisions and grow exam confidence—one focused session at a time.</p><div class="ms-home-ctas"><button class="btn primary" data-action="daily-today">${icon('zap')} Solve Today's MCQ</button><button class="btn secondary" data-go="/qbank/">${icon('book')} Explore QBank</button></div></div><div class="ms-home-hero-art" aria-hidden="true"><div class="ms-pulse-orbit">${icon('stethoscope')}</div><span>LEARN · PRACTISE · GROW</span></div></section><section class="ms-home-stats">${metric('check','Questions Solved',st.solved,'/insights/?focus=activity')}${metric('target','Accuracy',st.accuracy+'%','/insights/?focus=mastery')}${metric('clock','Average Speed',st.avgSeconds?st.avgSeconds+' sec':'—','/insights/?focus=speed')}${metric('calendar','Daily Goal',`${st.todayCount}/${s.settings.dailyGoal}`,'/daily/')}</section><div class="grid-2 section"><section class="card"><div class="spaced"><h2>Daily Goal</h2><span class="chip primary">${st.todayCount} / ${s.settings.dailyGoal}</span></div><p class="muted tiny">Your daily target is personal. Build a steady habit.</p><div class="progress" style="margin:14px 0"><span style="width:${pct(st.todayCount,s.settings.dailyGoal)}%"></span></div><div class="spaced"><strong>${pct(st.todayCount,s.settings.dailyGoal)}% completed</strong><button class="btn small primary" ${doneDaily?'data-go="/qbank/"':'data-action="daily-today"'}>Continue ${icon('arrow')}</button></div></section><section class="card"><div class="spaced"><h2>Continue Learning</h2>${icon('sparkles')}</div><p class="muted tiny">${s.activeTest?'Your saved practice is ready to resume.':'Explore an exam-style mock, or challenge your weakest topic.'}</p><button class="btn secondary full" data-go="${s.activeTest?'/exam/':'/tests/'}">${icon('play')} ${s.activeTest?'Resume Test':'Explore Test Series'}</button></section></div><div class="grid-2 section">${featured?`<section class="card"><div class="spaced"><h3>${icon('brain')} High-Yield MCQ of the Day</h3><span class="chip">Daily pick</span></div><p class="muted tiny">Selected clinical practice question</p><p class="ms-feature-title">${esc(featured.prompt.length>162?featured.prompt.slice(0,159)+'…':featured.prompt)}</p><button class="btn small primary" data-go="/question/?id=${encodeURIComponent(featured.id)}">Try this MCQ ${icon('arrow')}</button></section>`:''}${pearl?`<section class="card"><div class="spaced"><h3>${icon('stethoscope')} Clinical Pearl</h3><span class="chip good">Fresh daily</span></div><p class="muted tiny">${esc(pearl.category)}</p><p class="ms-feature-title">${esc(pearl.title)}</p><button class="btn small secondary" data-go="/articles/${encodeURIComponent(pearl.slug)}/">Read the Pearl ${icon('arrow')}</button></section>`:''}</div><section class="section"><div class="section-head"><h2>Explore 19 MBBS Subjects · 37,989 MCQs</h2><span class="muted tiny">Subject-wise and topic-wise practice</span></div><div class="subject-grid">${subjects.map((sub,i)=>`<a class="card hover subject-card ms-subject-card" href="/subjects/${sub.slug}/" data-go="/subjects/${sub.slug}/"><span class="subject-icon">${icon(icons[i])}</span><span><strong>${esc(sub.name)}</strong><small>${sub.topics.length} topic groups · ${(sub.sampleCount||0).toLocaleString('en-IN')} MCQs</small></span>${icon('chevron')}</a>`).join('')}</div></section><div class="grid-2 section"><section class="card"><div class="spaced"><h3>${icon('refresh')} Mistake Vault</h3><span class="chip">${s.mistakeIds.length} to revisit</span></div><p class="muted tiny">Focus on missed concepts with targeted practice.</p><div class="flex-wrap"><button class="btn small secondary" data-go="/mistakes/">Open vault</button><button class="btn small primary" data-go="/mistakes/">Retake mistakes</button></div></section><section class="card"><div class="spaced"><h3>${icon('bookmark')} Saved Library</h3><span class="chip">${s.savedQuestions.length+s.savedArticles.length} saved</span></div><p class="muted tiny">Questions and articles you want to revisit.</p><button class="btn small secondary" data-go="/saved/">Open saved items</button></section></div><section class="section"><div class="section-head"><h2>Medical Articles & Tips</h2><button class="btn small secondary" data-go="/articles/">All Articles ${icon('arrow')}</button></div><div class="article-grid">${roster.slice(0,6).map(a=>`<a class="card hover ms-home-article" href="/articles/${a.slug}/" data-go="/articles/${a.slug}/"><span class="chip primary">${esc(a.category)}</span><h3>${esc(a.title)}</h3><p class="muted tiny">${esc(a.preview)}</p><span class="accent tiny font-bold">Read article ${icon('arrow')}</span></a>`).join('')}</div></section><div class="grid-2 section"><section class="accent-panel"><h3>${icon('layers')} Flashcards & Mnemonics</h3><p class="muted tiny">Quick active recall with beautifully concise cards.</p><button class="btn small secondary" data-go="/flashcards/">Open Flashcards</button></section><section class="accent-panel"><h3>${icon('download')} Install MedSpore</h3><p class="muted tiny">A focused learning experience on your home screen.</p><button class="btn small primary" data-global="install">Install App</button></section></div><footer class="section muted tiny"><a href="/image-based-mcqs/">Image MCQs</a> · <a href="/mock-tests/neet-pg/">NEET PG</a> · <a href="/mock-tests/ini-cet/">INI-CET</a> · <a href="/medical-disclaimer/">Medical Disclaimer</a> · <a href="/editorial-policy/">Editorial Policy</a> · <a href="/image-credits/">Image Credits</a></footer></div>`;
+
+const format = value => value.toLocaleString('en-IN');
+const toolkit = [
+  ['target','Mock Tests','/tests/'], ['search','Image MCQs','/qbank/?type=image'],
+  ['bookmark','Saved Library','/saved/'], ['refresh','Mistake Notebook','/mistakes/'],
+  ['clock','Smart Revision','/mistakes/#revision'], ['chart','Insights','/insights/'],
+  ['layers','Flashcards','/flashcards/'], ['notebook','Study Notes','/notes/'],
+  ['book','Medical Articles','/articles/']
+];
+
+function progressCard(tone, symbol, label, value, info = '') {
+  return `<div class="v24-metric v24-metric-${tone}">
+    <span class="v24-metric-art" aria-hidden="true">${icon(symbol)}</span>
+    <strong>${esc(value)}</strong>
+    <span>${esc(label)}${info}</span>
+  </div>`;
+}
+
+function subjectCard(subject, solved) {
+  const name = subject.id === 'obg' ? 'Obstetrics & Gynaecology' : subject.name;
+  return `<a class="v24-subject v24-subject-${subject.slug}" href="/subjects/${subject.slug}/" data-go="/subjects/${subject.slug}/">
+    <img src="/assets/ui-art/${subject.slug}.svg" alt="" width="100" height="100" loading="lazy" decoding="async">
+    <h3>${esc(name)}</h3>
+    <p><strong>${format(subject.sampleCount)}</strong> MCQs</p>
+    <small>${subject.topics.length} topics · ${format(solved)} solved</small>
+  </a>`;
+}
+
+function resumeRow(session, url, detail) {
+  return `<section class="v24-utility">
+    <div><h2>Continue Learning</h2><p>${esc(session.title)} · ${detail}</p></div>
+    <a class="btn secondary" href="${url}" data-go="${url}">Resume ${icon('arrow')}</a>
+  </section>`;
+}
+
+export async function renderHome() {
+  const state = getState();
+  const stats = studyStats();
+  const day = today();
+  const [daily, roster] = await Promise.all([dailyQuestions(day).catch(() => []), articleRoster()]);
+  const featured = daily.find(q => q.priority >= 4) || daily[0];
+  const pearl = clinicalPearl(roster, day);
+  const distinct = new Map();
+  for (const answer of state.answers) {
+    if (!distinct.has(answer.subjectId)) distinct.set(answer.subjectId, new Set());
+    distinct.get(answer.subjectId).add(answer.id);
+  }
+  const returning = state.answers.length || state.results.length || state.activePractice || state.activeTest || state.profile.name !== 'Medical Student';
+  const displayName = state.profile.name === 'Medical Student' ? 'Future Doctor' : state.profile.name.trim() || 'Future Doctor';
+  const dailyDone = new Set(state.answers.filter(a => a.mode === 'daily' && a.sessionDate === day).map(a => a.id)).size;
+  const dailyTarget = state.settings.dailyGoal;
+  const timeInfo = '<button class="v24-metric-info" type="button" data-action="speed-info" aria-label="How average speed is calculated">i</button>';
+  const focus = rankedPracticeTopics(state.answers).find(item => subjects.some(subject =>
+    subject.id === item.id && subject.topics.includes(item.topic)));
+  const focusRoute = focus ? `/qbank/?subject=${encodeURIComponent(focus.id)}&amp;topic=${encodeURIComponent(focus.topic)}` : '/daily/';
+  const exam = state.activeTest;
+  const practice = state.activePractice;
+  return `<div class="v24-home">
+    <header class="v24-welcome">
+      <div><h1>${returning ? 'Welcome back' : 'Welcome'}, ${esc(displayName)}!</h1><p>A little progress every day adds up.</p></div>
+      ${stats.streak ? `<a class="v24-streak" href="/insights/" data-go="/insights/">${icon('flame')} ${stats.streak} day${stats.streak === 1 ? '' : 's'}</a>` : ''}
+    </header>
+
+    <section class="v24-hero">
+      <img class="v24-hero-art" src="/assets/ui-art/white-coat.svg" alt="" width="280" height="215" fetchpriority="high">
+      <div class="v24-hero-content">
+        <span class="v24-bank-size">${format(totalQuestions)} MCQs</span>
+        <h2>Learn today. <span>Heal tomorrow.</span></h2>
+        <p>One concept closer to the doctor you want to be.</p>
+        <div class="v24-hero-actions">
+          <a class="btn v24-cta" href="/daily/" data-action="daily-today">${icon('zap')} Solve Today’s MCQs</a>
+          <a class="btn v24-cta-secondary" href="#subjects">Explore QBank ${icon('arrow')}</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="home-progress">
+      <h2 class="v24-section-title" id="home-progress">Your Progress</h2>
+      <div class="v24-metrics">
+        ${progressCard('solved','check','Questions Solved',format(new Set(state.answers.map(a => a.id)).size))}
+        ${progressCard('accuracy','target','Accuracy',state.answers.length ? stats.accuracy + '%' : '—')}
+        ${progressCard('speed','clock','Average Speed',stats.avgSeconds ? stats.avgSeconds + ' s' : '—',timeInfo)}
+        ${progressCard('goal','flag','Daily Goal',`${stats.todayCount}/${dailyTarget}`)}
+      </div>
+    </section>
+
+    <section class="v24-utility">
+      <div><h2>Daily Goal</h2><p>${stats.todayCount} of ${dailyTarget} attempts today</p><progress max="${dailyTarget}" value="${Math.min(stats.todayCount,dailyTarget)}" aria-label="Daily attempts"></progress></div>
+      ${dailyDone >= daily.length && daily.length > 0
+        ? '<a class="btn secondary" href="#subjects">Continue Practice</a>'
+        : `<a class="btn secondary" href="/daily/" data-action="daily-today">${dailyDone ? 'Continue Daily Dose' : 'Start Daily Dose'}</a>`}
+    </section>
+    ${exam ? resumeRow(exam,'/exam/',`${Object.keys(exam.answers).length}/${exam.count} answered`) : ''}
+    ${practice && practice.index < practice.ids.length ? resumeRow(practice,'/practice/',`Question ${practice.index + 1} of ${practice.ids.length}`) : ''}
+
+    <section class="v24-utility v24-focus">
+      <div><h2>${focus ? 'Today’s Focus' : 'Recommended study'}</h2>
+        <p>${focus ? `${esc(focus.topic)} · ${focus.c} of ${focus.n} attempts correct` : 'Start with a short set of ten questions.'}</p></div>
+      <a class="btn secondary" href="${focusRoute}" data-go="${focusRoute}">${focus ? 'Review topic' : 'Open Daily Dose'}</a>
+    </section>
+    <div class="v24-features">
+      ${featured ? `<section class="v24-feature">
+        <h2>${icon('brain')} ${featured === daily[0] && !(featured.priority >= 4) ? 'Featured MCQ' : 'High-Yield MCQ'}</h2>
+        <p>${esc(featured.prompt.length > 144 ? featured.prompt.slice(0,141).trimEnd() + '…' : featured.prompt)}</p>
+        <a href="/question/?id=${encodeURIComponent(featured.questionId)}" data-go="/question/?id=${encodeURIComponent(featured.questionId)}">Try this MCQ ${icon('arrow')}</a>
+      </section>` : ''}
+      ${pearl ? `<section class="v24-feature">
+        <h2>${icon('stethoscope')} Clinical Pearl</h2><p>${esc(pearl.title)}</p>
+        <a href="/articles/${encodeURIComponent(pearl.slug)}/" data-go="/articles/${encodeURIComponent(pearl.slug)}/">Read the article ${icon('arrow')}</a>
+      </section>` : ''}
+    </div>
+
+    <section id="subjects" aria-labelledby="home-subjects">
+      <div class="v24-section-head"><h2 id="home-subjects">Explore MBBS Subjects</h2><span>${subjects.length} subjects</span></div>
+      <div class="v24-subjects">${subjects.map(subject => subjectCard(subject,distinct.get(subject.id)?.size || 0)).join('')}</div>
+    </section>
+
+    <section aria-labelledby="home-tools">
+      <h2 class="v24-section-title" id="home-tools">Study Toolkit</h2>
+      <div class="v24-toolkit">${toolkit.map(([symbol,label,href]) => `<a href="${href}" data-go="${href}">${icon(symbol)}<span>${label}</span>${icon('chevron')}</a>`).join('')}</div>
+    </section>
+
+    ${roster.length ? `<section aria-labelledby="home-articles">
+      <div class="v24-section-head"><h2 id="home-articles">Medical Articles &amp; Tips</h2><a href="/articles/" data-go="/articles/">All articles ${icon('arrow')}</a></div>
+      <div class="v24-articles">${shuffle(roster,hash(day)).slice(0,6).map(article => `
+        <a class="v24-feature" href="/articles/${encodeURIComponent(article.slug)}/" data-go="/articles/${encodeURIComponent(article.slug)}/">
+          <small>${esc(article.category)}${article.readingMinutes > 0 ? ` · ${article.readingMinutes} min read` : ''}</small>
+          <h3>${esc(article.title)}</h3>
+        </a>`).join('')}</div>
+    </section>` : ''}
+    <footer class="v24-home-links">
+      <button class="btn secondary" data-global="install">${icon('download')} Install MedSpore</button>
+      <nav aria-label="Learning and editorial information">
+        <a href="/image-based-mcqs/">Image-based MCQs</a><a href="/mock-tests/neet-pg/">NEET PG</a><a href="/mock-tests/ini-cet/">INI-CET</a>
+        <a href="/medical-disclaimer/">Medical Disclaimer</a><a href="/editorial-policy/">Editorial Policy</a><a href="/image-credits/">Image Credits</a>
+      </nav>
+    </footer>
+  </div>`;
 }

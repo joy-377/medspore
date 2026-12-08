@@ -92,7 +92,17 @@ for (const [path, expected] of imagePaths) {
   assert.equal(ids(visualLinks.get(path) ?? []), expected.visualIds, 'Changed explanation visual mapping: ' + path);
   checkedImages++;
 }
+const decorativeArt = JSON.parse(read('assets/ui-art/manifest.json'));
+assert.equal(new Set(decorativeArt).size, decorativeArt.length, 'Duplicate decorative asset');
+assert(decorativeArt.every(file => /^[a-z-]+\.svg$/.test(file)), 'Invalid decorative asset path');
+const artPaths = new Set(decorativeArt.map(file => 'ui-art/' + file));
+for (const path of artPaths) {
+  assert(lstatSync(new URL('assets/' + path, root)).isFile(), 'Missing decorative artwork: ' + path);
+}
+assert([...mediaLinks.keys(), ...visualLinks.keys()].every(path => !path.startsWith('assets/ui-art/')),
+  'Decorative art used in a protected question or explanation');
 const diskImages = readdirSync(new URL('assets/', root), {recursive: true})
+  .filter(path => !artPaths.has(path))
   .filter(path => /\.(png|jpe?g|webp|svg|avif|gif|ico|bmp|tiff?)$/i.test(path));
 assert.equal(diskImages.length, checkedImages, 'Image inventory changed');
 assert(diskImages.every(path => imagePaths.has('assets/' + path)), 'Unexpected image asset path');

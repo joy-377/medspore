@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build-content.mjs",
-    "test": "node tools/validate.mjs && node --no-warnings --experimental-loader ./tools/qa-loader.mjs tools/smoke.mjs",
+    "test": "node tools/validate.mjs && node --no-warnings --experimental-loader ./tools/qa-loader.mjs tools/smoke.mjs && node --test tests/exam-rules.test.mjs tests/solved-generator.test.mjs",
     "smoke": "node --no-warnings --experimental-loader ./tools/qa-loader.mjs tools/smoke.mjs"
   }
 }

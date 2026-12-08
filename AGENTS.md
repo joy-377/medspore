@@ -19,3 +19,5 @@ Use the current checkout and a dedicated development branch for major changes. E
 13. Deliver only necessary changed files without repackaging unchanged images.
 
 Treat the reviewed baseline files under `tools/baselines/` as protection inputs. Any update needs explicit approval for the underlying change and a reviewable before-and-after comparison.
+
+For V2.4 generated content, first build outside the checkout and compare with `python3 -B tools/check_build.py <directory>`. Use the [release and maintenance guide](docs/RELEASE-READINESS.md) for layout, caching, editorial and publication changes. Keep private review evidence and credentials outside the web root.

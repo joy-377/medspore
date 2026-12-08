@@ -9,6 +9,7 @@ from unittest.mock import patch
 from tools import check_routes
 
 HOME = "https://medspore.pages.dev/"
+XMLNS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
 SUBJECT = HOME + "subject/"
 
 
@@ -21,9 +22,10 @@ class RouteGateTest(unittest.TestCase):
             "sitemap": [HOME, SUBJECT],
             "known_missing_links": [[SUBJECT, "/known-missing/"]],
         }))
+        self.write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {HOME}sitemap.xml\n")
         self.page("index.html", HOME)
         self.page("subject/index.html", SUBJECT, "/known-missing/")
-        self.write("sitemap.xml", f"<urlset><url><loc>{HOME}</loc></url>"
+        self.write("sitemap.xml", f"<urlset {XMLNS}><url><loc>{HOME}</loc></url>"
                    f"<url><loc>{SUBJECT}</loc></url></urlset>")
 
     def write(self, name, contents):
@@ -51,8 +53,24 @@ class RouteGateTest(unittest.TestCase):
             check_routes.main()
 
     def test_removed_sitemap_url_is_rejected(self):
-        self.write("sitemap.xml", f"<urlset><url><loc>{HOME}</loc></url></urlset>")
+        self.write("sitemap.xml", f"<urlset {XMLNS}><url><loc>{HOME}</loc></url></urlset>")
         with self.assertRaisesRegex(AssertionError, "sitemap URLs were removed"):
+            check_routes.main()
+
+    def test_nested_sitemap_index_matches_the_same_inventory(self):
+        self.write("sitemaps/main.xml", f"<urlset {XMLNS}><url><loc>{HOME}</loc></url>"
+                   f"<url><loc>{SUBJECT}</loc></url></urlset>")
+        self.write("sitemap.xml", f"<sitemapindex {XMLNS}><sitemap><loc>{HOME}sitemaps/main.xml</loc></sitemap></sitemapindex>")
+        check_routes.main()
+
+    def test_wrong_xml_namespace_is_rejected(self):
+        self.write("sitemap.xml", "<urlset><url><loc>" + HOME + "</loc></url></urlset>")
+        with self.assertRaisesRegex(AssertionError, "namespace"):
+            check_routes.main()
+
+    def test_specific_robots_disallow_overrides_wildcard_allow(self):
+        self.write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /subject/\nSitemap: {HOME}sitemap.xml\n")
+        with self.assertRaisesRegex(AssertionError, "robots.txt blocks googlebot"):
             check_routes.main()
 
 
