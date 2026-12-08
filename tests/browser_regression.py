@@ -103,6 +103,13 @@ class BrowserRegression(unittest.TestCase):
                         menu = page.get_by_role("button", name="Open menu")
                         self.assertLess(menu.bounding_box()["y"], 65)
                         self.assertGreater(page.locator(".bottom-nav").bounding_box()["y"], 790)
+            with self.subTest(theme=theme, width=360, font="DejaVu Sans"):
+                page.set_viewport_size({"width": 360, "height": 880})
+                page.add_style_tag(content='body { font-family: "DejaVu Sans", monospace; }')
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 0)
+                self.assertTrue(page.locator(".v24-articles .v24-feature").evaluate_all(
+                    "cards => cards.every(card => card.scrollWidth <= card.clientWidth)"
+                ))
         self.assertEqual(surfaces["light"],surfaces["dark"])
 
     def test_v24_daily_navigation_and_independent_progress(self):

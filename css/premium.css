@@ -202,6 +202,8 @@ body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 .v24-feature p,.v24-feature small { font-size:.78rem; color:var(--muted); }
 .v24-feature a,.v24-section-head a { align-self:end; color:var(--primary); font-weight:630; font-size:.77rem; }
 .v24-feature:hover:is(a) { border-color:var(--primary); text-decoration:none; }
+.v24-articles .v24-feature { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+.v24-articles .v24-feature h3 { overflow-wrap:anywhere; }
 #subjects { scroll-margin-top:78px; }
 .v24-subject {
   position:relative; isolation:isolate; overflow:hidden; min-width:0; display:grid; align-content:start; gap:3px; min-height:110px;
