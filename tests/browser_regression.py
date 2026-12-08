@@ -285,6 +285,39 @@ class BrowserRegression(unittest.TestCase):
         self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", png[16:24]), (1080, 1920))
 
+    def test_whole_subject_qbank_counts_without_catalogue_until_start(self):
+        _, page = self.page(service_workers="block")
+        catalogue = []
+        page.on("request", lambda request: catalogue.append(request.url)
+                if "/data/catalog/" in request.url else None)
+        self.load(page, "/qbank/?subject=anatomy")
+        expect(page.locator("#qbank-match")).to_have_text("2,532 matching MCQs")
+        page.locator("#qbank-type").select_option("image")
+        expect(page.locator("#qbank-match")).to_have_text("586 matching MCQs")
+        self.assertEqual(catalogue, [])
+        page.get_by_role("button", name="Generate Practice Test").click()
+        expect(page.locator("#view h1")).to_have_text("General Instructions")
+        self.assertEqual(len(catalogue), 1)
+        self.assertTrue(catalogue[0].endswith("/data/catalog/anatomy.json"))
+
+    def test_hydrated_metadata_follows_internal_navigation(self):
+        _, page = self.page(service_workers="block")
+        path = "/articles/601-brachial-plexus-injuries-clinical-deformities/"
+        canonical = page.locator('link[rel="canonical"]')
+        robots = page.locator('meta[name="robots"]')
+        self.load(page, path)
+        expect(page.locator('#view .ms-hero h1')).to_be_visible()
+        expect(page).to_have_title("Brachial Plexus Injuries & Clinical Deformities | MedSpore")
+        expect(canonical).to_have_attribute("href", f"https://medspore.pages.dev{path}")
+        page.get_by_role("link", name="Practise Anatomy questions").click()
+        expect(page).to_have_title("Anatomy MCQs by Topic | MedSpore")
+        expect(canonical).to_have_attribute("href", "https://medspore.pages.dev/subjects/anatomy/")
+        expect(robots).to_have_attribute("content", "index,follow")
+        expect(page.locator('script[type="application/ld+json"]')).to_have_count(0)
+        page.get_by_role("link", name="QBank", exact=True).click()
+        expect(robots).to_have_attribute("content", "noindex,follow")
+        expect(canonical).to_have_attribute("href", "https://medspore.pages.dev/qbank/")
+
     def test_saved_and_mistake_libraries_transfer_to_qbank(self):
         _, page = self.page(service_workers="block")
         self.load(page, "/question/?id=1000")

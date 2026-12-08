@@ -12,7 +12,8 @@ try{form={...form,...JSON.parse(sessionStorage.getItem(KEY)||'{}')}}catch{}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(form))}catch{}};
 const token=(subject,topic,chapter)=>JSON.stringify([subject,topic,chapter]);
 const leaves=(subject,topic)=>[...(subject.chapters[topic]||[]).map(chapter=>token(subject.id,topic,chapter)),token(subject.id,topic,'@rest')];
-const subjectKeys=subject=>subject.topics.flatMap(topic=>leaves(subject,topic));
+const keysBySubject=new Map(subjects.map(subject=>[subject.id,subject.topics.flatMap(topic=>leaves(subject,topic))]));
+const subjectKeys=subject=>keysBySubject.get(subject.id);
 const all=subjects.flatMap(subjectKeys);
 function toggle(keys,on){
   const selected=new Set(form.selected);
@@ -63,19 +64,36 @@ function tree(subject,selected){
 export function applyQBankChecks(container=document){
   for(const input of container.querySelectorAll('.q-check input[data-partial]'))input.indeterminate=true;
 }
+function registryCount(){
+  const selected=new Set(form.selected);
+  if(!selected.size)return 0;
+  const everyLevel=form.level==='all'||['Easy','Moderate','Hard'].every(level=>Array.isArray(form.level)&&form.level.includes(level));
+  if(!everyLevel||form.priority!=='all'||form.revision!=='all'||form.search)return null;
+  const complete=subjects.filter(subject=>subjectKeys(subject).every(key=>selected.has(key)));
+  if(complete.reduce((sum,subject)=>sum+subjectKeys(subject).length,0)!==selected.size)return null;
+  const field=form.type==='text'?'textCount':form.type==='image'?'imageCount':'sampleCount';
+  return complete.reduce((sum,subject)=>sum+subject[field],0);
+}
 async function pool(){
-  const selection=new Set(form.selected),ids=[...new Set(form.selected.map(key=>JSON.parse(key)[0]))];
-  const state=getState(),saved=new Set(state.savedQuestions),wrong=new Set(state.mistakeIds),attempted=new Set(state.answers.map(a=>a.id));
+  const {selected,level,type,priority,revision,search}=form;
+  const selection=new Set(selected),ids=[...new Set(selected.map(key=>JSON.parse(key)[0]))];
+  const state=getState();
+  const saved=revision==='saved'?new Set(state.savedQuestions):null;
+  const wrong=revision==='wrong'?new Set(state.mistakeIds):null;
+  const attempted=revision==='new'?new Set(state.answers.map(a=>a.id)):null;
+  const searchText=search.toLowerCase(), subjectIndex=new Map(subjects.map(subject=>[subject.id,subject]));
   return (await catalogs(ids)).filter(question=>{
-    const subject=subjects.find(s=>s.id===question.subjectId);
+    if(level!=='all'&&!(Array.isArray(level)?level.includes(question.level):level===question.level))return false;
+    if(type!=='all'&&type!==question.questionType||priority!=='all'&&question.priority<4)return false;
+    if(saved&&!saved.has(question.id)||wrong&&!wrong.has(question.id)||attempted?.has(question.id))return false;
+    const subject=subjectIndex.get(question.subjectId);
     const chapter=subject?.chapters[question.topic]?.includes(question.chapter)?question.chapter:'@rest';
     return selection.has(token(question.subjectId,question.topic,chapter))
-      &&(form.level==='all'||(Array.isArray(form.level)?form.level.includes(question.level):form.level===question.level))
-      &&(form.type==='all'||form.type===question.questionType)
-      &&(form.priority==='all'||question.priority>=4)
-      &&(form.revision==='all'||form.revision==='saved'&&saved.has(question.id)||form.revision==='wrong'&&wrong.has(question.id)||form.revision==='new'&&!attempted.has(question.id))
-      &&(!form.search||`${subject.name} ${question.topic} ${question.chapter}`.toLowerCase().includes(form.search.toLowerCase()));
+      &&(!searchText||`${subject.name} ${question.topic} ${question.chapter}`.toLowerCase().includes(searchText));
   });
+}
+async function matchCount(){
+  return registryCount()??(await pool()).length;
 }
 function requested(available){
   const count=form.count==='all'?available:Number(form.count==='manual'?form.manualCount:form.count);
@@ -95,7 +113,7 @@ function selectionMessage(available){
 
 export async function renderQBank(){
   sync();
-  const matches=await pool(),selected=new Set(form.selected);
+  const count=await matchCount(),selected=new Set(form.selected);
   const setting=getState().settings.customMarking||{correct:1,deduction:0};
   const levels=['Easy','Moderate','Hard'];
   return `${pageHeader('','Custom QBank','Build a timed test from your selected subjects and topics. Answers and metadata appear after submission.')}
@@ -130,9 +148,9 @@ export async function renderQBank(){
         </div>
         <p id="qbank-marking-note" class="muted tiny">${markingNote()}</p>
         <div class="v24-qbank-summary">
-          <p id="qbank-match" aria-live="polite">${matches.length.toLocaleString('en-IN')} matching MCQs</p>
-          <p id="qbank-validation" class="muted tiny">${selectionMessage(matches.length)}</p>
-          <button class="btn primary" data-action="qbank-start" ${!requested(matches.length)||form.exam==='custom'&&!customMarking()?'disabled':''}>Generate Practice Test</button>
+          <p id="qbank-match" aria-live="polite">${count.toLocaleString('en-IN')} matching MCQs</p>
+          <p id="qbank-validation" class="muted tiny">${selectionMessage(count)}</p>
+          <button class="btn primary" data-action="qbank-start" ${starting||!requested(count)||form.exam==='custom'&&!customMarking()?'disabled':''}>${starting?'Preparing test…':'Generate Practice Test'}</button>
         </div>
       </section>
     </div>`;
@@ -142,7 +160,7 @@ function markingNote(){
   if(form.exam==='custom')return 'Custom marking is saved on this device.';
   return 'Legacy practice scoring. This is not a claim about current official exam rules.';
 }
-let seq=0;
+let seq=0,starting=false;
 async function refresh(restore){
   const n=++seq,html=await renderQBank();
   if(n!==seq||!location.pathname.startsWith('/qbank/'))return;
@@ -155,13 +173,13 @@ async function refresh(restore){
   }
 }
 async function updateSummary(){
-  const n=++seq,matches=await pool();
+  const n=++seq,count=await matchCount();
   if(n!==seq)return;
   const match=document.getElementById('qbank-match');
   if(!match)return;
-  match.textContent=matches.length.toLocaleString('en-IN')+' matching MCQs';
-  document.getElementById('qbank-validation').textContent=selectionMessage(matches.length);
-  document.querySelector('[data-action=qbank-start]').disabled=!requested(matches.length)||form.exam==='custom'&&!customMarking();
+  match.textContent=count.toLocaleString('en-IN')+' matching MCQs';
+  document.getElementById('qbank-validation').textContent=selectionMessage(count);
+  document.querySelector('[data-action=qbank-start]').disabled=starting||!requested(count)||form.exam==='custom'&&!customMarking();
 }
 export async function updateQBankSearch(value){form.search=value;save();await updateSummary()}
 export async function qbankAction(action,el){
@@ -176,11 +194,28 @@ export async function qbankAction(action,el){
   }else if(action==='qbank-topic'&&subject)toggle(leaves(subject,topic),el.checked);
   else if(action==='qbank-leaf')toggle([key],el.checked);
   else if(action==='qbank-start'){
-    const matches=await pool(),count=requested(matches.length);
-    const marking=form.exam==='custom'?customMarking():null;
-    if(!count||form.exam==='custom'&&!marking){toast(selectionMessage(matches.length),'error');return true}
-    const questions=sampleMixed(matches,count).map(q=>q.id);
-    await prepareTest({exam:form.exam,kind:'qbank',title:'Custom QBank Test',questions,count,minutes:Math.ceil(count*(form.exam==='inicet'?.9:210/180)),sections:1,marking});
+    if(starting)return true;
+    starting=true;
+    const request=seq, url=location.href;
+    el.disabled=true;
+    el.textContent='Preparing test…';
+    el.setAttribute('aria-busy','true');
+    try{
+      const matches=await pool();
+      if(request!==seq||location.href!==url)return true;
+      const count=requested(matches.length), marking=form.exam==='custom'?customMarking():null;
+      if(!count||form.exam==='custom'&&!marking){toast(selectionMessage(matches.length),'error');return true}
+      const questions=sampleMixed(matches,count).map(q=>q.id);
+      await prepareTest({exam:form.exam,kind:'qbank',title:'Custom QBank Test',questions,count,minutes:Math.ceil(count*(form.exam==='inicet'?.9:210/180)),sections:1,marking});
+    } finally {
+      starting=false;
+      el.removeAttribute('aria-busy');
+      if(location.href===url){
+        const button=document.querySelector('[data-action=qbank-start]');
+        if(button)button.textContent='Generate Practice Test';
+        await updateSummary();
+      }
+    }
     return true;
   }else return false;
   save();
