@@ -1,5 +1,8 @@
 User-agent: *
-Allow: /
+User-agent: Googlebot
+User-agent: Mediapartners-Google
+User-agent: AdsBot-Google
+User-agent: AdsBot-Google-Mobile
 Disallow: /profile/
 Disallow: /settings/
 Disallow: /exam/
@@ -10,4 +13,7 @@ Disallow: /saved/
 Disallow: /mistakes/
 Disallow: /history/
 Disallow: /question/
+Disallow: /tools/
+Disallow: /release-audit/
+Disallow: /private-preview/
 Sitemap: https://medspore.pages.dev/sitemap.xml

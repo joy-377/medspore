@@ -1,1 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>You're offline | MedSpore</title><style>body{font-family:system-ui;background:#101827;color:#fff;display:grid;min-height:90vh;place-items:center;padding:20px;text-align:center}a{color:#9abaff}</style><main><h1>MedSpore is offline</h1><p>Reconnect to load pages you haven't visited yet. Previously cached pages may still work.</p><a href="/">Try Home</a></main></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>You're offline | MedSpore</title><script>try {
+  const preference = JSON.parse(localStorage.getItem('medspore-v1-state') || '{}').settings?.theme;
+  document.documentElement.dataset.theme = preference === 'light' || preference === 'dark'
+    ? preference
+    : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+} catch {}</script><link rel="stylesheet" href="/css/base.css"><style>body{font-family:system-ui;background:var(--bg);color:var(--text);display:grid;min-height:90vh;place-items:center;padding:20px;text-align:center}a{color:var(--primary)}</style><main><img src="/assets/favicon.svg" alt="" width="56" height="56"><h1>MedSpore is offline</h1><p>Reconnect to load pages you haven't visited yet. Previously cached pages may still work.</p><a href="/">Try Home</a></main></html>

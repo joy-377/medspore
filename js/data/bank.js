@@ -1,7 +1,7 @@
 import {subjects,subjectModules} from '/data/subjects/registry.js';
 import {hash,shuffle} from '../core/helpers.js';
 export {subjects};
-export const BANK_VERSION='20261206-r1';
+export const BANK_VERSION='v28-public-text-891538b4ef1d';
 export const totalQuestions=subjects.reduce((n,s)=>n+s.sampleCount,0);
 const cache=new Map(),catalogCache=new Map(),packs=new Map(),lookup=new Map();
 const read=async path=>{const r=await fetch(path,{cache:'default'});if(!r.ok)throw Error(`Unable to load ${path} (${r.status})`);return r.json()};
@@ -15,7 +15,10 @@ export async function findQuestion(id){if(id==null)return null;id=String(id);if(
 export async function questionsByIds(ids){const unique=[...new Set(ids.map(String))],unloaded=unique.filter(id=>!lookup.has(id));const subs=new Set(unloaded.map(prefixSubject).filter(Boolean));await Promise.all([...subs].map(subjectQuestions));const missing=unloaded.filter(id=>!lookup.has(id));await Promise.all(missing.map(findQuestion));return ids.map(id=>lookup.get(String(id))).filter(Boolean)}
 function indexPack(qs){for(const q of qs){lookup.set(q.id,q);lookup.set(String(q.questionId),q)}return qs}
 export async function fixedMock(key){const index=await cacheJSON('fixed','/data/fixed-mocks.json'),entry=index[key];if(!entry)return null;const qs=indexPack(await cacheJSON(key,entry.file));if(qs.length!==entry.ids.length||qs.some((q,i)=>q.id!==entry.ids[i]))throw Error('Fixed test manifest mismatch');return {ids:entry.ids,questions:qs}}
-export async function dailyQuestions(day){const index=await cacheJSON('daily','/data/daily-sets.json'),days=Object.keys(index).sort();const d=Date.parse(day+'T00:00:00Z'),first=Date.parse(days[0]+'T00:00:00Z');const key=index[day]?day:days[((Math.round((d-first)/86400000)%days.length)+days.length)%days.length]||days[0];const entry=index[key];return indexPack(await cacheJSON('day:'+key,entry.file))}
+export async function dailySetStart(){const entries=await cacheJSON('daily','/data/daily-sets.json');return Object.keys(entries).sort()[0]}
+async function dailyEntry(day){const index=await cacheJSON('daily','/data/daily-sets.json'),days=Object.keys(index).sort();const d=Date.parse(day+'T00:00:00Z'),first=Date.parse(days[0]+'T00:00:00Z');const key=index[day]?day:days[((Math.round((d-first)/86400000)%days.length)+days.length)%days.length]||days[0];return [key,index[key]]}
+export async function dailyQuestionIds(day){const [,entry]=await dailyEntry(day);return entry.ids}
+export async function dailyQuestions(day){const [key,entry]=await dailyEntry(day);return indexPack(await cacheJSON('day:'+key,entry.file))}
 export const subjectById=id=>subjects.find(x=>x.id===id);
 export const subjectBySlug=slug=>subjects.find(x=>x.slug===slug);
 export function questionSearch(questions,{subjects:chosen=[],topics=[],levels=[]}={}){return questions.filter(q=>(!chosen.length||chosen.includes(q.subjectId))&&(!topics.length||topics.includes(q.topic))&&(!levels.length||levels.includes(q.level)))}
