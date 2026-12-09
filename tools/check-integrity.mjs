@@ -102,6 +102,7 @@ for (const path of artPaths) {
 assert([...mediaLinks.keys(), ...visualLinks.keys()].every(path => !path.startsWith('assets/ui-art/')),
   'Decorative art used in a protected question or explanation');
 const diskImages = readdirSync(new URL('assets/', root), {recursive: true})
+  .map(path => path.split(String.fromCharCode(92)).join(String.fromCharCode(47)))
   .filter(path => !artPaths.has(path))
   .filter(path => /\.(png|jpe?g|webp|svg|avif|gif|ico|bmp|tiff?)$/i.test(path));
 assert.equal(diskImages.length, checkedImages, 'Image inventory changed');

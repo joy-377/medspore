@@ -3,6 +3,7 @@
 import functools
 import json
 import os
+import re
 import struct
 import threading
 import unittest
@@ -321,8 +322,7 @@ class BrowserRegression(unittest.TestCase):
         expect(canonical).to_have_attribute("href", "https://medspore.pages.dev/subjects/anatomy/")
         expect(robots).to_have_attribute("content", "index,follow")
         expect(page.locator('script[type="application/ld+json"]')).to_have_count(0)
-        page.locator(".v26-top-group summary").filter(has_text="Practice").click()
-        page.get_by_role("link", name="Custom Question Bank", exact=True).click()
+        page.locator("a[href='/qbank/']:visible").filter(has_text="Custom").first.click()
         expect(robots).to_have_attribute("content", "noindex,follow")
         expect(canonical).to_have_attribute("href", "https://medspore.pages.dev/qbank/")
 
@@ -393,7 +393,8 @@ class BrowserRegression(unittest.TestCase):
     def test_v26_search_and_dialog_back_preserve_route(self):
         _, page = self.page(service_workers="block")
         self.load(page, "/")
-        page.locator(".v26-desktop-nav").get_by_role("link",name="Articles").click()
+        page.get_by_role("button",name="Open menu").click()
+        page.locator("#sidebar").get_by_role("button",name="Medical Articles",exact=True).click()
         first = page.url
         page.get_by_role("button",name="Search MedSpore").click()
         page.locator("#site-search").fill("Brachial plexus")
@@ -423,6 +424,44 @@ class BrowserRegression(unittest.TestCase):
         expect(page.locator(".choice.selected")).to_have_count(1)
         self.assertEqual(deadline,page.evaluate("import('/js/core/storage.js').then(m=>m.getState().activeTest.endsAt)"))
         expect(page.locator(".choice.correct,.choice.incorrect")).to_have_count(0)
+
+    def test_v27_insights_profile_and_navigation(self):
+        _, page = self.page(service_workers="block", viewport={"width":1280,"height":900})
+        self.load(page, "/insights/")
+        expect(page.locator("#ms-speed")).to_have_count(0)
+        expect(page.get_by_role("heading",name="Average Speed")).to_have_count(0)
+        expect(page.locator("#ms-consistency")).to_be_visible()
+        expect(page.locator("#ms-weak-topics")).to_be_visible()
+        self.assertAlmostEqual(page.locator("#ms-activity").bounding_box()["y"], page.locator("#ms-consistency").bounding_box()["y"], delta=3)
+        self.assertLess(page.locator("#ms-activity").bounding_box()["y"], page.locator("#ms-weak-topics").bounding_box()["y"])
+        self.assertLess(page.locator("#ms-weak-topics").bounding_box()["y"], page.locator("#ms-mastery").bounding_box()["y"])
+        self.assertEqual(page.locator(".v26-desktop-nav a").count(),5)
+        page.get_by_role("button",name="Open menu").click()
+        expect(page.locator("#sidebar")).to_have_class(re.compile("is-open"))
+        page.keyboard.press("Escape")
+        page.get_by_role("button",name="Profile and settings").click()
+        expect(page.locator("#study-preferences")).to_be_visible()
+        expect(page.locator("#install-medspore")).to_be_visible()
+        expect(page.get_by_role("dialog")).to_have_count(0)
+
+    def test_v27_mock_width_and_article_cards(self):
+        _, page = self.page(service_workers="block", viewport={"width":1280,"height":900})
+        self.load(page, "/tests/")
+        page.get_by_role("button", name="NEET PG Full Grand Mock", exact=False).click()
+        expanded = page.locator(".ms-test-item.v27-expanded")
+        expect(expanded).to_have_count(1)
+        expect(expanded.locator(".ms-test-set-grid > *")).to_have_count(10)
+        self.assertAlmostEqual(expanded.bounding_box()["width"], page.locator(".ms-test-content").bounding_box()["width"], delta=3)
+        self.load(page, "/articles/")
+        expect(page.locator("#article-cards .v27-article-card")).to_have_count(200)
+        page.set_viewport_size({"width":390,"height":844})
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth-innerWidth"),0)
+
+    def test_v27_public_directory_without_javascript(self):
+        _, page = self.page(service_workers="block", java_script_enabled=False)
+        page.goto(self.base+"/study-library/")
+        expect(page.locator(".v27-study-directory section")).to_have_count(19)
+        expect(page.locator(".v27-study-directory a[href='/topics/anatomy/1/']")).to_have_count(1)
 
     def test_v26_guest_trends_zero_goal_and_dismissal(self):
         _, page = self.page(service_workers="block")

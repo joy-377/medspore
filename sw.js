@@ -1,8 +1,9 @@
 /* MedSpore offline shell. Versioned network-first strategy prevents old MCQ modules from masking new questions. */
-const VERSION='medspore-v26-r2';
+const VERSION='medspore-v27-r1';
 const LEGACY='medspore-final-20261206-r1';
-const PREVIOUS=['medspore-v26-r1','medspore-v25-r1','medspore-v24-r5','medspore-v24-r4','medspore-v24-r3','medspore-v24-r2','medspore-v24-r1',LEGACY];
+const PREVIOUS=['medspore-v26-r2','medspore-v26-r1','medspore-v25-r1','medspore-v24-r5','medspore-v24-r4','medspore-v24-r3','medspore-v24-r2','medspore-v24-r1',LEGACY];
 const revisedClinicalSlugs=new Set([
+ '102-differentiating-the-types-of-shock-clinically',
  '109-top-5-dangerous-drug-drug-interactions',
  '501-cardiovascular-endocrine-drug-of-choice-doc',
  '902-acute-stroke-management-window-timelines',

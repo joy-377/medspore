@@ -37,14 +37,14 @@ export async function renderTests(){
     panel=['full','half','mini'].flatMap(kind=>['neetpg','inicet'].map(exam=>{
       const key=`${kind}-${exam}`,plan=preset(exam,kind);
       const label=`${exam==='inicet'?'INI-CET':'NEET PG'} ${({full:'Full Grand Mock',half:'Half Mock',mini:'Mini Mock'})[kind]}`;
-      return `<div class="ms-test-item v26-test-${kind} ${exam}">${choice(label,key,`${plan.count} MCQs · ${plan.minutes} min · 10 sets`,{full:'target',half:'layers',mini:'zap'}[kind])}
+      return `<div class="ms-test-item v26-test-${kind} ${exam} ${opened===key?'v27-expanded':''}">${choice(label,key,`${plan.count} MCQs · ${plan.minutes} min · 10 sets`,{full:'target',half:'layers',mini:'zap'}[kind])}
         ${opened===key?`<div class="ms-test-detail"><div class="ms-test-set-grid">${tests.map(set=>setRow({exam,kind,set})).join('')}</div></div>`:''}</div>`;
     })).join('');
   }else if(section==='subject'){
     const exam=state.settings.mockPattern==='inicet'||(!state.settings.mockPattern&&state.profile.exam==='inicet')?'inicet':'neetpg';
     panel=`<div class="flex-wrap" role="group" aria-label="Subject test format">
       ${['neetpg','inicet'].map(key=>`<button class="tag ${exam===key?'active':''}" aria-pressed="${exam===key}" data-action="mock-exam" data-exam="${key}">${key==='inicet'?'INI-CET':'NEET PG'}</button>`).join('')}</div>
-      <div class="ms-subject-mocks">${subjects.map(subject=>`<div class="ms-test-item v24-subject-${subject.slug}">
+      <div class="ms-subject-mocks">${subjects.map(subject=>`<div class="ms-test-item v24-subject-${subject.slug} ${opened===subject.id?'v27-expanded':''}">
         ${choice(esc(subject.name),subject.id,`20 MCQs · ${practiceMinutes(exam,20)} min practice · 10 sets`,'book',subject)}
         ${opened===subject.id?`<div class="ms-test-detail"><div class="ms-test-set-grid">${tests.map(set=>setRow({exam,kind:'subject',subject:subject.id,set})).join('')}</div></div>`:''}
       </div>`).join('')}</div>`;

@@ -33,7 +33,7 @@ function trendText(delta, unit, period) {
   return `<small>${delta>0?'+':delta<0?'−':''}${Math.abs(delta)}${unit} · ${period}${unit===' s'&&delta<0?' faster':''}</small>`;
 }
 
-export function studyMetrics(state, stats, {trends=false, streak=false, heading='study-metrics'}={}) {
+export function studyMetrics(state, stats, {trends=false, streak=false, heading='study-metrics', hideSpeed=false}={}) {
   const goal=goalProgress(stats.todayCount,state.settings.dailyGoal);
   const week=trends?compare(state.answers,7):[], month=trends?compare(state.answers,30):[];
   const rows=[
@@ -44,7 +44,7 @@ export function studyMetrics(state, stats, {trends=false, streak=false, heading=
   ];
   return `<section aria-labelledby="${heading}">
     <h2 class="sr-only" id="${heading}">Study progress</h2>
-    <div class="v24-metrics v26-metrics">${rows.map(([tone,symbol,label,value,unit],index)=>`<div class="v26-metric v26-metric-${tone}">
+    <div class="v24-metrics v26-metrics ${hideSpeed?'v27-metrics-three':''}">${rows.map(([tone,symbol,label,value,unit],index)=>hideSpeed&&index===2?'':`<div class="v26-metric v26-metric-${tone}">
       <span class="v26-metric-icon">${icon(symbol)}</span>
       <div><h3>${esc(label)}</h3><strong>${esc(value)}</strong>
       ${index===3?(streak?'':goal.percent===null?'<small>No goal set</small>':''):

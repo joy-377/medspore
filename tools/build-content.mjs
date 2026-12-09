@@ -23,7 +23,7 @@ const write = (p, s) => {
   fs.writeFileSync(dest, s);
 };
 const tpl=read('tools/page-shell.html').replace('%%THEME%%',read('tools/theme-init.js').trim()),base='https://medspore.pages.dev';
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=p=>base+p;
 const schema=(kind,data={})=>JSON.stringify({'@context':'https://schema.org','@type':kind,...data}).replace(/</g,'\\u003c');
 function page(route,{title,description,preview,robots='index,follow',type='website',jsonld}={}){const canonical=url(route);let s=tpl.replaceAll('%%TITLE%%',esc(title||'MedSpore | Medical MCQ Practice')).replaceAll('%%DESCRIPTION%%',esc(description||'High-yield medical learning on MedSpore.')).replaceAll('%%ROBOTS%%',esc(robots)).replaceAll('%%CANONICAL%%',canonical).replaceAll('%%TYPE%%',type).replaceAll('%%PREVIEW%%',preview||'<h1>MedSpore</h1><p>Loading your learning workspace.</p>').replaceAll('%%JSONLD%%',jsonld||schema('WebPage',{name:title,url:canonical}));if(route==='/qbank/')s=s.replace('</head>','<link rel="modulepreload" href="/js/features/qbank.js"></head>');write(route==='/'?'index.html':route.slice(1)+'index.html',s)}
@@ -45,13 +45,13 @@ const articleIndexPreview = `<h1>Medical Articles &amp; Clinical Tips</h1>
   <p>Browse ${meta.length} study articles by subject, clinical topic and exam strategy.</p>
   <nav aria-label="Article categories"><ul>${articleGroups.map(group=>`<li><a href="#${group.anchor}">${esc(group.category)}</a></li>`).join('')}</ul></nav>
   ${articleGroups.map(group=>`<section id="${group.anchor}"><h2>${esc(group.category)}</h2>
-    ${group.articles.map(article=>`<article><h3><a href="/articles/${esc(article.slug)}/">${esc(article.title)}</a></h3><p>${esc(article.preview)}</p></article>`).join('')}
+    <div class="article-grid">${group.articles.map(article=>`<article class="card v27-article-card v25-accent v25-${['blue','teal','violet','gold'][articleGroups.indexOf(group)%4]}"><h3><a href="/articles/${esc(article.slug)}/">${esc(article.title)}</a></h3><p>${esc(article.preview)}</p></article>`).join('')}</div>
   </section>`).join('')}`;
 
 const basic={
  '/':{title:'MedSpore | Medical MCQs, NEET PG & INI-CET Practice',description:'Medical MCQs, subject-wise practice, timed mock tests, clinical reading and free study notes.',preview:`<div class="v24-home v24-public-home">
    ${homeHero({total:subjects.reduce((sum,subject)=>sum+subject.sampleCount,0),subjectCount:subjects.length})}
-   <section class="v26-public-learning" aria-label="Study tools"><a class="btn secondary" href="/qbank/">Create Custom Test</a><a class="btn secondary" href="/tests/">Mock Tests</a><a class="btn secondary" href="/articles/">Medical Articles</a></section>
+   <section class="v26-public-learning" aria-label="Study tools"><a class="btn secondary" href="/qbank/">Create Custom Test</a><a class="btn secondary" href="/tests/">Mock Tests</a><a class="btn secondary" href="/articles/">Medical Articles</a><a class="btn secondary" href="/study-library/">Study Library</a></section>
    <section id="subjects"><h2 class="v24-section-title">Explore MBBS Subjects</h2><div class="v24-subjects">${subjects.map(subject=>subjectCard(subject)).join('')}</div></section>
    <footer class="ms-public-links"><a href="/editorial-policy/">Editorial Policy</a><a href="/medical-disclaimer/">Medical Disclaimer</a><a href="/image-credits/">Image Credits</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
  </div>`,jsonld:schema('WebSite',{name:'MedSpore',url:base,description:'Free medical exam learning workspace'})},
@@ -62,7 +62,7 @@ const basic={
  '/help/':{title:'Help & FAQ | MedSpore',description:'Help, installation guidance and support for MedSpore medical learning.',preview:'<h1>MedSpore Help</h1><p>Questions about practice sessions, installation, progress, or reporting an error? Contact <a href="mailto:injoy3707@gmail.com">support</a>.</p>'},
 };
 for(const [route,details] of Object.entries(basic))page(route,details);
-for(const s of subjects){const qs=(await import(`../data/subjects/${s.id}.js`)).default;const topicCounts=new Map();for(const q of qs)topicCounts.set(q.topic,(topicCounts.get(q.topic)||0)+1);const preview=`<nav aria-label="Breadcrumb"><a href="/">MedSpore</a> › Subjects</nav><h1>${esc(s.name)} — Medical MCQs</h1><p>Practise ${qs.length} questions across ${s.topics.length} subject topic groups. Each MCQ includes explanation and incorrect-option analysis.</p><p><a href="/qbank/?subject=${encodeURIComponent(s.id)}">Build a ${esc(s.name)} practice test</a></p>${renderSubjectGuide(s,meta)}<h2>Topic outline</h2><ul>${s.topics.map(t=>`<li><a href="${(topicCounts.get(t)||0)>=10?`/topics/${s.slug}/${s.topics.indexOf(t)+1}/`:`/qbank/?subject=${encodeURIComponent(s.id)}&amp;topic=${encodeURIComponent(t)}`}"><strong>${esc(t)}</strong></a>${s.chapters[t]?.length?': '+esc(s.chapters[t].slice(0,5).join(', ')):''}</li>`).join('')}</ul><h2>Sample clinical questions</h2>${qs.slice(0,4).map(q=>`<article><h3>${esc(q.topic)} · ${esc(q.level)}</h3><p>${esc(q.prompt)}</p><p><a href="/question/?id=${q.id}">Practise and view explanation</a></p></article>`).join('')}<p>Use this educational material for exam revision; clinical decisions should follow appropriate current professional guidance.</p>`;page(`/subjects/${s.slug}/`,{title:`${s.name} MCQs by Topic | MedSpore`,description:subjectScope(s.id)||`Explore ${s.name} topics and practice questions on MedSpore.`,preview,jsonld:schema('CollectionPage',{name:`${s.name} question practice`,url:url(`/subjects/${s.slug}/`)})})}
+for(const s of subjects){const qs=(await import(`../data/subjects/${s.id}.js`)).default;const topicCounts=new Map();for(const q of qs)topicCounts.set(q.topic,(topicCounts.get(q.topic)||0)+1);const preview=`<nav aria-label="Breadcrumb"><a href="/">MedSpore</a> › Subjects</nav><h1>${esc(s.name)} — Medical MCQs</h1><p>Practise ${qs.length} questions across ${s.topics.length} subject topic groups. Each MCQ includes explanation and incorrect-option analysis.</p><p><a href="/qbank/?subject=${encodeURIComponent(s.id)}">Build a ${esc(s.name)} practice test</a></p>${renderSubjectGuide(s,meta)}<p><a href="/study-library/#${esc(s.slug)}">Browse the public study directory</a></p><h2>Topic outline</h2><ul>${s.topics.map(t=>`<li><a href="${(topicCounts.get(t)||0)>=10?`/topics/${s.slug}/${s.topics.indexOf(t)+1}/`:`/qbank/?subject=${encodeURIComponent(s.id)}&amp;topic=${encodeURIComponent(t)}`}"><strong>${esc(t)}</strong></a>${s.chapters[t]?.length?': '+esc(s.chapters[t].slice(0,5).join(', ')):''}</li>`).join('')}</ul><h2>Sample clinical questions</h2>${qs.slice(0,4).map(q=>`<article><h3>${esc(q.topic)} · ${esc(q.level)}</h3><p>${esc(q.prompt)}</p><p><a href="/question/?id=${q.id}">Practise and view explanation</a></p></article>`).join('')}<p>Use this educational material for exam revision; clinical decisions should follow appropriate current professional guidance.</p>`;page(`/subjects/${s.slug}/`,{title:`${s.name} MCQs by Topic | MedSpore`,description:subjectScope(s.id)||`Explore ${s.name} topics and practice questions on MedSpore.`,preview,jsonld:schema('CollectionPage',{name:`${s.name} question practice`,url:url(`/subjects/${s.slug}/`)})})}
 for(const a of meta){const obj=JSON.parse(read(`data/articles/${a.slug}.json`));const route=`/articles/${obj.slug}/`;page(route,{title:`${obj.title} | MedSpore`,description:obj.preview,preview:renderMedArticle(obj,meta,{interactive:false}),type:'article',jsonld:schema('Article',{headline:obj.title,description:obj.preview,mainEntityOfPage:url(route),publisher:{'@type':'Organization',name:'MedSpore',url:base},isAccessibleForFree:true,...(obj.lastModified?{dateModified:obj.lastModified}:{})})})}
 const noindex=['instructions','daily','qbank','tests','exam','practice','question','result','review','insights','profile','saved','mistakes','history','settings'];for(const p of noindex)page(`/${p}/`,{title:`${p[0].toUpperCase()+p.slice(1)} | MedSpore`,description:'Personalized learning workspace on MedSpore.',robots:'noindex,follow'});
 const missingPage={title:'Page not found | MedSpore',description:'The requested page does not exist.',robots:'noindex,follow',
@@ -96,13 +96,37 @@ staticPage('/editorial-policy/','Editorial & Correction Policy | MedSpore','How 
 <h2>Reporting a correction</h2><p>After revealing an answer, copy the permanent question ID, then <a href="mailto:injoy3707@gmail.com?subject=MedSpore%20correction">email MedSpore</a>. Include the question ID or article URL, the issue and a relevant reference when possible. Please leave patient information out of your report.</p>
 <h2>Publication review</h2><p>The public worked-question library requires documented medical, image-rights and privacy review before new questions are published. Images and illustrations are separately credited. <a href="/image-credits/">Read about image credits</a> or see the <a href="/medical-disclaimer/">medical disclaimer</a>.</p>`);
 staticPage('/image-credits/','Image Credits & Copyright | MedSpore','Attribution and copyright information for local educational images.', '<p>Image credits are available on individual questions, with source, author and license where recorded. Locally hosted copies preserve access if original URLs change. A copyright or privacy concern can be reported with image or question ID through <a href="/contact.html">Contact</a>.</p><p><a href="/data/image-credits.json">Machine-readable question-image attribution registry</a></p>');
-await buildSolved({
+const solvedRoutes=await buildSolved({
   reviews:eligibility.accepted,subjects,
   loadBank:async id=>(await import(`../data/subjects/${id}.js`)).default,
   exists:src=>fs.existsSync(path.join(root,src)),
   emit:staticPage,
   holdIds:[...baselineHolds.duplicateOptions,...baselineHolds.incompleteSubtopic],
 });
+// Static discovery route, also linked from the hydrated app. No eligibility gate bypass.
+const topicRoutes=new Set(extra.filter(route=>route.startsWith('/topics/')));
+const reviewedSubjects=new Set(solvedRoutes.filter(route=>/^\/solved-mcqs\/[^/]+\/$/.test(route)));
+staticPage('/study-library/','Medical Study Library | MedSpore','Browse public subject, topic and article pages on MedSpore.',
+  `<p>Explore the public study guides and medical articles. Interactive practice is available separately.</p>
+  <p><a href="/articles/">All medical articles</a> · <a href="/image-based-mcqs/">Image-based practice</a></p>
+  ${solvedRoutes.includes('/solved-mcqs/')?'<p><a href="/solved-mcqs/">Reviewed solved MCQ library</a></p>':''}
+  <div class="v27-study-directory">${subjects.map(subject=>`<section id="${esc(subject.slug)}"><h2><a href="/subjects/${esc(subject.slug)}/">${esc(subject.name)}</a></h2>
+  ${reviewedSubjects.has('/solved-mcqs/'+subject.slug+'/')?`<p><a href="/solved-mcqs/${esc(subject.slug)}/">Reviewed solved MCQs</a></p>`:''}
+  <ul>${subject.topics.map((topic,i)=>({topic,route:'/topics/'+subject.slug+'/'+(i+1)+'/'})).filter(item=>topicRoutes.has(item.route)).map(item=>`<li><a href="${item.route}">${esc(item.topic)}</a></li>`).join('')}</ul></section>`).join('')}</div>`);
+// Append real links between existing topics and reviewed solved topic pages, when available.
+for(const subject of subjects){
+  const bank=(await import(`../data/subjects/${subject.id}.js`)).default;
+  for(const [i,topic] of subject.topics.entries()){
+    const route=`/topics/${subject.slug}/${i+1}/`;
+    if(!topicRoutes.has(route))continue;
+    const id=bank.find(q=>q.topic===topic)?.topicId;
+    const solved=typeof id==='string'?`/solved-mcqs/${subject.slug}/${id.toLowerCase()}/`:'';
+    const file=route.slice(1)+'index.html';
+    const link=`<p><a href="/study-library/#${esc(subject.slug)}">Study directory</a>${solvedRoutes.includes(solved)?` · <a href="${solved}">Read reviewed solved MCQs for this topic</a>`:''}</p>`;
+    write(file,readOutput(file).replace('</article><footer',()=>link+'</article><footer'));
+  }
+}
+
 const urls=[...STATIC,...extra,...subjects.map(s=>`/subjects/${s.slug}/`),...meta.map(a=>`/articles/${a.slug}/`),'/about.html','/contact.html','/privacy-policy.html','/terms.html'];
 for(const [file,contents] of sitemapFiles(urls,{split:splitSitemap,lastModified}))write(file,contents);
 console.log(`Built ${urls.length} indexable URLs, ${subjects.length} subjects and ${meta.length} articles`);

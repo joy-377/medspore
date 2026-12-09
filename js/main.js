@@ -47,13 +47,8 @@ function openQuickSettings(){
 }
 
 function openProfileMenu(){
-  const session=['exam','daily','practice','question','review'].includes(route().type);
-  openModal('Profile and settings',`<div class="v26-menu-links">
-    <a class="btn secondary" href="/profile/" data-go="/profile/">${icon('user')} My Profile</a>
-    ${session?`<button class="btn secondary" data-global="quick-settings">${icon('settings')} Practice settings</button>`:
-      `<a class="btn secondary" href="/settings/" data-go="/settings/">${icon('settings')} App settings</a>`}
-    <button class="btn secondary" data-global="install">${icon('download')} Install MedSpore</button>
-  </div>`);
+  if(['exam','daily','practice','question','review'].includes(route().type)){openQuickSettings();return;}
+  navigate('/profile/');
 }
 
 function refreshGuestReminder(){
