@@ -1,7 +1,8 @@
 // Validate the published inputs and rebuild the generated files without changing the checkout.
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {readdirSync,readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {existsSync,readdirSync,readFileSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,7 +12,8 @@ import {generatedSitemapUrls} from './sitemaps.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=file=>readFileSync(path.join(root,file),'utf8');
-const {accepted}=JSON.parse(read('tools/solved-eligibility.json'));
+const frozen=existsSync(path.join(root,'tools/frozen-seo.json'));
+const {accepted}=JSON.parse(read(frozen?'tools/practice-eligibility.json':'tools/solved-eligibility.json'));
 const release=new Map(accepted.map(row=>[row.questionId,row]));
 assert.equal(release.size,accepted.length);
 const available=new Map();
@@ -50,6 +52,19 @@ for(const file of ['data/daily-sets.json','data/fixed-mocks.json']){
   }
 }
 
+if(frozen){
+  for(const [file,digest] of Object.entries(JSON.parse(read('tools/frozen-seo.json')))){
+    assert.equal(createHash('sha256').update(readFileSync(path.join(root,file))).digest('hex'),digest,file);
+  }
+  const tested=new Map(accepted.map(row=>[row.questionId,row.questionSha256]));
+  const seo=JSON.parse(read('tools/solved-eligibility.json')).accepted;
+  assert(seo.every(row=>tested.get(row.questionId)===row.questionSha256),'Solved content must remain available');
+  for(const entry of accepted)for(const [asset,digest] of Object.entries(entry.approvedMediaSha256||{})){
+    assert.equal(createHash('sha256').update(readFileSync(path.join(root,asset))).digest('hex'),digest,asset);
+  }
+  console.log(`Verified ${available.size} practice records and unchanged SEO for ${seo.length} solved records.`);
+  process.exit(0);
+}
 const temporary=mkdtempSync(path.join(tmpdir(),'medspore-public-build-'));
 try{
   execFileSync(process.execPath,[path.join(root,'tools/build-content.mjs'),'--output-dir',temporary],{stdio:'inherit'});
