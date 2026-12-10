@@ -1,7 +1,7 @@
 import {subjects,subjectModules} from '/data/subjects/registry.js';
 import {hash,shuffle} from '../core/helpers.js';
 export {subjects};
-export const BANK_VERSION='v28-public-mixed-adfa1e7bd0c6';
+export const BANK_VERSION='v28-public-mixed-e24d83ce6ebb';
 export const totalQuestions=subjects.reduce((n,s)=>n+s.sampleCount,0);
 const cache=new Map(),catalogCache=new Map(),packs=new Map(),lookup=new Map();
 const read=async path=>{const r=await fetch(path,{cache:'default'});if(!r.ok)throw Error(`Unable to load ${path} (${r.status})`);return r.json()};
