@@ -1,6 +1,0 @@
-https://medspore.pages.dev/
-https://medspore.pages.dev/articles/
-https://medspore.pages.dev/subjects/pathology/
-https://medspore.pages.dev/subjects/microbiology/
-https://medspore.pages.dev/subjects/pharmacology/
-https://medspore.pages.dev/subjects/surgery/

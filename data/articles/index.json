@@ -14,8 +14,8 @@
     "title": "Differentiating the Types of Shock Clinically",
     "category": "Clinical Tips",
     "subject": "General Tips",
-    "preview": "Hypovolemic vs Cardiogenic vs Distributive vs Obstructive shock parameters...",
-    "readingMinutes": 1
+    "preview": "Compare hypovolemic, cardiogenic, distributive and obstructive shock using mechanisms, bedside clues and hemodynamic interpretation.",
+    "readingMinutes": 2
   },
   {
     "id": "ART-103",
@@ -51,33 +51,6 @@
     "category": "Clinical Tips",
     "subject": "Ward Protocols",
     "preview": "DKA requires recognition of ketosis and metabolic acidosis, careful fluid replacement and potassium-aware insulin therapy.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-107",
-    "slug": "107-antibiotic-stewardship-empirical-choices",
-    "title": "Antibiotic Stewardship: Empirical Choices",
-    "category": "Clinical Tips",
-    "subject": "Prescription Pearls",
-    "preview": "Empirical antimicrobial decisions balance immediate infection risk with local susceptibility and safe de-escalation.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-108",
-    "slug": "108-safe-prescribing-in-pregnancy-fda-categories",
-    "title": "Prescribing in Pregnancy: Safety Principles",
-    "category": "Clinical Tips",
-    "subject": "Prescription Pearls",
-    "preview": "Which antihypertensives, antibiotics, and analgesics are safe for expecting mothers...",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-109",
-    "slug": "109-top-5-dangerous-drug-drug-interactions",
-    "title": "Top 5 Dangerous Drug-Drug Interactions",
-    "category": "Clinical Tips",
-    "subject": "Prescription Pearls",
-    "preview": "Combinations that can trigger life-threatening crises in the ward...",
     "readingMinutes": 1
   },
   {
@@ -285,33 +258,6 @@
     "category": "Exam Strategy",
     "subject": "MCQ Hacks",
     "preview": "Absolute words, paired opposites, and outlier elimination rules...",
-    "readingMinutes": 2
-  },
-  {
-    "id": "ART-501",
-    "slug": "501-cardiovascular-endocrine-drug-of-choice-doc",
-    "title": "Cardiovascular & Endocrine Drug of Choice (DOC)",
-    "category": "High-Yield Tables",
-    "subject": "Drug of Choice",
-    "preview": "First-line agents for PSVT, AFib, Pheochromocytoma, and Thyroid storm...",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-502",
-    "slug": "502-infectious-diseases-neurological-drug-of-choice",
-    "title": "Infectious Diseases & Neurological Drug of Choice",
-    "category": "High-Yield Tables",
-    "subject": "Drug of Choice",
-    "preview": "Recognize urgent treatments by syndrome while avoiding universal “drug of choice” claims that ignore severity, resistance and contraindications.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-503",
-    "slug": "503-emergency-trauma-scores-gcs-wells-parkland",
-    "title": "Emergency & Trauma Scores: GCS, Wells & Parkland",
-    "category": "High-Yield Tables",
-    "subject": "Clinical Scoring Systems",
-    "preview": "Recognize the Glasgow Coma Scale, the clinical probability role of the Wells score, and why modern burn fluid resuscitation is titrated.",
     "readingMinutes": 2
   },
   {
@@ -540,24 +486,6 @@
     "readingMinutes": 2
   },
   {
-    "id": "ART-901",
-    "slug": "901-stemi-localization-culprit-coronary-arteries",
-    "title": "STEMI Localization & Culprit Coronary Arteries",
-    "category": "Final Year (Part 2)",
-    "subject": "Medicine",
-    "preview": "Localize possible culprit coronary territories on the ECG without treating lead patterns as absolute arterial proof.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-902",
-    "slug": "902-acute-stroke-management-window-timelines",
-    "title": "Acute Ischemic Stroke: Recognition, Imaging and Reperfusion Decisions",
-    "category": "Final Year (Part 2)",
-    "subject": "Medicine",
-    "preview": "Stroke treatment depends on last-known-well time, neurological disability, vessel status and imaging—not one memorized number.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-903",
     "slug": "903-acute-appendicitis-alvarado-score-imaging",
     "title": "Acute Appendicitis: Alvarado Score & Imaging",
@@ -639,15 +567,6 @@
     "readingMinutes": 1
   },
   {
-    "id": "ART-912",
-    "slug": "912-malignant-hyperthermia-crisis-protocol-antidote",
-    "title": "Malignant Hyperthermia: Recognize the Anesthetic Emergency",
-    "category": "Final Year (Part 2)",
-    "subject": "Anesthesia",
-    "preview": "Malignant hyperthermia is a hypermetabolic anesthetic crisis; rapid recognition and removal of triggering agents are vital.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-913",
     "slug": "913-management-of-acute-severe-asthma-copd-exacerbation",
     "title": "Acute Severe Asthma and COPD Exacerbations: Bedside Priorities",
@@ -684,30 +603,12 @@
     "readingMinutes": 2
   },
   {
-    "id": "ART-917",
-    "slug": "917-postpartum-hemorrhage-pph-management-protocol",
-    "title": "Postpartum Hemorrhage: Recognition and Emergency Response",
-    "category": "Final Year (Part 2)",
-    "subject": "OBG",
-    "preview": "Rapidly identify excessive postpartum bleeding, resuscitate and address uterine tone, tissue, trauma and coagulation.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-918",
     "slug": "918-normal-labor-stages-partograph-interpretation",
     "title": "Normal Labor Stages & Partograph Interpretation",
     "category": "Final Year (Part 2)",
     "subject": "OBG",
     "preview": "Assess labor through maternal and fetal wellbeing, cervical change and the overall pattern of progress rather than a rigid clock alone.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-919",
-    "slug": "919-neonatal-resuscitation-program-nrp-guidelines",
-    "title": "Neonatal Resuscitation: Ventilation Comes First",
-    "category": "Final Year (Part 2)",
-    "subject": "Pediatrics",
-    "preview": "At birth, evaluate breathing and heart rate while preventing heat loss; effective ventilation is central when resuscitation is needed.",
     "readingMinutes": 1
   },
   {
@@ -744,15 +645,6 @@
     "category": "Clinical Tips",
     "subject": "Emergency Triage",
     "preview": "Sudden chest pain with instability requires immediate assessment for acute coronary syndrome, aortic dissection, pulmonary embolism, tension pneumothorax, tamponade and esophageal rupture.",
-    "readingMinutes": 2
-  },
-  {
-    "id": "ART-NEW-0002",
-    "slug": "new-0002-acute-stroke-recognition-fast-mimics-and-time-critical-assessment",
-    "title": "Acute Stroke Recognition: FAST, Mimics and Time-Critical Assessment",
-    "category": "Clinical Tips",
-    "subject": "Emergency Triage",
-    "preview": "FAST highlights Face weakness, Arm weakness and Speech disturbance; Time means activating emergency assessment without delay.",
     "readingMinutes": 2
   },
   {
@@ -816,24 +708,6 @@
     "category": "Clinical Tips",
     "subject": "Ward Protocols",
     "preview": "Postoperative oliguria can follow hypovolemia, bleeding, sepsis, low cardiac output, obstruction or a medication effect.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-NEW-0010",
-    "slug": "new-0010-anaphylaxis-recognition-and-emergency-priorities",
-    "title": "Anaphylaxis: Recognition and Emergency Priorities",
-    "category": "Clinical Tips",
-    "subject": "Ward Protocols",
-    "preview": "Anaphylaxis is a rapidly developing systemic hypersensitivity reaction involving airway, breathing or circulation; a rash may be absent.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-NEW-0011",
-    "slug": "new-0011-renal-dose-adjustment-drugs-egfr-and-safety-checks",
-    "title": "Renal Dose Adjustment: Drugs, eGFR and Safety Checks",
-    "category": "Clinical Tips",
-    "subject": "Prescription Pearls",
-    "preview": "Renal drug adjustment considers the drug, kidney function estimate, route, indication and whether kidney function is stable.",
     "readingMinutes": 1
   },
   {
@@ -1179,15 +1053,6 @@
     "readingMinutes": 1
   },
   {
-    "id": "ART-NEW-0050",
-    "slug": "new-0050-antiepileptic-drug-profiles-and-important-contraindications",
-    "title": "Antiepileptic Drug Profiles and Important Contraindications",
-    "category": "High-Yield Tables",
-    "subject": "Drug of Choice",
-    "preview": "Antiseizure drugs differ in sodium-channel, calcium-channel and synaptic transmitter mechanisms.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-NEW-0051",
     "slug": "new-0051-antihypertensive-classes-mechanisms-and-adverse-effects",
     "title": "Antihypertensive Classes: Mechanisms and Adverse Effects",
@@ -1341,15 +1206,6 @@
     "readingMinutes": 1
   },
   {
-    "id": "ART-NEW-0068",
-    "slug": "new-0068-portal-systemic-anastomoses-sites-and-clinical-significance",
-    "title": "Portal-Systemic Anastomoses: Sites and Clinical Significance",
-    "category": "First Year MBBS",
-    "subject": "Anatomy",
-    "preview": "Portal-systemic anastomoses connect portal venous tributaries to systemic veins at sites such as esophagus, rectum and abdominal wall.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-NEW-0069",
     "slug": "new-0069-pressure-volume-loops-preload-afterload-and-contractility",
     "title": "Pressure-Volume Loops: Preload, Afterload and Contractility",
@@ -1458,15 +1314,6 @@
     "readingMinutes": 1
   },
   {
-    "id": "ART-NEW-0081",
-    "slug": "new-0081-anticholinergic-toxicity-recognition-and-management-principles",
-    "title": "Anticholinergic Toxicity: Recognition and Management Principles",
-    "category": "Second Year MBBS",
-    "subject": "Pharmacology",
-    "preview": "Anticholinergic toxicity may cause dry skin, mydriasis, tachycardia, urinary retention, hyperthermia and delirium.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-NEW-0082",
     "slug": "new-0082-diuretics-site-of-action-and-electrolyte-effects",
     "title": "Diuretics: Site of Action and Electrolyte Effects",
@@ -1485,30 +1332,12 @@
     "readingMinutes": 1
   },
   {
-    "id": "ART-NEW-0084",
-    "slug": "new-0084-adverse-drug-reactions-type-a-and-type-b-patterns",
-    "title": "Adverse Drug Reactions: Type A and Type B Patterns",
-    "category": "Second Year MBBS",
-    "subject": "Pharmacology",
-    "preview": "Type A adverse drug reactions are predictable from known pharmacology and often dose-related.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-NEW-0085",
     "slug": "new-0085-staphylococcus-versus-streptococcus-laboratory-differentiation",
     "title": "Staphylococcus Versus Streptococcus: Laboratory Differentiation",
     "category": "Second Year MBBS",
     "subject": "Microbiology",
     "preview": "Staphylococci are Gram-positive cocci often in clusters and generally catalase positive.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-NEW-0086",
-    "slug": "new-0086-mycobacterium-tuberculosis-diagnosis-and-drug-resistance",
-    "title": "Mycobacterium Tuberculosis: Diagnosis and Drug Resistance",
-    "category": "Second Year MBBS",
-    "subject": "Microbiology",
-    "preview": "Tuberculosis diagnosis integrates clinical suspicion with microbiological tests such as nucleic acid amplification and culture.",
     "readingMinutes": 1
   },
   {
@@ -1536,15 +1365,6 @@
     "category": "Second Year MBBS",
     "subject": "Microbiology",
     "preview": "Modern HIV testing commonly uses antigen-antibody assays followed by a defined supplemental testing algorithm.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-NEW-0090",
-    "slug": "new-0090-antibiotic-susceptibility-mic-breakpoints-and-interpretation",
-    "title": "Antibiotic Susceptibility: MIC, Breakpoints and Interpretation",
-    "category": "Second Year MBBS",
-    "subject": "Microbiology",
-    "preview": "MIC measures the lowest tested antimicrobial concentration preventing visible growth under standardized conditions.",
     "readingMinutes": 1
   },
   {
@@ -1692,15 +1512,6 @@
     "readingMinutes": 1
   },
   {
-    "id": "ART-NEW-0107",
-    "slug": "new-0107-tia-recognition-and-secondary-stroke-prevention-principles",
-    "title": "TIA Recognition and Secondary Stroke Prevention Principles",
-    "category": "Final Year (Part 2)",
-    "subject": "Medicine",
-    "preview": "TIA is transient focal neurological dysfunction from ischemia without evidence of acute infarction in the modern tissue-based concept.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-NEW-0108",
     "slug": "new-0108-acute-cholecystitis-versus-biliary-colic-key-differences",
     "title": "Acute Cholecystitis Versus Biliary Colic: Key Differences",
@@ -1728,15 +1539,6 @@
     "readingMinutes": 1
   },
   {
-    "id": "ART-NEW-0111",
-    "slug": "new-0111-ectopic-pregnancy-presentation-and-diagnostic-approach",
-    "title": "Ectopic Pregnancy: Presentation and Diagnostic Approach",
-    "category": "Final Year (Part 2)",
-    "subject": "OBG",
-    "preview": "Ectopic pregnancy can present with amenorrhea, unilateral pain, vaginal bleeding or collapse from intra-abdominal hemorrhage.",
-    "readingMinutes": 1
-  },
-  {
     "id": "ART-NEW-0112",
     "slug": "new-0112-rh-alloimmunization-screening-and-fetal-risks",
     "title": "Rh Alloimmunization: Screening and Fetal Risks",
@@ -1761,15 +1563,6 @@
     "category": "Final Year (Part 2)",
     "subject": "Pediatrics",
     "preview": "Children with dehydration may have reduced urine output, dry mucosae, sunken eyes, thirst or altered activity.",
-    "readingMinutes": 1
-  },
-  {
-    "id": "ART-NEW-0115",
-    "slug": "new-0115-neonatal-jaundice-physiologic-versus-pathologic-features",
-    "title": "Neonatal Jaundice: Physiologic Versus Pathologic Features",
-    "category": "Final Year (Part 2)",
-    "subject": "Pediatrics",
-    "preview": "Newborn jaundice requires interpretation by age in hours, gestation, bilirubin level and risk factors.",
     "readingMinutes": 1
   },
   {

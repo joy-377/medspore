@@ -1,11 +1,109 @@
-import {subjects,dailyQuestions,totalQuestions} from '../data/bank.js';
-import {getState,studyStats} from '../core/storage.js';
-import {hash,today,pct,esc,shuffle} from '../core/helpers.js';
+import {subjects, dailyQuestions, totalQuestions} from '../data/bank.js';
+import {articleRoster, clinicalPearl} from '../data/articles.js';
+import {getState, studyStats} from '../core/storage.js';
+import {hash, today, esc, shuffle, rankedPracticeTopics} from '../core/helpers.js';
+import {homeHero,subjectCard} from '../components/home-hero.js';
+import {studyMetrics} from '../components/study-metrics.js';
 import {icon} from '../core/icons.js';
-const quotes=['Small steps, repeated daily, create remarkable progress.','Every question brings you closer to clinical confidence.','Study the reasoning, not just the answer.','Consistency today becomes confidence tomorrow.','A difficult MCQ is a chance to discover a blind spot.','Let curiosity guide your next clinical decision.','One question. One insight. One step forward.'];
-const icons=['brain','heart','layers','search','pill','microscope','alert','chart','ear','eye','stethoscope','target','heart','user','layers','brain','heart','grid','clock'];
-let articlesCache=null;async function articles(){if(articlesCache)return articlesCache;try{const r=await fetch('/data/articles/index.json');if(!r.ok)throw Error('load');return articlesCache=await r.json()}catch{return articlesCache=[]}}
-function metric(ic,name,value,href){return `<button class="ms-home-stat" data-go="${href}"><span class="ms-metric-symbol">${icon(ic)}</span><strong>${esc(value)}</strong><small>${esc(name)}</small>${icon('chevron')}</button>`}
-export async function renderHome(){const s=getState(),st=studyStats(),all=await dailyQuestions(today()).catch(()=>[]),arts=await articles(),day=Math.floor(new Date(today()+'T12:00:00').getTime()/86400000),quote=quotes[day%quotes.length],featured=all[0]||null,roster=shuffle(arts,hash(today())),pearl=arts.length?shuffle(arts,hash("MedSpore clinical pearls 2026"))[day%arts.length]:null,doneDaily=new Set(s.answers.filter(a=>a.mode==='daily'&&a.sessionDate===today()).map(a=>a.id)).size>=10;
-return `<div class="ms-home"><section class="ms-home-welcome"><div class="ms-home-hello"><span class="ms-doctor-icon">${icon('stethoscope')}</span><div><span class="eyebrow">WELCOME TO MEDSPORE</span><h1>Welcome back, Dr. ${esc(s.profile.name==='Medical Student'?'Future Doctor':s.profile.name.replace(/^Dr\.?\s*/i,''))}!</h1></div></div><button class="ms-streak" data-go="/insights/"><span>${icon('flame')}</span><strong>${st.streak}</strong><small>Day streak</small></button></section><div class="ms-motivation">“${esc(quote)}”</div>${s.activeTest?`<section class="ms-home-resume"><div class="ms-resume-details">${icon('rotate')}<span><strong>Unfinished practice</strong><small>${esc(s.activeTest.title)} · ${Object.keys(s.activeTest.answers).length}/${s.activeTest.count} answered</small></span></div><button class="btn primary small" data-go="/exam/">Resume ${icon('arrow')}</button></section>`:''}${s.activePractice?`<section class="ms-home-resume"><div class="ms-resume-details">${icon('book')}<span><strong>Continue topic practice</strong><small>${esc(s.activePractice.title)} · Question ${(s.activePractice.index||0)+1} of ${s.activePractice.ids.length}</small></span></div><button class="btn secondary small" data-go="/practice/">Resume ${icon('arrow')}</button></section>`:''}<section class="ms-home-intro"><div><span class="eyebrow">YOUR DAILY CLINICAL EDGE</span><h2>Every MCQ is a chance to discover a blind spot.</h2><p>Build understanding, sharpen decisions and grow exam confidence—one focused session at a time.</p><div class="ms-home-ctas"><button class="btn primary" data-action="daily-today">${icon('zap')} Solve Today's MCQ</button><button class="btn secondary" data-go="/qbank/">${icon('book')} Explore QBank</button></div></div><div class="ms-home-hero-art" aria-hidden="true"><div class="ms-pulse-orbit">${icon('stethoscope')}</div><span>LEARN · PRACTISE · GROW</span></div></section><section class="ms-home-stats">${metric('check','Questions Solved',st.solved,'/insights/?focus=activity')}${metric('target','Accuracy',st.accuracy+'%','/insights/?focus=mastery')}${metric('clock','Average Speed',st.avgSeconds?st.avgSeconds+' sec':'—','/insights/?focus=speed')}${metric('calendar','Daily Goal',`${st.todayCount}/${s.settings.dailyGoal}`,'/daily/')}</section><div class="grid-2 section"><section class="card"><div class="spaced"><h2>Daily Goal</h2><span class="chip primary">${st.todayCount} / ${s.settings.dailyGoal}</span></div><p class="muted tiny">Your daily target is personal. Build a steady habit.</p><div class="progress" style="margin:14px 0"><span style="width:${pct(st.todayCount,s.settings.dailyGoal)}%"></span></div><div class="spaced"><strong>${pct(st.todayCount,s.settings.dailyGoal)}% completed</strong><button class="btn small primary" ${doneDaily?'data-go="/qbank/"':'data-action="daily-today"'}>Continue ${icon('arrow')}</button></div></section><section class="card"><div class="spaced"><h2>Continue Learning</h2>${icon('sparkles')}</div><p class="muted tiny">${s.activeTest?'Your saved practice is ready to resume.':'Explore an exam-style mock, or challenge your weakest topic.'}</p><button class="btn secondary full" data-go="${s.activeTest?'/exam/':'/tests/'}">${icon('play')} ${s.activeTest?'Resume Test':'Explore Test Series'}</button></section></div><div class="grid-2 section">${featured?`<section class="card"><div class="spaced"><h3>${icon('brain')} High-Yield MCQ of the Day</h3><span class="chip">Daily pick</span></div><p class="muted tiny">Selected clinical practice question</p><p class="ms-feature-title">${esc(featured.prompt.length>162?featured.prompt.slice(0,159)+'…':featured.prompt)}</p><button class="btn small primary" data-go="/question/?id=${encodeURIComponent(featured.id)}">Try this MCQ ${icon('arrow')}</button></section>`:''}${pearl?`<section class="card"><div class="spaced"><h3>${icon('stethoscope')} Clinical Pearl</h3><span class="chip good">Fresh daily</span></div><p class="muted tiny">${esc(pearl.category)}</p><p class="ms-feature-title">${esc(pearl.title)}</p><button class="btn small secondary" data-go="/articles/${encodeURIComponent(pearl.slug)}/">Read the Pearl ${icon('arrow')}</button></section>`:''}</div><section class="section"><div class="section-head"><h2>Explore 19 MBBS Subjects · 37,989 MCQs</h2><span class="muted tiny">Subject-wise and topic-wise practice</span></div><div class="subject-grid">${subjects.map((sub,i)=>`<a class="card hover subject-card ms-subject-card" href="/subjects/${sub.slug}/" data-go="/subjects/${sub.slug}/"><span class="subject-icon">${icon(icons[i])}</span><span><strong>${esc(sub.name)}</strong><small>${sub.topics.length} topic groups · ${(sub.sampleCount||0).toLocaleString('en-IN')} MCQs</small></span>${icon('chevron')}</a>`).join('')}</div></section><div class="grid-2 section"><section class="card"><div class="spaced"><h3>${icon('refresh')} Mistake Vault</h3><span class="chip">${s.mistakeIds.length} to revisit</span></div><p class="muted tiny">Focus on missed concepts with targeted practice.</p><div class="flex-wrap"><button class="btn small secondary" data-go="/mistakes/">Open vault</button><button class="btn small primary" data-go="/mistakes/">Retake mistakes</button></div></section><section class="card"><div class="spaced"><h3>${icon('bookmark')} Saved Library</h3><span class="chip">${s.savedQuestions.length+s.savedArticles.length} saved</span></div><p class="muted tiny">Questions and articles you want to revisit.</p><button class="btn small secondary" data-go="/saved/">Open saved items</button></section></div><section class="section"><div class="section-head"><h2>Medical Articles & Tips</h2><button class="btn small secondary" data-go="/articles/">All Articles ${icon('arrow')}</button></div><div class="article-grid">${roster.slice(0,6).map(a=>`<a class="card hover ms-home-article" href="/articles/${a.slug}/" data-go="/articles/${a.slug}/"><span class="chip primary">${esc(a.category)}</span><h3>${esc(a.title)}</h3><p class="muted tiny">${esc(a.preview)}</p><span class="accent tiny font-bold">Read article ${icon('arrow')}</span></a>`).join('')}</div></section><div class="grid-2 section"><section class="accent-panel"><h3>${icon('layers')} Flashcards & Mnemonics</h3><p class="muted tiny">Quick active recall with beautifully concise cards.</p><button class="btn small secondary" data-go="/flashcards/">Open Flashcards</button></section><section class="accent-panel"><h3>${icon('download')} Install MedSpore</h3><p class="muted tiny">A focused learning experience on your home screen.</p><button class="btn small primary" data-global="install">Install App</button></section></div><footer class="section muted tiny"><a href="/image-based-mcqs/">Image MCQs</a> · <a href="/mock-tests/neet-pg/">NEET PG</a> · <a href="/mock-tests/ini-cet/">INI-CET</a> · <a href="/medical-disclaimer/">Medical Disclaimer</a> · <a href="/editorial-policy/">Editorial Policy</a> · <a href="/image-credits/">Image Credits</a></footer></div>`;
+
+const toolkit = [
+  ['target','Mock Tests','/tests/'], ['search','Image MCQs','/qbank/?type=image'],
+  ['bookmark','Saved Library','/saved/'], ['refresh','Mistake Vault','/mistakes/'],
+  ['clock','Smart Revision','/mistakes/#revision'], ['chart','Insights','/insights/'],
+  ['layers','Flashcards','/flashcards/'], ['notebook','Study Notes','/notes/'],
+  ['book','Medical Articles','/articles/']
+];
+
+function dailyLearning(exam, practice, completed, answered) {
+  const session = exam ? ['/exam/', 'Resume Practice', 'Continue your saved test'] :
+    practice && practice.index < practice.ids.length
+      ? ['/practice/', 'Resume Practice', 'Continue your saved questions']
+      : ['/daily/', 'Start Practice', 'Begin with today’s set'];
+  const actions = [
+    ['play','resume',...session],
+    ['calendar','dose','/daily/','Daily Dose',completed?'Review today’s answers':answered?`${answered} answered today`:'10 questions'],
+    ['grid','subjects','/#subjects','Explore Subjects','Browse all 19 subjects'],
+    ['target','custom','/qbank/','Create Custom Test','Build your own test']
+  ];
+  return `<section class="v26-daily" aria-labelledby="daily-learning">
+    <div class="v26-daily-title">${icon('calendar')}<h2 id="daily-learning">Daily Learning</h2></div>
+    <div class="v26-daily-actions">${actions.map(([symbol,tone,path,label,detail])=>`
+      <a class="v26-daily-action v26-${tone}" href="${path}" ${path==='/daily/'?'data-action="daily-today"':`data-go="${path}"`}>
+        ${icon(symbol)}<span><strong>${label}</strong><small>${detail}</small></span>${icon('arrow')}
+      </a>`).join('')}</div>
+  </section>`;
+}
+
+export function renderHome(daily=[],roster=[]) {
+  const state = getState();
+  const stats = studyStats();
+  const day = today();
+  const featured = daily.find(q => q.priority >= 4) || daily[0];
+  const pearl = clinicalPearl(roster, day);
+  const editorial = shuffle(roster.filter(article => !article.clinicalReview),hash(day));
+  const longer = editorial.filter(article => article.readingMinutes >= 2).slice(0,2);
+  const featuredArticles = [...new Set([...longer,...editorial])].slice(0,6);
+  const distinct = new Map();
+  for (const answer of state.answers) {
+    if (!distinct.has(answer.subjectId)) distinct.set(answer.subjectId, new Set());
+    distinct.get(answer.subjectId).add(answer.id);
+  }
+  const returning = state.answers.length || state.results.length || state.activePractice || state.activeTest || state.profile.name !== 'Medical Student';
+  const displayName = state.profile.name === 'Medical Student' ? 'Future Doctor' : state.profile.name.trim() || 'Future Doctor';
+  const dailyDone = new Set(state.answers.filter(a => a.mode === 'daily' && a.sessionDate === day).map(a => a.id)).size;
+  const dailyComplete = daily.length > 0 && dailyDone >= daily.length;
+  const focus = rankedPracticeTopics(state.answers).find(item => subjects.some(subject =>
+    subject.id === item.id && subject.topics.includes(item.topic)));
+  const focusRoute = focus ? `/qbank/?subject=${encodeURIComponent(focus.id)}&amp;topic=${encodeURIComponent(focus.topic)}` : '/daily/';
+  const exam = state.activeTest;
+  const practice = state.activePractice;
+  return `<div class="v24-home">
+    ${homeHero({total:totalQuestions,subjectCount:subjects.length,showInstall:true,greeting:`${returning && displayName !== 'Future Doctor' ? 'Welcome back' : 'Welcome'}, ${displayName}!`})}
+    ${studyMetrics(state, stats, {trends:true,heading:'home-progress'})}
+    <div data-home-daily>${dailyLearning(exam,practice,dailyComplete,dailyDone)}</div>
+    <div id="guest-sync-reminder"></div>
+    <section data-home-picks aria-labelledby="study-picks">
+      <h2 class="v24-section-title" id="study-picks">Study Picks</h2>
+      <div class="v24-features v25-learning v26-study-picks">
+        <article class="v24-feature v25-accent v25-blue"><h3>${icon('book')} Recommended Study</h3>
+          <p>${focus ? `${esc(focus.topic)} · ${focus.c} of ${focus.n} attempts correct` : 'Choose a subject you want to strengthen.'}</p>
+          <a class="btn secondary" href="${focus ? focusRoute : '#subjects'}" ${focus ? `data-go="${focusRoute}"` : ''}>${focus ? 'Practice this topic' : 'Browse Subjects'}</a></article>
+        ${featured ? `<article class="v24-feature v25-accent v25-gold"><h3>${icon('brain')} ${featured.priority >= 4 ? 'High-Yield MCQ' : 'Featured MCQ'}</h3>
+          <p>${esc(featured.prompt.length > 144 ? featured.prompt.slice(0,141).trimEnd() + '…' : featured.prompt)}</p>
+          <a class="btn secondary" href="/question/?id=${encodeURIComponent(featured.questionId)}" data-go="/question/?id=${encodeURIComponent(featured.questionId)}">Try Question</a></article>` : ''}
+        ${pearl ? `<article class="v24-feature v25-accent v25-violet"><h3>${icon('stethoscope')} Clinical Pearl</h3>
+          <p>${esc(pearl.title)}</p><a class="btn secondary" href="/articles/${encodeURIComponent(pearl.slug)}/" data-go="/articles/${encodeURIComponent(pearl.slug)}/">Read Clinical Pearl</a></article>` : ''}
+      </div>
+    </section>
+
+    <section id="subjects" aria-labelledby="home-subjects">
+      <div class="v24-section-head"><h2 id="home-subjects">Explore MBBS Subjects</h2><span>${subjects.length} subjects</span></div>
+      <div class="v24-subjects">${subjects.map(subject => subjectCard(subject,distinct.get(subject.id)?.size || 0)).join('')}</div>
+    </section>
+
+    <section aria-labelledby="home-tools">
+      <h2 class="v24-section-title" id="home-tools">Study Toolkit</h2>
+      <div class="v24-toolkit">${toolkit.map(([symbol,label,href],i) => `<a class="v25-accent v25-${['blue','violet','teal','gold'][i%4]}" href="${href}" data-go="${href}">${icon(symbol)}<span>${label}</span>${icon('chevron')}</a>`).join('')}</div>
+    </section>
+
+    <div data-home-editorial>${editorial.length ? `<section aria-labelledby="home-articles">
+      <div class="v24-section-head"><h2 id="home-articles">Medical Articles &amp; Tips</h2><a href="/articles/" data-go="/articles/">All articles ${icon('arrow')}</a></div>
+      <div class="v24-articles">${featuredArticles.map((article,i) => `
+        <a class="v24-feature v25-accent v25-${['blue','teal','violet'][i%3]}" href="/articles/${encodeURIComponent(article.slug)}/" data-go="/articles/${encodeURIComponent(article.slug)}/">
+          <small>${esc(article.category)}${article.readingMinutes > 0 ? ` · ${article.readingMinutes} min read` : ''}</small>
+          <h3>${esc(article.title)}</h3><small>${esc(article.subject)}</small><span class="v25-read-link">Read article ${icon('arrow')}</span>
+        </a>`).join('')}</div>
+    </section>` : ''}</div>
+  </div>`;
+}
+
+export async function hydrateHomeRecommendations(view) {
+  const [daily,roster]=await Promise.all([dailyQuestions(today()).catch(()=>[]),articleRoster()]);
+  if(!view.isConnected||!view.querySelector('.v24-home'))return;
+  const update=document.createElement('template');
+  update.innerHTML=renderHome(daily,roster);
+  for(const selector of ['[data-home-daily]','[data-home-picks]','[data-home-editorial]']){
+    const region=view.querySelector(selector);
+    if(region&&!region.contains(document.activeElement))region.replaceChildren(...update.content.querySelector(selector).childNodes);
+  }
 }

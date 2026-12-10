@@ -1,11 +1,1 @@
-{
-  "name": "medspore",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "build": "node tools/build-content.mjs",
-    "test": "node tools/validate.mjs && node --no-warnings --experimental-loader ./tools/qa-loader.mjs tools/smoke.mjs",
-    "smoke": "node --no-warnings --experimental-loader ./tools/qa-loader.mjs tools/smoke.mjs"
-  }
-}
+{"name":"medspore","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"build":"node tools/build-content.mjs","test":"node tools/check-release-build.mjs","pages:build":"npm test && node tools/stage-release-output.mjs"}}
