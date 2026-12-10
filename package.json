@@ -1,0 +1,1 @@
+{"name":"medspore","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"build":"node tools/build-content.mjs","test":"node tools/check-release-build.mjs","pages:build":"npm test && node tools/stage-release-output.mjs"}}
