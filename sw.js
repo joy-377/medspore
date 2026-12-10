@@ -1,5 +1,5 @@
 /* MedSpore offline shell. Versioned network-first strategy prevents old MCQ modules from masking new questions. */
-const VERSION='medspore-v28-public-mixed-0065ca937be2';
+const VERSION='medspore-v28-public-mixed-adfa1e7bd0c6';
 const LEGACY='medspore-final-20261206-r1';
 const PREVIOUS=[];
 // Held articles and earlier safety revisions never fall back to a legacy response.
